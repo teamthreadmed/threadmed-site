@@ -245,3 +245,8 @@ em{ font-style:italic; }
 /* ---------- Focus + selection ---------- */
 :focus-visible{ outline-color:var(--teal); }
 ::selection{ background:color-mix(in srgb, var(--gold) 30%, transparent); }
+
+/* Migrated essays: images, small notes */
+.prose figure{ margin:1.6em 0; }
+.prose figure img,.prose img{ max-width:100%; height:auto; display:block; border-radius:4px; }
+.prose .note{ font-size:.9em; color:var(--muted, #6b6b6b); }
