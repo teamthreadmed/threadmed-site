@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Clinician-facing decision support for reviewing insulin pump and automated insulin delivery (AID) downloads. Thread Medicine.">
+<title>AID / Pump Settings & Causal Review Tool · Thread Medicine</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#16202b;--muted:#5e6b78;--line:#d8e0e8;--blue:#1f5f99;--teal:#2f7664;--amber:#9a6100;--red:#9f3333;--soft:#eef4f8;--green:#176b58;--purple:#62539b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+header{background:linear-gradient(135deg,#173c62,#245f84);color:#fff;padding:26px 18px}
+header h1{margin:0 0 5px;font-size:29px} header p{margin:0;max-width:1100px;opacity:.94}
+header .ver{font-size:12.5px;opacity:.8;margin-top:6px}
+main{max-width:1220px;margin:auto;padding:18px}
+footer{max-width:1220px;margin:auto;padding:10px 18px 30px;font-size:12px;color:var(--muted)}
+.notice{background:#fff7e6;border:1px solid #ead4a4;border-left:5px solid var(--amber);padding:12px 14px;border-radius:8px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.tabs button.active{background:var(--blue);color:#fff}
+.tabs button.new::after{content:" NEW";font-size:10px;color:#b7791f}
+.tabs button.active.new::after{color:#ffd88a}
+button{border:0;border-radius:8px;padding:9px 13px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary{background:#596a7b}.ghost{background:#fff!important;color:var(--blue)!important;border:1px solid var(--blue)!important}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.s6{grid-column:span 6}.s4{grid-column:span 4}.s8{grid-column:span 8}.s3{grid-column:span 3}
+h2{font-size:20px;margin:0 0 10px} h3{font-size:16px;margin:13px 0 7px}
+label{display:block;margin:6px 0}
+input[type=number],input[type=text],input[type=time],input[type=date],input[type=datetime-local],input[type=search],select,textarea{width:100%;padding:8px 9px;border:1px solid #c7d0da;border-radius:7px;background:#fff;font:inherit}
+textarea{min-height:84px}
+.checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.result{background:#f1f6fa;border-left:5px solid var(--blue);padding:11px 13px;border-radius:8px;margin-top:10px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:7px;vertical-align:top;text-align:left} th{background:#edf3f7}
+.small{font-size:12.5px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.flow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#121b28;color:#ecf4ff;border-radius:9px;padding:13px;overflow:auto;font-size:13px}
+a{color:#175d94}
+.kpirow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;margin-left:4px}
+.ev{background:#e9f5ef;color:#176b58}.heur{background:#fff2d9;color:#895b00}.hyp{background:#edf0f4;color:#53606d}.device{background:#eeeafb;color:#55468e}
+.comparewrap{overflow-x:auto}.compare{min-width:1040px}
+.compare th:first-child,.compare td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+.callout{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:8px 0;background:#fbfcfd}
+.logicbox{border-left:5px solid var(--green);background:#eef8f5;padding:11px 13px;border-radius:8px;white-space:pre-wrap}
+.formula-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.formula-card{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fafcfd}
+.formula-card strong{font-size:17px;display:block}
+.review-step{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0}
+.stepnum{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#e8f0f7;color:var(--blue)}
+.redpath{border-left:6px solid var(--red);background:#fff2f2;padding:12px 14px;border-radius:9px}
+.orangepath{border-left:6px solid var(--amber);background:#fff7e8;padding:12px 14px;border-radius:9px}
+.navguide{background:#f8fbfd;border:1px solid var(--line);border-radius:9px;padding:11px}
+.statusline{display:flex;gap:7px;flex-wrap:wrap}.statuspill{border:1px solid var(--line);padding:4px 8px;border-radius:999px;font-size:12px;background:white}
+.bigchoice{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bigchoice button{min-height:72px;font-size:15px}
+.tiergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfd}
+.signal{border-left:5px solid #6b7280;background:#f5f6f8;padding:10px 12px;border-radius:8px}
+.good{border-left:5px solid #176b58;background:#eef8f5;padding:10px 12px;border-radius:8px}
+.warn{border-left:5px solid #b7791f;background:#fff8e8;padding:10px 12px;border-radius:8px}
+.danger{border-left:5px solid var(--red);background:#fff0f0}
+/* v7: 8-step review + features */
+.steptable td:first-child{font-weight:700;white-space:nowrap}
+.flag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700}
+.flag.ok{background:#e9f5ef;color:#176b58}.flag.bad{background:#fde8e8;color:#9f3333}.flag.na{background:#eef1f4;color:#5e6b78}
+.feat{min-width:1100px}.feat td,.feat th{font-size:12.5px}
+.feat th:first-child,.feat td:first-child{position:sticky;left:0;background:#f7fafc;z-index:1;font-weight:700;min-width:130px}
+.feat td.verify{color:#8a5a00;font-style:italic}
+.feat tr.group td{background:#173c62;color:#fff;font-weight:700;letter-spacing:.02em}
+.colpick{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.colpick label{display:inline-flex;gap:5px;align-items:center;margin:0;font-size:13px}
+mark{background:#fff1a8;padding:0 1px}
+@media(max-width:900px){.s6,.s4,.s8,.s3{grid-column:span 12}.checkgrid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.kpirow,.formula-grid{grid-template-columns:1fr 1fr}.bigchoice,.tiergrid{grid-template-columns:1fr}}
+@media print{.tabs,button{display:none!important}.panel{display:block!important}body{background:white}.card{box-shadow:none}header{background:#173c62!important;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<h1>AID / Pump Settings & Causal Review Tool</h1>
+<p>Two-layer clinician tool: a standardized 8-step download review, rapid settings review, and a causal engine for signal, delivery, physiology, behavior, meal kinetics, exercise, AID compensation, hypoglycemia and DKA safety.</p>
+<div class="ver">Version 7 · December 15, 2026 · Anthony Pick, MD, CDCES, CCD, MSCP · Thread Medicine · Runs entirely in your browser; nothing you enter is stored or sent.</div>
+</header>
+<main>
+<div class="notice"><strong>Clinical decision support only.</strong> This tool structures review; it does not replace individualized prescribing, device labeling, local protocols, emergency care, or clinician judgment. Do not enter patient identifiers.</div>
+
+<div class="callout">
+<strong>Evidence labeling:</strong>
+<span class="badge ev">Published / guideline-supported</span>
+<span class="badge device">Current device documentation</span>
+<span class="badge heur">Evidence-informed heuristic</span>
+<span class="badge hyp">Observational hypothesis/test</span>
+<br><span class="small">A heuristic flag means “explain this difference,” not “change the dose.” Current device software/labeling takes precedence over this tool.</span>
+</div>
+
+<div class="tabs">
+<button class="tab active new" data-tab="eight">8-Step Download Review</button>
+<button class="tab" data-tab="quick">Quick Settings Review</button>
+<button class="tab" data-tab="causal">Causal Deep Dive</button>
+<button class="tab" data-tab="meal">Meal / I:C Lab</button>
+<button class="tab" data-tab="safety">Safety</button>
+<button class="tab" data-tab="workflow">Report Navigation</button>
+<button class="tab" data-tab="sickday">Sick Day / Pump Failure</button>
+<button class="tab" data-tab="sitemap">Site Map</button>
+<button class="tab" data-tab="sites">Infusion Sites</button>
+<button class="tab" data-tab="cgm">CGM Reliability</button>
+<button class="tab" data-tab="roller">Roller-Coaster / Stacking</button>
+<button class="tab" data-tab="calculator">Dosing Cross-Check</button>
+<button class="tab new" data-tab="features">Pump Features</button>
+<button class="tab" data-tab="devices">Algorithm Levers</button>
+<button class="tab" data-tab="refs">Evidence & References</button>
+</div>
+
+<!-- ================= v7: 8-STEP REVIEW ================= -->
+<section id="eight" class="panel active">
+<div class="grid">
+<div class="card">
+<h2>Standardized 8-step download review</h2>
+<p class="small">Same steps, same order, every download. Fix safety and delivery before settings. One primary change per visit, with a named recheck metric in 2–4 weeks. Thresholds: international CGM consensus <span class="badge ev">Published</span>; interval and share cut-offs <span class="badge heur">Heuristic</span>.</p>
+<div class="grid">
+<div class="s3"><label>System<select id="e_sys"><option value="">Select…</option><option value="tandem">Control-IQ+ (t:slim X2 / Mobi)</option><option value="780g">MiniMed 780G / Flex</option><option value="op5">Omnipod 5</option><option value="ilet">iLet</option><option value="twiist">twiist</option><option value="manual">Open-loop pump</option></select></label></div>
+<div class="s3"><label>CGM<input id="e_cgm" type="text" placeholder="e.g., Dexcom G7"></label></div>
+<div class="s3"><label>Days of data<input id="e_days" type="number" value="14"></label></div>
+<div class="s3"><label>Weight (kg)<input id="e_wt" type="number" step="0.1"></label></div>
+</div>
+<h3>0. Data</h3>
+<div class="grid">
+<div class="s3"><label>CGM wear %<input id="e_wear" type="number"></label></div>
+<div class="s3"><label>Time in automation %<input id="e_auto" type="number"></label></div>
+<div class="s3"><label>Mean glucose mg/dL<input id="e_mean" type="number"></label></div>
+<div class="s3"><label>GMI %<input id="e_gmi" type="number" step="0.1"></label></div>
+</div>
+<h3>1. Hypoglycemia · 5. Range metrics</h3>
+<div class="grid">
+<div class="s3"><label>TIR 70–180 %<input id="e_tir" type="number" step="0.1"></label></div>
+<div class="s3"><label>TAR &gt;180 % (total)<input id="e_tar" type="number" step="0.1"></label></div>
+<div class="s3"><label>TAR &gt;250 %<input id="e_tar250" type="number" step="0.1"></label></div>
+<div class="s3"><label>CV %<input id="e_cv" type="number" step="0.1"></label></div>
+<div class="s3"><label>TBR &lt;70 % (total)<input id="e_tbr" type="number" step="0.1"></label></div>
+<div class="s3"><label>TBR &lt;54 %<input id="e_tbr54" type="number" step="0.1"></label></div>
+<div class="s6"><label>Low timing / cluster<select id="e_lowtime"><option value="">None / not assessed</option><option value="night">Overnight cluster</option><option value="postmeal">2–4 h after meal bolus</option><option value="postcorr">2–3 h after manual correction</option><option value="exercise">During/after exercise</option><option value="random">Scattered</option></select></label></div>
+</div>
+<h3>2. Delivery and CGM continuity</h3>
+<div class="grid">
+<div class="s3"><label>Site / set change every (days)<input id="e_site" type="number" step="0.1"></label></div>
+<div class="s3"><label>Labeled set wear (days)<input id="e_sitelabel" type="number" step="0.5" value="3"></label></div>
+<div class="s3"><label>Reservoir/cartridge change every (days)<input id="e_res" type="number" step="0.1"></label></div>
+<div class="s3"><label>Occlusion alarms (period)<input id="e_occ" type="number"></label></div>
+<div class="s3"><label>Empty-reservoir alarms<input id="e_empty" type="number"></label></div>
+<div class="s3"><label>CGM signal-loss / out-of-range alerts<select id="e_sig"><option value="">None/rare</option><option value="freq">Frequent</option></select></label></div>
+<div class="s6"><label class="small"><input type="checkbox" id="e_pod"> Tubeless Pod system (set = pod; 72 h)</label></div>
+</div>
+<h3>3–4. Automation and behavior</h3>
+<div class="grid">
+<div class="s3"><label>Carb entries / day<input id="e_carbent" type="number" step="0.1"></label></div>
+<div class="s3"><label>Algorithm/auto-correction share of bolus insulin %<input id="e_autocorr" type="number"></label></div>
+<div class="s3"><label>Sleep schedule set?<select id="e_sleep"><option value="">n/a</option><option value="yes">Yes</option><option value="no">No</option></select></label></div>
+<div class="s3"><label>Frequent calculator overrides?<select id="e_over"><option value="">No</option><option value="yes">Yes</option></select></label></div>
+</div>
+<h3>6. Settings sanity</h3>
+<div class="grid">
+<div class="s3"><label>TDD (U/day)<input id="e_tdd" type="number" step="0.1"></label></div>
+<div class="s3"><label>Basal % of TDD<input id="e_basal" type="number"></label></div>
+<div class="s3"><label>Programmed ICR (g/U)<input id="e_icr" type="number" step="0.1"></label></div>
+<div class="s3"><label>Programmed ISF (mg/dL/U)<input id="e_isf" type="number"></label></div>
+<div class="s6"><label class="small"><input type="checkbox" id="e_backup"> A saved backup profile has an unusual target/basal</label></div>
+<div class="s6"><label class="small"><input type="checkbox" id="e_weightold"> Entered weight / TDI outdated (Control-IQ+, iLet)</label></div>
+</div>
+<button onclick="runEight()">Run 8-step review</button> <button class="secondary" onclick="window.print()">Print</button>
+</div>
+
+<div class="card s8">
+<h2>Step results</h2>
+<table class="steptable"><thead><tr><th>Step</th><th>Status</th><th>Finding and first action</th></tr></thead><tbody id="e_out"><tr><td colspan="3">Enter data and run.</td></tr></tbody></table>
+</div>
+<div class="card s4">
+<h2>7. Plan</h2>
+<label>Primary change (one)<input id="e_change" type="text"></label>
+<label>Behavior goal<input id="e_behav" type="text"></label>
+<label>Recheck metric<input id="e_recheck" type="text" placeholder="e.g., post-dinner TAR"></label>
+<label>Recheck in (weeks)<input id="e_weeks" type="number" value="3"></label>
+<div class="warn small"><strong>Lever check:</strong> confirm the change is a real lever for this system in <em>Algorithm Levers</em>.</div>
+</div>
+<div class="card">
+<h2>Documentation (copy into note)</h2>
+<button class="ghost" onclick="copyNote()">Copy</button>
+<div id="e_note" class="result">Run the review to fill the template.</div>
+</div>
+</div>
+</section>
+
+<!-- ================= QUICK ================= -->
+<section id="quick" class="panel">
+<div class="grid">
+<div class="card s4">
+<h2>System + baseline</h2>
+<label>AID / pump platform
+<select id="system">
+<option value="unknown">Select…</option>
+<option value="control">Tandem Control-IQ+ (t:slim X2 / Mobi)</option>
+<option value="op5">Omnipod 5</option>
+<option value="780g">MiniMed 780G / Flex</option>
+<option value="ilet">Beta Bionics iLet</option>
+<option value="twiist">twiist / Loop-based</option>
+<option value="manual">Open-loop pump</option>
+</select></label>
+<label>Representative days reviewed<input id="days" type="number" value="14" min="1"></label>
+<label>Time in automated mode (%)<input id="autoPct" type="number" min="0" max="100"></label>
+<label>Current TDD (U/day)<input id="tdd" type="number" step="0.1" min="0"></label>
+<label>Prior 7–14 d TDD (U/day)<input id="priorTdd" type="number" step="0.1" min="0"></label>
+<label>Weight (kg, optional)<input id="weightKg" type="number" step="0.1" min="0"></label>
+<div id="systemTip" class="result">Select the platform before interpreting settings.</div>
+</div>
+
+<div class="card s8">
+<h2>System-specific setting matrix</h2>
+<p class="small"><span class="badge device">PANTHER/danatech chart, Nov 2026</span> “Adjustable in AID” = can the setting be changed while automation is running.</p>
+<table>
+<tr><th>Setting</th><th>Control-IQ+</th><th>Omnipod 5</th><th>780G / Flex</th><th>iLet</th><th>twiist</th></tr>
+<tr><td>Basal rates</td><td>Adjustable; algorithm input</td><td>Not adjustable in AID; manual mode / first-Pod initialization only</td><td>Not adjustable; not used for auto-basal</td><td>None</td><td>Adjustable; algorithm input; fallback when CGM lost</td></tr>
+<tr><td>I:C</td><td>Adjustable</td><td>Adjustable (SmartBolus)</td><td>Adjustable; key lever</td><td>None (meal announcement)</td><td>Adjustable</td></tr>
+<tr><td>CF / ISF</td><td>Adjustable; algorithm input</td><td>Adjustable (SmartBolus only)</td><td>Not adjustable in SmartGuard</td><td>None</td><td>Adjustable</td></tr>
+<tr><td>AIT / DIA</td><td>Fixed 5 h</td><td>Adjustable (bolus IOB only)</td><td>Adjustable; 2 h most aggressive</td><td>None</td><td>Not adjustable</td></tr>
+<tr><td>Target</td><td>Fixed ranges (112.5–160)</td><td>100–150, multiple segments; only direct SmartAdjust lever</td><td>100 / 110 / 120, one per 24 h</td><td>Usual 120 / Lower 110 / Higher 130</td><td>Correction range 87–180, multiple per day</td></tr>
+<tr><td>Max basal</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Caps automated basal; set ~5× highest basal</td></tr>
+</table>
+<p class="small">Verify current manufacturer labeling/software because AID behavior evolves.</p>
+</div>
+
+<div class="card s6">
+<h2>Overnight / fasting check</h2>
+<div class="grid">
+<div class="s6"><label>Start glucose<input id="startGlucose" type="number"></label></div>
+<div class="s6"><label>End glucose<input id="endGlucose" type="number"></label></div>
+</div>
+<div id="deltaResult" class="result">Enter start and end glucose.</div>
+<div class="checkgrid">
+<label><input type="checkbox" class="basalpre" id="preNoCalories"> No calories</label>
+<label><input type="checkbox" class="basalpre" id="preMealClear"> ≥4–5 h since meal bolus/absorption</label>
+<label><input type="checkbox" class="basalpre" id="preNoCorrection"> No meaningful correction IOB</label>
+<label><input type="checkbox" class="basalpre" id="preNoRescue"> No rescue carbs</label>
+<label><input type="checkbox" class="basalpre" id="preNoAlcohol"> No alcohol confounder</label>
+<label><input type="checkbox" class="basalpre" id="preNoExercise"> No major recent/delayed exercise effect</label>
+<label><input type="checkbox" class="basalpre" id="preNoIllness"> No illness/steroid perturbation</label>
+<label><input type="checkbox" class="basalpre" id="preSiteGood"> Site/delivery reliable</label>
+<label><input type="checkbox" class="basalpre" id="preSensorGood"> Sensor credible</label>
+<label><input type="checkbox" class="basalpre" id="preNoIntervening"> No major intervening excursion</label>
+</div>
+<label>Pattern<select id="basalPattern">
+<option value="">Select…</option><option value="stable">Stable</option><option value="down">Drifting down</option><option value="up">Progressive rise</option><option value="dawn">Dawn rise</option><option value="hang">High bedtime “hang-up”</option><option value="earlydown">Early fall then later recovery/rise</option><option value="variable">Variable</option>
+</select></label>
+<label>AID behavior<select id="algoComp">
+<option value="none">Little compensation</option><option value="reduce">Repeated reduction/suspension</option><option value="increase">Repeated augmentation/autocorrection</option><option value="mixed">Heavy bidirectional compensation</option>
+</select></label>
+<label>Comparable nights<select id="repro"><option value="0">1 / not assessed</option><option value="2">≥2</option><option value="3">≥3</option></select></label>
+<div id="basalResult" class="result">Select a phenotype.</div>
+</div>
+
+<div class="card s6">
+<h2>Correction + formula check</h2>
+<div class="grid">
+<div class="s4"><label>Correction dose U<input id="corrDose" type="number" step="0.1"></label></div>
+<div class="s4"><label>Programmed ISF mg/dL/U<input id="corrISF" type="number"></label></div>
+<div class="s4"><label>Observed fall ~3–4 h<input id="corrFall" type="number"></label></div>
+</div>
+<div id="corrResult" class="result">Enter correction data.</div>
+<h3>Formula sanity checks</h3>
+<div id="formulaResult" class="result">Enter TDD to view 500-rule and 1800-rule estimates. Treat formulas as starting estimates, not validated settings.</div>
+</div>
+
+<div class="card">
+<h2>Generate quick interpretation</h2>
+<label>Context notes<textarea id="notes"></textarea></label>
+<button onclick="generateQuick()">Generate</button> <button class="secondary" onclick="window.print()">Print</button> <button class="ghost" onclick="clearAll()">Clear</button>
+<div id="quickSummary" class="result">No interpretation generated yet.</div>
+</div>
+</div>
+</section>
+
+<!-- ================= CAUSAL ================= -->
+<section id="causal" class="panel">
+<div class="grid">
+<div class="card s6">
+<h2>Signal integrity</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="sensor" value="compression"> Compression-low pattern</label>
+<label><input type="checkbox" class="sensor" value="discordance"> CGM/BGM discordance</label>
+<label><input type="checkbox" class="sensor" value="erratic"> Erratic first-day / implausible oscillation</label>
+<label><input type="checkbox" class="sensor" value="loss"> Signal loss / automation exits</label>
+<label><input type="checkbox" class="sensor" value="location"> Recurrent location-related sensor issue</label>
+<label><input type="checkbox" class="sensor" value="lag"> Rapid-change lag plausible</label>
+</div>
+</div>
+<div class="card s6">
+<h2>Delivery + absorption</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="site" value="old"> Worsens with site age</label>
+<label><input type="checkbox" class="site" value="lipo"> Lipohypertrophy/lipoatrophy/scar tissue</label>
+<label><input type="checkbox" class="site" value="kink"> Kink/occlusion/dislodgement</label>
+<label><input type="checkbox" class="site" value="leak"> Leakage / odor / wet adhesive</label>
+<label><input type="checkbox" class="site" value="inflam"> Pain/erythema/inflammation</label>
+<label><input type="checkbox" class="site" value="heat"> Insulin storage/heat concern</label>
+<label><input type="checkbox" class="site" value="region"> Recurrent failure in same body region</label>
+<label><input type="checkbox" class="site" value="response"> Rapid response after site change</label>
+</div>
+<label>Infusion-site location<input id="siteLocation" type="text" placeholder="abdomen, arm, thigh…"></label>
+<label>Site age (hours)<input id="siteAge" type="number"></label>
+</div>
+<div class="card">
+<h2>Global insulin-requirement state</h2>
+<div id="globalState" class="result">Enter current and prior TDD in Quick Settings Review.</div>
+<div class="checkgrid">
+<label><input type="checkbox" class="global" value="illness"> Illness/inflammation</label>
+<label><input type="checkbox" class="global" value="steroids"> Steroids</label>
+<label><input type="checkbox" class="global" value="activity"> Major activity change</label>
+<label><input type="checkbox" class="global" value="weight"> Weight change</label>
+<label><input type="checkbox" class="global" value="hormones"> Hormonal/menstrual variation</label>
+<label><input type="checkbox" class="global" value="sleep"> Sleep disruption</label>
+<label><input type="checkbox" class="global" value="meds"> Medication change</label>
+<label><input type="checkbox" class="global" value="diet"> Major diet change</label>
+</div>
+</div>
+<div class="card">
+<h2>Morning timeline</h2>
+<div class="timeline">
+<label>Sleep time<input id="sleepTime" type="time"></label>
+<label>Wake time<input id="wakeTime" type="time"></label>
+<label>Rise starts<input id="riseTime" type="time"></label>
+<label>Coffee time<input id="coffeeTime" type="time"></label>
+<label>Breakfast time<input id="breakfastTime" type="time"></label>
+</div>
+<div class="checkgrid">
+<label><input type="checkbox" class="morning" value="prewake"> Rise begins before waking</label>
+<label><input type="checkbox" class="morning" value="postwake"> Rise begins after waking, before coffee</label>
+<label><input type="checkbox" class="morning" value="postcoffee"> Rise begins after coffee, before food</label>
+<label><input type="checkbox" class="morning" value="postmeal"> Rise begins after breakfast</label>
+<label><input type="checkbox" class="morning" value="skipmeal"> Similar rise when breakfast skipped/delayed</label>
+<label><input type="checkbox" class="morning" value="aidwork"> AID increases insulin before breakfast</label>
+</div>
+<label>Coffee type<select id="coffeeType"><option value="">None/not assessed</option><option>Black caffeinated</option><option>Decaf</option><option>Milk/cream</option><option>Sweetened/latte</option></select></label>
+<div id="morningResult" class="result">Use wake, coffee and meal timing to separate dawn, get-up, caffeine and meal effects.</div>
+</div>
+<div class="card">
+<h2>Event / confounder annotation</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="conf" value="aerobic"> Aerobic exercise</label>
+<label><input type="checkbox" class="conf" value="resistance"> Resistance exercise</label>
+<label><input type="checkbox" class="conf" value="delayedExercise"> Delayed exercise effect</label>
+<label><input type="checkbox" class="conf" value="alcohol"> Alcohol</label>
+<label><input type="checkbox" class="conf" value="stress"> Stress/pain</label>
+<label><input type="checkbox" class="conf" value="sleep"> Poor sleep</label>
+<label><input type="checkbox" class="conf" value="menstrual"> Menstrual/hormonal variation</label>
+<label><input type="checkbox" class="conf" value="glp1"> GLP-1/GIP therapy</label>
+<label><input type="checkbox" class="conf" value="sglt2"> SGLT2 inhibitor</label>
+<label><input type="checkbox" class="conf" value="steroid"> Steroid</label>
+<label><input type="checkbox" class="conf" value="rescue"> Rescue carbohydrate</label>
+<label><input type="checkbox" class="conf" value="hack"> Carb hacking / phantom carbs</label>
+<label><input type="checkbox" class="conf" value="missed"> Missed bolus</label>
+<label><input type="checkbox" class="conf" value="late"> Late bolus</label>
+<label><input type="checkbox" class="conf" value="override"> Manual override / stacking</label>
+</div>
+<p class="small">The “42 factors” concept belongs here as a differential prompt, not as 42 mandatory fields.</p>
+</div>
+<div class="card">
+<h2>Causal engine output</h2>
+<button onclick="generateCausal()">Analyze causal hierarchy</button>
+<div id="causalSummary" class="result">No causal analysis generated yet.</div>
+</div>
+<div class="card">
+<h2>Core hierarchy</h2>
+<div class="flow">SIGNAL → DELIVERY → ABSORPTION → EXPOSURE → INSULIN KINETICS
+→ NUTRIENT KINETICS → PHYSIOLOGY → BEHAVIOR → AID RESPONSE
+→ SETTING LEVER → VALIDATION TEST</div>
+</div>
+</div>
+</section>
+
+<!-- ================= MEAL ================= -->
+<section id="meal" class="panel">
+<div class="grid">
+<div class="card">
+<h2>Meal / I:C validation laboratory</h2>
+<div class="grid">
+<div class="s3"><label>Premeal glucose<input id="mealPre" type="number"></label></div>
+<div class="s3"><label>Carbs eaten (g)<input id="mealCarb" type="number"></label></div>
+<div class="s3"><label>Meal bolus (U)<input id="mealBolus" type="number" step="0.1"></label></div>
+<div class="s3"><label>Bolus timing (min before meal; negative=after)<input id="bolusTimingMin" type="number"></label></div>
+<div class="s3"><label>Peak glucose<input id="mealPeak" type="number"></label></div>
+<div class="s3"><label>Time to peak (min)<input id="mealPeakMin" type="number"></label></div>
+<div class="s3"><label>3–4 h glucose<input id="mealEnd" type="number"></label></div>
+<div class="s3"><label>Carb-count confidence<select id="carbConfidence"><option>High</option><option>Medium</option><option>Low</option></select></label></div>
+</div>
+<label>Meal phenotype<select id="gastricPattern">
+<option value="">Select…</option><option value="normal">Normal nutrient appearance</option><option value="fast">Rapid nutrient appearance / fast gastric emptying suspected</option><option value="delayed">Delayed gastric emptying / gastroparesis</option><option value="fat">High-fat/protein prolonged absorption</option><option value="mixed">Mixed/uncertain</option>
+</select></label>
+<label>Insulin formulation<select id="insulinType"><option>Rapid-acting analog</option><option>Ultra-rapid analog</option><option>Other</option></select></label>
+<label>Bolus pattern<select id="bolusPattern"><option value="standard">Standard</option><option value="dual">Dual/combo</option><option value="square">Fully extended/square</option><option value="split">Manual split</option><option value="aid">AID-managed strategy</option></select></label>
+<div id="mealAssessment" class="result">Enter meal data.</div>
+</div>
+<div class="card s6">
+<h2>Empirical I:C factor</h2>
+<label>Validated I:C (g/U)<input id="validatedICR" type="number" step="0.1"></label>
+<label>Meal period<select id="mealPeriod"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Other</option></select></label>
+<div id="kFactorResult" class="result">Enter TDD and a validated I:C to calculate the empirical K factor (K = TDD × I:C).</div>
+</div>
+<div class="card s6">
+<h2>Extended / split-bolus logic</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="extended" value="fatmeal"> Reproducible late high after fat/protein</label>
+<label><input type="checkbox" class="extended" value="delayedGE"> Delayed gastric emptying</label>
+<label><input type="checkbox" class="extended" value="earlylowlatehigh"> Early fall then late rise</label>
+<label><input type="checkbox" class="extended" value="longmeal"> Prolonged grazing / long meal</label>
+<label><input type="checkbox" class="extended" value="devicecheck"> Device supports intended extended strategy</label>
+</div>
+<div class="result"><strong>Rule:</strong> do not use a fully square-wave bolus as the default for an ordinary mixed meal. High-fat/protein meals more often favor some insulin upfront plus an extended component. Gastroparesis may require a smaller upfront fraction and later dosing. Let repeated CGM response dominate. twiist instead uses carb absorption time (lollipop 30 min, taco 3 h, pizza 5 h per PANTHER).</div>
+</div>
+<div class="card">
+<h2>Pattern interpretation</h2>
+<table>
+<tr><th>Pattern</th><th>Likely mechanism</th><th>What it means for I:C</th><th>Potential next test</th></tr>
+<tr><td>Early spike, 3–4 h near baseline</td><td>Insulin too late / rapid nutrient appearance</td><td>I:C may be adequate</td><td>Optimize prebolus timing</td></tr>
+<tr><td>Persistent 3–4 h elevation</td><td>Too little total prandial insulin or prolonged absorption</td><td>Consider stronger I:C only after confounders excluded</td><td>Repeat comparable meal</td></tr>
+<tr><td>Early fall then late rise</td><td>Insulin before carbohydrate appearance</td><td>Do not strengthen upfront I:C</td><td>Assess delayed gastric emptying / split strategy</td></tr>
+<tr><td>Early rise then late low</td><td>Late insulin + excessive total dose / stacking</td><td>Peak alone is misleading</td><td>Fix timing before dose escalation</td></tr>
+<tr><td>3–8 h late rise after fatty meal</td><td>Prolonged absorption</td><td>Temporal mismatch more than simple ratio error</td><td>Dual/combo or later insulin</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ================= SAFETY ================= -->
+<section id="safety" class="panel">
+<div class="grid">
+<div class="card s6">
+<h2>Hypoglycemia safety</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="hypo" value="lt54"> Any glucose &lt;54</label>
+<label><input type="checkbox" class="hypo" value="severe"> Severe episode / assistance</label>
+<label><input type="checkbox" class="hypo" value="night"> Nocturnal lows/downward drift</label>
+<label><input type="checkbox" class="hypo" value="rescue"> Rescue carbs / defensive eating</label>
+<label><input type="checkbox" class="hypo" value="suspend"> Repeated AID suspension preventing lows</label>
+<label><input type="checkbox" class="hypo" value="awareness"> Impaired awareness</label>
+<label><input type="checkbox" class="hypo" value="exercise"> Exercise-associated lows</label>
+<label><input type="checkbox" class="hypo" value="fear"> Fear-driven under-bolusing/intentional highs</label>
+</div>
+<label><input id="glucagon" type="checkbox"> Current, unexpired glucagon available</label>
+<label><input id="trained" type="checkbox"> Family/caregiver knows where it is and how to use it</label>
+<div class="good small"><strong>All AID systems (PANTHER):</strong> treat mild lows with 5–10 g carbohydrate rather than the traditional 15 g; the algorithm has usually already reduced or suspended insulin, and too many carbs cause rebound highs.</div>
+</div>
+<div class="card s6">
+<h2>DKA / ketone safety</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="dka" value="persistent"> Persistent high despite correction</label>
+<label><input type="checkbox" class="dka" value="sitefail"> Suspected interrupted delivery</label>
+<label><input type="checkbox" class="dka" value="ill"> Illness/vomiting/dehydration</label>
+<label><input type="checkbox" class="dka" value="sglt2"> SGLT2 inhibitor exposure</label>
+<label><input type="checkbox" class="dka" value="ketones"> Elevated/rising ketones</label>
+<label><input type="checkbox" class="dka" value="backup"> No clear pump-failure backup plan</label>
+</div>
+<div class="result"><strong>PANTHER rule:</strong> check ketones and replace the infusion set if unexplained hyperglycemia persists (e.g., &gt;300 mg/dL for &gt;2 h).<br><strong>Libre Duo 10 Day:</strong> FDA authorized Aug 25, 2026 as a continuous dual glucose/ketone monitor. Continuous ketone data should augment—not replace—clinical DKA assessment and emergency protocols.</div>
+</div>
+<div class="card">
+<h2>Manual mode / pump-failure backup</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="backup" value="manualsettings"> Manual basal/I:C/CF reviewed</label>
+<label><input type="checkbox" class="backup" value="longacting"> Backup long-acting dose documented when appropriate</label>
+<label><input type="checkbox" class="backup" value="injection"> Injection correction/meal plan available</label>
+<label><input type="checkbox" class="backup" value="ketoneplan"> Ketone/sick-day thresholds documented</label>
+<label><input type="checkbox" class="backup" value="supplies"> Backup insulin, meter, ketone supplies</label>
+<label><input type="checkbox" class="backup" value="clock"> Pump clock/time zone verified</label>
+</div>
+<button onclick="generateSafety()">Generate safety summary</button>
+<div id="safetySummary" class="result">No safety summary generated yet.</div>
+</div>
+</div>
+</section>
+
+<!-- ================= WORKFLOW ================= -->
+<section id="workflow" class="panel">
+<div class="grid">
+<div class="card">
+<h2>Start a pump review</h2>
+<div class="bigchoice">
+<button onclick="setReviewMode('quick')">⚡ Quick 90-second review</button>
+<button onclick="setReviewMode('full')">🔎 Full 5-minute review</button>
+<button onclick="setReviewMode('problem')">🎯 Specific clinical problem</button>
+</div>
+<div id="reviewMode" class="result">Choose a review mode.</div>
+</div>
+<div class="card s4">
+<h2>1. Choose system</h2>
+<select id="reviewSystem" onchange="showNavGuide()">
+<option value="">Select…</option>
+<option value="tandem">Tandem Control-IQ+ (t:slim X2 / Mobi)</option>
+<option value="op5">Omnipod 5</option>
+<option value="780g">MiniMed 780G / Flex</option>
+<option value="ilet">iLet</option>
+<option value="twiist">twiist / Loop</option>
+<option value="manual">Open-loop pump</option>
+</select>
+<div id="navGuide" class="navguide">Select a system for report navigation.</div>
+<div id="workflowLeverGuide" class="result">Select a system to see which settings actually change algorithm behavior.</div>
+</div>
+<div class="card s8">
+<h2>2. What are you trying to answer?</h2>
+<select id="clinicalQuestion" onchange="showQuestionGuide()">
+<option value="">Select clinical question…</option>
+<option value="overnight">Why is glucose rising/falling overnight?</option>
+<option value="breakfast">Is breakfast I:C wrong?</option>
+<option value="correction">Is the correction factor wrong?</option>
+<option value="hypo">Why are lows / defensive eating occurring?</option>
+<option value="delivery">Is this infusion-site / delivery failure?</option>
+<option value="dawn">Dawn vs get-up vs coffee?</option>
+<option value="lateMeal">Why is there a late postmeal rise?</option>
+<option value="aid">Why does AID appear not to be working?</option>
+<option value="roller">Why is the patient roller-coastering?</option>
+</select>
+<div id="questionGuide" class="result">Select a question. The tool will tell you which report to open and what to inspect.</div>
+</div>
+<div class="card">
+<h2>Systematic download interrogation</h2>
+<div class="review-step"><div class="stepnum">1</div><div><strong>VERIFY</strong><br><span class="small">Correct dates, adequate CGM wear, automated-mode %, data gaps, pump exits, current settings, representative period.</span></div></div>
+<div class="review-step"><div class="stepnum">2</div><div><strong>SAFETY</strong><br><span class="small">TBR &lt;70 and &lt;54, severe/rescued lows, overnight lows, prolonged high glucose, suspected delivery failure, ketones.</span></div></div>
+<div class="review-step"><div class="stepnum">3</div><div><strong>GLOBAL PHENOTYPE</strong><br><span class="small">TIR/TAR/TBR, mean/GMI, CV, TDD, U/kg/day, basal/bolus, carbs, boluses/day, TDD trend.</span></div></div>
+<div class="review-step"><div class="stepnum">4</div><div><strong>ALGORITHM WORKLOAD</strong><br><span class="small">How much did AID suspend, reduce, increase or auto-correct? Flat glucose does not prove correct settings.</span></div></div>
+<div class="review-step"><div class="stepnum">5</div><div><strong>LOCALIZE THE PATTERN</strong><br><span class="small">Overnight → dawn/wake → coffee → meals → correction → exercise → late absorption → site-age effect.</span></div></div>
+<div class="review-step"><div class="stepnum">6</div><div><strong>CAUSE BEFORE SETTING</strong><br><span class="small">Signal → delivery → behavior → insulin timing → nutrient timing → physiology → algorithm compensation.</span></div></div>
+<div class="review-step"><div class="stepnum">7</div><div><strong>CHOOSE THE REAL LEVER</strong><br><span class="small">Only adjust a variable that actually influences the selected AID system.</span></div></div>
+<div class="review-step"><div class="stepnum">8</div><div><strong>PROSPECTIVE TEST</strong><br><span class="small">Hypothesis → intervention → predicted CGM response → safety endpoint → reassessment window.</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- ================= SICK DAY ================= -->
+<section id="sickday" class="panel">
+<div class="grid">
+<div class="card">
+<h2>Sick day / suspected pump failure</h2>
+<div class="redpath"><strong>Safety principle:</strong> persistent hyperglycemia in a pump user is not automatically a settings problem. AID can command more insulin without knowing whether insulin is actually reaching the body.</div>
+<div class="checkgrid">
+<label><input type="checkbox" class="sd" value="vomiting"> Vomiting / unable to keep fluids down</label>
+<label><input type="checkbox" class="sd" value="dka"> DKA symptoms / deep breathing / altered mental status</label>
+<label><input type="checkbox" class="sd" value="high"> Persistent hyperglycemia despite correction</label>
+<label><input type="checkbox" class="sd" value="ket"> Blood ketones ≥0.6 mmol/L or urine &gt;trace</label>
+<label><input type="checkbox" class="sd" value="site"> Suspected set/pod/tubing failure</label>
+<label><input type="checkbox" class="sd" value="sglt2"> SGLT2 inhibitor exposure</label>
+</div>
+<label>Blood ketones mmol/L<input id="ketoneVal" type="number" step="0.1"></label>
+<label>Glucose mg/dL<input id="sdGlucose" type="number"></label>
+<label>Hours since last clearly effective insulin<input id="hoursEffective" type="number" step="0.5"></label>
+<button onclick="runSickDay()">Run sick-day / failure algorithm</button>
+<div id="sickOutput" class="result">No analysis yet.</div>
+</div>
+<div class="card s6">
+<h2>Backup insulin plan</h2>
+<label>Backup long-acting insulin<input id="backupBasalName" type="text" placeholder="e.g., glargine"></label>
+<label>Patient-specific backup basal dose (U)<input id="backupBasalDose" type="number" step="0.5"></label>
+<label>Backup meal I:C<input id="backupIC" type="number" step="0.1"></label>
+<label>Backup ISF / CF<input id="backupISF" type="number"></label>
+<label>Correction target<input id="backupTarget" type="number"></label>
+<label>Last long-acting injection time<input id="lastBasalTime" type="datetime-local"></label>
+<div class="orangepath"><strong>Do not auto-calculate the final backup basal dose from TDD alone.</strong> Store a clinician-approved patient-specific dose. Transition dosing must account for recent pump insulin and residual long-acting insulin. iLet displays TDD, basal and meal insulin, which can inform MDI doses.</div>
+</div>
+<div class="card s6">
+<h2>Delivery-failure signature</h2>
+<div class="checkgrid">
+<label><input type="checkbox" class="df" value="rise"> Glucose continues rising</label>
+<label><input type="checkbox" class="df" value="corr"> One or more corrections given</label>
+<label><input type="checkbox" class="df" value="aid"> AID escalating delivery</label>
+<label><input type="checkbox" class="df" value="iob"> Large displayed IOB</label>
+<label><input type="checkbox" class="df" value="noresponse"> Little/no physiologic glucose response</label>
+<label><input type="checkbox" class="df" value="sitechange"> Rapid improvement after new site/injected insulin</label>
+</div>
+<button onclick="analyzeDeliveryFailure()">Analyze signature</button>
+<div id="dfOutput" class="result">No analysis yet.</div>
+</div>
+</div>
+</section>
+
+<!-- ================= SITE MAP ================= -->
+<section id="sitemap" class="panel"><div class="grid"><div class="card"><h2>Longitudinal infusion / CGM site map</h2><p class="small">Track region, equipment, wear duration, tissue quality, failure phenotype and response to relocation. Recurrent regional failure should trigger tissue/site reassessment rather than reflex insulin escalation. Entries live only in this browser tab.</p><div class="grid"><div class="s3"><label>Device<select id="smDevice"><option>Pump infusion set</option><option>Pod</option><option>CGM</option></select></label></div><div class="s3"><label>Region<select id="smRegion"><option>Abdomen — right</option><option>Abdomen — left</option><option>Upper buttock — right</option><option>Upper buttock — left</option><option>Flank — right</option><option>Flank — left</option><option>Upper arm — right</option><option>Upper arm — left</option><option>Thigh — right</option><option>Thigh — left</option><option>Other</option></select></label></div><div class="s3"><label>Set / sensor type<input id="smType" type="text"></label></div><div class="s3"><label>Wear time at problem (h)<input id="smHours" type="number"></label></div><div class="s3"><label>Tissue exam<select id="smTissue"><option>Normal</option><option>Lipohypertrophy suspected</option><option>Scar/fibrosis</option><option>Inflamed/erythematous</option><option>Painful/indurated</option></select></label></div><div class="s3"><label>Failure<select id="smFailure"><option>None</option><option>Rising glucose / poor absorption</option><option>Occlusion/bent cannula</option><option>Leak/dislodgement</option><option>Sensor noise/discordance</option><option>Adhesive failure</option></select></label></div><div class="s3"><label>After relocation<select id="smRecovery"><option>Not assessed</option><option>Rapid improvement</option><option>Partial improvement</option><option>No improvement</option></select></label></div><div class="s3"><label>Date<input id="smDate" type="date"></label></div></div><button onclick="addSiteMapRow()">Add site episode</button> <button class="secondary" onclick="clearSiteMap()">Clear map</button></div><div class="card s8"><h2>Site history</h2><div class="comparewrap"><table id="siteMapTable"><thead><tr><th>Date</th><th>Device</th><th>Region</th><th>Equipment</th><th>Hours</th><th>Tissue</th><th>Failure</th><th>After relocation</th></tr></thead><tbody><tr><td colspan="8">No episodes entered.</td></tr></tbody></table></div></div><div class="card s4"><h2>Pattern detector</h2><div id="siteMapLogic" class="logicbox">Add episodes to detect recurrent regional failure.</div></div><div class="card"><h2>When should imaging enter?</h2><table><tr><th>Clinical state</th><th>Approach</th></tr><tr><td>Normal exam, no unexplained variability</td><td>Routine imaging generally adds little.</td></tr><tr><td>Obvious lipohypertrophy</td><td>Avoid region and correct rotation; imaging is usually unnecessary simply to confirm it.</td></tr><tr><td>Repeated regional absorption failure with equivocal exam</td><td><strong>Consider high-frequency ultrasound</strong> for subclinical lipohypertrophy/fibrotic change.</td></tr><tr><td>Marked unexplained variability + long-standing site reuse</td><td>Ultrasound can be a useful second-line phenotyping tool.</td></tr><tr><td>Research question about pump-site inflammation/microvasculature</td><td>OCT/OCTA has demonstrated abnormalities but is not established for routine clinical management.</td></tr></table></div></div></section>
+
+<!-- ================= SITES ================= -->
+<section id="sites" class="panel">
+<div class="grid">
+<div class="card">
+<h2>Infusion-site failure & equipment node</h2>
+<p class="small">Use for unexplained hyperglycemia, rising insulin requirement, recurrent occlusion, erratic absorption, pain/inflammation, or worsening control with site age.</p>
+<div class="tiergrid">
+<div class="tier"><strong>Mechanical</strong><br><span class="small">Bent/kinked soft cannula • partial dislodgement • occlusion • tubing issue • pressure/trauma • depth mismatch.</span></div>
+<div class="tier"><strong>Tissue / absorption</strong><br><span class="small">Lipohypertrophy • scar tissue • inflammation • overused sites • working muscle • pain.</span></div>
+<div class="tier"><strong>Insulin / handling</strong><br><span class="small">Heat exposure • old insulin • reservoir/set age • air • leakage • connection problem.</span></div>
+</div>
+<div class="checkgrid">
+<label><input type="checkbox" class="siteflag" value="bent"> Bent cannula on removal</label>
+<label><input type="checkbox" class="siteflag" value="occlusion"> Frequent occlusion alarms</label>
+<label><input type="checkbox" class="siteflag" value="scar"> Scar tissue / lipohypertrophy</label>
+<label><input type="checkbox" class="siteflag" value="lean"> Lean/active site or working muscle</label>
+<label><input type="checkbox" class="siteflag" value="pain"> Persistent pain / inflammation</label>
+<label><input type="checkbox" class="siteflag" value="pressure"> Clothing/pressure/trauma</label>
+<label><input type="checkbox" class="siteflag" value="age"> Worsens with site age</label>
+<label><input type="checkbox" class="siteflag" value="improves"> Rapid improvement after site change</label>
+<label><input type="checkbox" class="siteflag" value="recurrent"> Recurrent unexplained failures</label>
+</div>
+<button onclick="analyzeSiteNode()">Analyze site / equipment pattern</button>
+<div id="siteNodeOutput" class="result">No analysis yet.</div>
+</div>
+<div class="card s6">
+<h2>Equipment choice logic</h2>
+<table>
+<tr><th>Pattern</th><th>Consider</th><th>Reasoning</th></tr>
+<tr><td>Recurrent bent soft cannulas</td><td><strong>Steel needle set</strong> or shorter/angled soft set</td><td>ADCES specifically recommends steel when recurrent bending occurs.</td></tr>
+<tr><td>Frequent occlusions despite pump function</td><td>Steel set, shorter catheter, more subcutaneous site, avoid pressure zones, more frequent changes</td><td>Targets kinking/flow interruption and site mechanics.</td></tr>
+<tr><td>Lean / active body type</td><td>Angled soft cannula or shorter catheter</td><td>May reduce contact with working muscle and improve depth control.</td></tr>
+<tr><td>Scar tissue / repeated bent cannulas</td><td>Steel option can be useful</td><td>Manufacturer guidance specifically identifies these phenotypes.</td></tr>
+<tr><td>Persistent pain with steel</td><td>Short flexible catheter + alternate site</td><td>ADCES notes pain may improve with a short flexible catheter.</td></tr>
+<tr><td>Wants fewer changes</td><td>7-day options: Medtronic Extended set (780G/Flex); Mobi tubeless set (cartridge still 3 d)</td><td>Confirm labeled wear for both set and reservoir; cannula-fill interval is the audit point on Tandem.</td></tr>
+</table>
+<div class="warn"><strong>Steel is not inherently superior.</strong> It trades kink resistance for a needle that remains in place and usually requires more frequent replacement. Match equipment to the failure phenotype.</div>
+</div>
+<div class="card s6">
+<h2>Site-management sequence</h2>
+<ol>
+<li>Inspect/palpate sites for lipohypertrophy, scar and irritation.</li>
+<li>Rotate away from repeatedly used regions and working-muscle/pressure zones.</li>
+<li>Match cannula/needle geometry to body habitus and failure pattern.</li>
+<li>Track <strong>hours since insertion → glucose rise → correction response → site change → recovery.</strong></li>
+<li>If high glucose persists with poor response, escalate to pump-failure/ketone pathway rather than stacking through the same site.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ================= CGM ================= -->
+<section id="cgm" class="panel">
+<div class="grid">
+<div class="card">
+<h2>CGM adhesion, noise & error node</h2>
+<p class="small">Separate <strong>adhesion failure</strong> from <strong>measurement failure</strong>. Secure attachment does not guarantee accurate physiology, and patch lift can destabilize an otherwise good sensor.</p>
+<div class="tiergrid">
+<div class="tier"><strong>Adhesion</strong><br><span class="small">Oil/moisture • sweat • friction • hair • early water exposure • edge lift • poor overpatch technique.</span></div>
+<div class="tier"><strong>Signal artifact</strong><br><span class="small">Compression • transient noise • insertion trauma/bleeding • rapid-change lag • early-wear instability.</span></div>
+<div class="tier"><strong>True device/error state</strong><br><span class="small">Sensor error • communication loss • repeated dropouts • implausible values • persistent BGM discordance.</span></div>
+</div>
+<div class="checkgrid">
+<label><input type="checkbox" class="cgmflag" value="lift"> Patch lifting / sensor movement</label>
+<label><input type="checkbox" class="cgmflag" value="sweat"> Heavy sweat / water exposure</label>
+<label><input type="checkbox" class="cgmflag" value="compression"> Compression-low pattern</label>
+<label><input type="checkbox" class="cgmflag" value="noise"> Jagged/noisy trace</label>
+<label><input type="checkbox" class="cgmflag" value="discord"> CGM/BGM discordance</label>
+<label><input type="checkbox" class="cgmflag" value="rapid"> Rapid glucose change / lag context</label>
+<label><input type="checkbox" class="cgmflag" value="firstday"> Early-wear instability</label>
+<label><input type="checkbox" class="cgmflag" value="error"> Sensor error / missing readings</label>
+<label><input type="checkbox" class="cgmflag" value="skin"> Adhesive dermatitis / skin injury</label>
+</div>
+<button onclick="analyzeCGMNode()">Analyze CGM reliability</button>
+<div id="cgmNodeOutput" class="result">No analysis yet.</div>
+</div>
+<div class="card s6">
+<h2>Adhesion ladder</h2>
+<ol>
+<li><strong>Base prep:</strong> flat approved site, clean/dry skin, no lotion/oil, minimize hair, rotate sites.</li>
+<li><strong>Manufacturer overpatch:</strong> use when supplied/recommended.</li>
+<li><strong>Edge reinforcement:</strong> trim loose edges if appropriate and reinforce with medical tape / picture-frame technique.</li>
+<li><strong>Adhesive enhancer:</strong> tackifier may be used under the patch while avoiding the insertion point; allow it to dry.</li>
+<li><strong>Barrier strategy:</strong> for irritation, consider barrier film; leave a clean insertion center and let the film dry completely.</li>
+<li><strong>Additional overpatch:</strong> add only after good base adhesion; do not cover device components contrary to labeling.</li>
+</ol>
+<div class="good"><strong>Sticky-layer approach:</strong> clean/dry skin → optional compatible barrier/tackifier → dry completely → insert through clean center → manufacturer overpatch → edge reinforcement only if needed.</div>
+</div>
+<div class="card s6">
+<h2>Sensor-noise / error algorithm</h2>
+<div class="signal"><strong>First question: does the CGM fit the clinical state?</strong><br>If symptoms, BGM, or trajectory materially disagree, do not let insulin-setting interpretation depend on the CGM until reliability is established.</div>
+<ol>
+<li><strong>Compression?</strong> Abrupt overnight low with rapid recovery after position change → likely artifact.</li>
+<li><strong>Rapid-change lag?</strong> After meal, correction, or exercise, interstitial CGM may lag capillary blood glucose.</li>
+<li><strong>Mechanical instability?</strong> Lifting patch or sensor movement can produce noise.</li>
+<li><strong>Early-wear / insertion trauma?</strong> Bleeding or early instability may temporarily reduce confidence.</li>
+<li><strong>Sensor/communication error?</strong> Follow device-specific troubleshooting; use BGM for treatment when required by labeling.</li>
+<li><strong>Persistent discordance?</strong> Verify BGM technique/plausibility and replace/contact manufacturer per device instructions if error persists.</li>
+</ol>
+<div class="warn"><strong>Do not “calibrate away” unexplained noise unless the specific CGM permits or recommends calibration.</strong> Omnipod 5: keep pod and Dexcom in line of sight to optimize Bluetooth (PANTHER).</div>
+</div>
+<div class="card">
+<h2>How the causal engine should react</h2>
+<table>
+<tr><th>Finding</th><th>Tool response</th></tr>
+<tr><td>Isolated implausible point / compression pattern</td><td>Down-weight interval; do not infer insulin excess from it.</td></tr>
+<tr><td>Jagged trace + patch movement</td><td>Treat as mechanical sensor instability until proven otherwise.</td></tr>
+<tr><td>CGM low but BGM/clinical state normal</td><td>Flag sensor discordance; suspend causal inference from CGM alone.</td></tr>
+<tr><td>CGM high + BGM confirms</td><td>Proceed with delivery/behavior/physiology analysis.</td></tr>
+<tr><td>Repeated errors/dropouts</td><td>Flag dataset low-confidence; quantify missing data before judging AID performance.</td></tr>
+<tr><td>Adhesive dermatitis</td><td>Move to skin-protection strategy; avoid repeated exposure to injured skin.</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ================= ROLLER ================= -->
+<section id="roller" class="panel">
+<div class="grid">
+<div class="card">
+<h2>🎢 Roller-coaster / stacking phenotype</h2>
+<p class="small">Goal: reconstruct the causal chain instead of treating each high and low as an independent defect.</p>
+<div class="checkgrid">
+<label><input type="checkbox" class="roll" value="lateMeal"> Late/missed meal bolus</label>
+<label><input type="checkbox" class="roll" value="manualStack"> Repeated manual correction before prior insulin acted</label>
+<label><input type="checkbox" class="roll" value="mealCorr"> Meal + correction stacking</label>
+<label><input type="checkbox" class="roll" value="aidStack"> Patient correction while AID already increasing insulin</label>
+<label><input type="checkbox" class="roll" value="phantom"> Phantom carb / carb hacking to force insulin</label>
+<label><input type="checkbox" class="roll" value="rescueStack"> Repeated rescue carbohydrates before first treatment declared failure</label>
+<label><input type="checkbox" class="roll" value="cgmlag"> CGM lag may drive repeat treatment</label>
+<label><input type="checkbox" class="roll" value="exercise"> Exercise/delayed exercise effect</label>
+<label><input type="checkbox" class="roll" value="site"> Site/delivery variability</label>
+<label><input type="checkbox" class="roll" value="fear"> Fear-driven overcorrection / defensive eating</label>
+</div>
+<div class="grid">
+<div class="s4"><label>Typical interval between correction boluses (min)<input id="corrInterval" type="number"></label></div>
+<div class="s4"><label>Typical rescue carbs first treatment (g)<input id="rescueFirst" type="number"></label></div>
+<div class="s4"><label>Total rescue carbs before recovery (g)<input id="rescueTotal" type="number"></label></div>
+</div>
+<button onclick="analyzeRoller()">Analyze oscillation</button>
+<div id="rollerOutput" class="result">No analysis yet.</div>
+</div>
+<div class="card">
+<h2>Stacking phenotypes</h2>
+<table>
+<tr><th>Phenotype</th><th>Mechanism</th><th>Download clue</th><th>Common mistake</th></tr>
+<tr><td>Manual correction stacking</td><td>Repeated corrections inside prior insulin action</td><td>Multiple boluses with meaningful IOB followed by late low</td><td>Calling ISF “too weak” from early glucose response</td></tr>
+<tr><td>Meal + correction stacking</td><td>Postmeal rise is treated before meal insulin peaks</td><td>Correction 30–120 min after meal bolus</td><td>Increasing total dose when timing is the problem</td></tr>
+<tr><td>Patient + AID stacking</td><td>User adds insulin while algorithm is already escalating</td><td>Manual correction plus increased automated insulin</td><td>Ignoring algorithm workload</td></tr>
+<tr><td>Phantom-carb stacking</td><td>False carb entry used to force extra insulin</td><td>Carb entries without corresponding food pattern</td><td>Interpreting entered carbs as dietary exposure</td></tr>
+<tr><td>Rescue-carb stacking</td><td>Repeated carbs before initial treatment effect/CGM recovery visible</td><td>Large carb load while AID is already suspended</td><td>Calling rebound high a basal/I:C defect</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section id="calculator" class="panel">
+<div class="grid">
+<div class="card">
+<h2>Insulin dosing & pump-settings cross-check</h2>
+<p class="small">Compare the actual observed regimen with independent reference estimates. These calculations are diagnostic cross-checks, not autonomous dosing instructions.</p>
+<div class="grid">
+<div class="s3"><label>Weight (kg)<input id="cxWeight" type="number" step="0.1"></label></div>
+<div class="s3"><label>Observed TDD (U/day)<input id="cxTdd" type="number" step="0.1"></label></div>
+<div class="s3"><label>Total programmed basal (U/day)<input id="cxBasal" type="number" step="0.1"></label></div>
+<div class="s3"><label>Automated insulin/day if available (U)<input id="cxAuto" type="number" step="0.1"></label></div>
+<div class="s3"><label>Breakfast I:C (g/U)<input id="cxIcB" type="number" step="0.1"></label></div>
+<div class="s3"><label>Lunch I:C (g/U)<input id="cxIcL" type="number" step="0.1"></label></div>
+<div class="s3"><label>Dinner I:C (g/U)<input id="cxIcD" type="number" step="0.1"></label></div>
+<div class="s3"><label>Correction factor / ISF (mg/dL/U)<input id="cxIsf" type="number" step="1"></label></div>
+</div>
+<button onclick="calcCrossCheck()">Calculate & cross-check</button>
+<div id="cxHeadline" class="result">Enter weight, observed TDD, and actual pump settings.</div>
+</div>
+<div class="card">
+<h2>Reference estimates</h2>
+<div id="cxCards" class="formula-grid">
+<div class="formula-card"><span class="small">TDD / weight</span><strong>—</strong></div>
+<div class="formula-card"><span class="small">Basal fraction</span><strong>—</strong></div>
+<div class="formula-card"><span class="small">500-rule I:C</span><strong>—</strong></div>
+<div class="formula-card"><span class="small">1800-rule ISF</span><strong>—</strong></div>
+</div>
+<p class="small"><span class="badge ev">Published</span> ADA 2026: adult T1D insulin requirements are commonly ~0.4–1.0 U/kg/day and basal often ~30–50% of TDD, with substantial individual variation. Conventional 500/1800 rules are starting estimates, not validated individual settings. MiniMed's 780G protocol uses 450/TDD and 1800/TDD starting points.</p>
+</div>
+<div class="card s8">
+<h2>Actual vs reference</h2>
+<div class="comparewrap"><table id="cxTable">
+<thead><tr><th>Variable</th><th>Actual</th><th>Reference 1</th><th>Reference 2</th><th>Difference</th><th>Interpretive use</th></tr></thead>
+<tbody><tr><td colspan="6">Run calculation.</td></tr></tbody>
+</table></div>
+</div>
+<div class="card s4">
+<h2>Cross-check logic</h2>
+<div id="cxLogic" class="logicbox">No result yet.</div>
+</div>
+<div class="card">
+<h2>Formula set</h2>
+<table>
+<tr><th>Cross-check</th><th>Formula</th><th>Status</th><th>Use</th></tr>
+<tr><td>Weight-based TDD</td><td>Observed TDD ÷ kg; context ~0.4–1.0 U/kg/day</td><td><span class="badge ev">ADA 2026</span></td><td>Global insulin-requirement context</td></tr>
+<tr><td>Basal fraction</td><td>Programmed basal ÷ TDD</td><td><span class="badge ev">ADA 2026 context</span></td><td>Sanity check; AID actual basal may differ (40–55% typical on AID)</td></tr>
+<tr><td>I:C conventional</td><td>500 ÷ TDD (450 ÷ TDD on 780G protocol)</td><td><span class="badge ev">Conventional</span></td><td>Starting estimate</td></tr>
+<tr><td>I:C alternatives</td><td>400 ÷ TDD and 300 ÷ TDD</td><td><span class="badge heur">Published pump cohorts</span></td><td>Cross-check, not universal</td></tr>
+<tr><td>ISF conventional</td><td>1800 ÷ TDD</td><td><span class="badge ev">Conventional</span></td><td>Starting estimate</td></tr>
+<tr><td>ISF alternative</td><td>1500 ÷ TDD</td><td><span class="badge heur">Older controlled pump literature</span></td><td>Secondary comparison</td></tr>
+<tr><td>Empirical K</td><td>TDD × actual I:C</td><td><span class="badge heur">Pattern descriptor</span></td><td>Compare meal-specific insulin need</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ================= v7: PUMP FEATURES ================= -->
+<section id="features" class="panel">
+<div class="card">
+<h2>Pump features (US, December 2026)</h2>
+<p class="small"><span class="badge device">Device documentation</span> Algorithm rows checked against the PANTHER/danatech C|A|R|E|S device comparison chart (Nov 2026); hardware rows from manufacturer, ADCES danatech and ADA Consumer Guide pages. <em class="small" style="color:#8a5a00">Italic amber</em> = not confirmed in a primary source on Dec 15, 2026; verify on the label.</p>
+<div class="grid">
+<div class="s6"><label>Filter rows<input id="f_q" type="search" placeholder="e.g., water, Libre, phone, T2D, 7 d"></label></div>
+<div class="s6"><label>Section<select id="f_sec"><option value="">All sections</option></select></label></div>
+</div>
+<div class="colpick" id="f_cols"></div>
+<div class="comparewrap"><table class="feat" id="f_table"></table></div>
+<p class="small">Also FDA-cleared, not yet in the table: <strong>Beta Bionics Mint</strong> (Sep 2026), a two-piece app-controlled patch pump (200 U, 3-day wear, IPX8 5 ft/60 min; Dexcom G7, G7 15 Day, Libre 3 Plus). <strong>Libre Duo 10 Day</strong> glucose-ketone sensor (Aug 2026). CamAPS FX is not commercially available in the US.</p>
+</div>
+</section>
+
+<!-- ================= DEVICES / LEVERS ================= -->
+<section id="devices" class="panel">
+<div class="card">
+<h2>Major AID system comparison: what actually moves the algorithm</h2>
+<p class="small"><span class="badge device">Current device documentation</span> Separate <strong>direct algorithm inputs</strong> from bolus-only/manual-mode settings. A setting that exists on the pump is not necessarily a lever for automated insulin delivery.</p>
+<div class="comparewrap"><table class="compare">
+<tr><th>System</th><th>Direct AID / algorithm levers</th><th>Indirect / bolus levers</th><th>Does not directly tune AID</th><th>Clinical implication</th></tr>
+<tr><td><strong>Tandem Control‑IQ+ (t:slim X2, Mobi)</strong></td><td><strong>Programmed basal</strong> and <strong>correction factor</strong>; <strong>Sleep</strong> (112.5–120, no auto-corrections) and <strong>Exercise</strong> (140–160) activities change treatment ranges. Weight and TDI entered at setup.</td><td><strong>I:C</strong> changes meal bolus delivery and therefore downstream glucose/IOB.</td><td>Treatment range fixed (112.5–160 day); auto-corrections aim at 110 and max once/hour when predicted &gt;180; <strong>insulin duration fixed at 5 h</strong>.</td><td>For repeated over/under-delivery, inspect basal + CF + activity schedule; do not try to tune target or DIA.</td></tr>
+<tr><td><strong>Omnipod 5</strong></td><td><strong>Target Glucose</strong> (100–150, multiple segments) is the only adjustable setting that directly changes SmartAdjust; <strong>Activity</strong> (target 150, ~50% less adaptive basal, 1–24 h).</td><td><strong>I:C, CF, Correct Above, Reverse Correction, DIA</strong> change SmartBolus; boluses change TDI, which updates adaptive basal at each Pod change.</td><td>After initiation, <strong>programmed basal and Max Basal do not change SmartAdjust</strong>; no automatic correction boluses (basal can rise to 400% of adaptive basal).</td><td>Think target → bolus adequacy/TDI → adaptive basal (lags to next Pod) → delivery/site/sensor.</td></tr>
+<tr><td><strong>MiniMed 780G / Flex</strong></td><td><strong>SmartGuard target</strong> (100/110/120, one per 24 h), <strong>AIT</strong> (2 h most aggressive) and <strong>I:C</strong>; auto-corrections (on/off) up to every 5 min when &gt;120.</td><td>Carb entry and meal bolusing; Meal Detection backs up missed meals.</td><td><strong>Basal rates and CF are not adjustable in SmartGuard</strong> (PANTHER). Temp Target 150 disables auto-corrections.</td><td>If SmartGuard is too weak or aggressive, reason through target + AIT + I:C; auto-correction share is a bolus-behavior signal.</td></tr>
+<tr><td><strong>iLet Bionic Pancreas</strong></td><td><strong>CGM Target</strong> (Usual 120 / Lower 110 / Higher 130; up to 2 per 24 h). Weight at initialization only.</td><td><strong>Meal announcement</strong> (Breakfast/Lunch/Dinner × Usual/More/Less) drives adaptive meal dosing.</td><td>No basal, I:C, CF or AIT; no manual boluses.</td><td>Evaluate target, announcement quality (“More” &gt;30%, announcing to correct highs), delivery, CGM. First week: announce meals ≥4 h apart, mostly “Usual”.</td></tr>
+<tr><td><strong>twiist (twiist Loop)</strong></td><td><strong>Basal rates, maximum basal rate</strong> (~5× highest basal) and <strong>correction range</strong> (87–180, multiple/day) per PANTHER; 6-h prediction recalculated every 5 min.</td><td>I:C, ISF, carb entries and <strong>absorption time</strong> drive boluses and enter the prediction. Pre-meal (67–130) and Workout (87–250) presets.</td><td><strong>No automatic correction boluses</strong> (raises basal up to max basal instead); AIT not adjustable; no learning over time.</td><td>A mismatch between personal settings and physiology propagates directly into prediction and automated basal. Check max basal is not capping response.</td></tr>
+<tr><td><strong>Open-loop / manual pump</strong></td><td>No AID algorithm.</td><td><strong>Basal, I:C, ISF/CF, target and DIA</strong> govern conventional pump dosing.</td><td>—</td><td>Use conventional pump-setting logic after excluding sensor, delivery, absorption and behavior confounders.</td></tr>
+</table></div>
+</div>
+<div class="card">
+<h2>Device-specific algorithm lever checker</h2>
+<div class="grid">
+<div class="s4"><label>Pump / AID system<select id="leverSystem" onchange="showLeverMatrix()"><option value="">Select…</option><option value="tandem">Tandem Control-IQ+</option><option value="op5">Omnipod 5</option><option value="780g">MiniMed 780G / Flex</option><option value="ilet">iLet Bionic Pancreas</option><option value="twiist">twiist / Loop</option><option value="manual">Open-loop pump</option></select></label></div>
+<div class="s4"><label>Proposed parameter change<select id="leverParam" onchange="showLeverMatrix()"><option value="">Select…</option><option value="basal">Basal profile/rate</option><option value="ic">I:C ratio</option><option value="cf">Correction factor / ISF</option><option value="target">Target / correction range</option><option value="dia">DIA / AIT / insulin action</option><option value="mode">Activity / sleep / exercise mode</option><option value="meal">Meal announcement / carb-entry behavior</option></select></label></div>
+<div class="s4"><label>Clinical intent<select id="leverIntent"><option>Overnight control</option><option>Postmeal control</option><option>Correction behavior</option><option>Hypoglycemia reduction</option><option>Exercise</option><option>Global hyperglycemia</option></select></label></div>
+</div>
+<div id="leverMatrixOutput" class="result">Select a system and parameter. The tool will state whether that change directly alters AID behavior, acts indirectly through boluses/TDI, is manual-mode only, or is unavailable.</div>
+</div>
+<div class="card">
+<h2>Which lever to pull, by problem</h2>
+<div class="comparewrap"><table class="compare">
+<tr><th>Problem</th><th>Control-IQ+</th><th>780G / Flex</th><th>Omnipod 5</th><th>iLet</th><th>twiist</th></tr>
+<tr><td>Post-meal highs</td><td>Strengthen CR; pre-bolus; announce every meal</td><td>Strengthen ICR (main lever); pre-bolus; target 100 and AIT 2 h</td><td>Strengthen IC ratio; pre-bolus; lower target</td><td>Accurate announcements; revisit “Usual” size</td><td>Strengthen CR; absorption time; pre-meal preset</td></tr>
+<tr><td>Overnight highs</td><td>Programmed basal and CF; sleep schedule</td><td>Lower target; shorter AIT</td><td>Lower overnight target segment</td><td>“Lower” secondary target</td><td>Basal rates; correction range; check max basal</td></tr>
+<tr><td>Overnight lows</td><td>Reduce overnight basal; weaken CF; check sleep schedule</td><td>Raise target; longer AIT</td><td>Raise overnight target</td><td>“Higher” secondary target</td><td>Reduce basal; raise correction range</td></tr>
+<tr><td>Exercise lows</td><td>Exercise activity (140–160)</td><td>Temp target 150</td><td>Activity (150, ~50% less basal)</td><td>Higher target temporarily; pause insulin</td><td>Workout preset</td></tr>
+<tr><td>Too many algorithm corrections</td><td>Announce meals; strengthen CR</td><td>Strengthen ICR</td><td>n/a (no auto boluses)</td><td>n/a</td><td>n/a (no auto boluses); review CR and basal</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- ================= REFS ================= -->
+<section id="refs" class="panel">
+<div class="card">
+<h2>Verified evidence core</h2><p class="small">Curated for traceability; guideline/manufacturer statements are separated from observational evidence and tool heuristics.</p>
+<ol>
+<li>American Diabetes Association. <strong>Standards of Care in Diabetes—2026, Section 7: Diabetes Technology.</strong> <a target="_blank" rel="noopener" href="https://diabetesjournals.org/care/article/49/Supplement_1/S150/163922/7-Diabetes-Technology-Standards-of-Care-in">Resource</a></li>
+<li>American Diabetes Association. <strong>Standards of Care—2026, Section 6: Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises.</strong> <a target="_blank" rel="noopener" href="https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/6-Glycemic-Goals-Hypoglycemia-and-Hyperglycemic">Resource</a></li>
+<li>Consensus Recommendations for the Use of Automated Insulin Delivery Technologies in Clinical Practice. <strong>Endocrine Reviews.</strong> <a target="_blank" rel="noopener" href="https://academic.oup.com/edrv/article/44/2/254/6692818">Resource</a></li>
+<li><strong>Insulin Pump Guide for Health Care Professionals: Settings, Interpretation, and Adjustment.</strong> Endocrine Practice. 2026;32(4):651–664. <a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/pii/S1530891X26000066">Resource</a></li>
+<li><strong>PANTHER Program: Device Comparison Chart (C|A|R|E|S framework), November 2026.</strong> <a target="_blank" rel="noopener" href="https://www.pantherprogram.org/device-comparison-chart">Resource</a></li>
+<li><strong>PANTHER Program Clinic Tools</strong> (device-specific PANTHERtools). <a target="_blank" rel="noopener" href="https://www.pantherprogram.org/clinic-tools">Resource</a></li>
+<li><strong>ADCES: AID comparison (C|A|R|E|S), July 2026.</strong> <a target="_blank" rel="noopener" href="https://www.adces.org/docs/default-source/panthertools/aid-comparison-carese_july-2026.pdf">PDF</a></li>
+<li><strong>diaTribe: 42 Factors That Affect Blood Glucose.</strong> <a target="_blank" rel="noopener" href="https://diatribe.org/diabetes-management/42-factors-affect-blood-glucose">Resource</a></li>
+<li><strong>Lipohypertrophy and Insulin: Diabetes Technology Society update.</strong> <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10658672/">Resource</a></li>
+<li><strong>FDA: Libre Duo 10 Day Continuous Dual Glucose Ketone Monitoring System.</strong> <a target="_blank" rel="noopener" href="https://www.fda.gov/news-events/press-announcements/fda-authorizes-first-wearable-device-continuously-monitors-both-ketone-levels-and-blood-sugar">FDA</a></li>
+<li>Endotext. <strong>The Management of Type 1 Diabetes.</strong> <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK279114/">Resource</a></li>
+<li>King et al. <strong>CGM-guided insulin pump basal rate adjustment.</strong> <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/25827055/">PubMed</a></li>
+<li>Luijf et al. <strong>Premeal injection of rapid-acting insulin reduces postprandial excursions.</strong> <a target="_blank" rel="noopener" href="https://diabetesjournals.org/care/article/33/10/2152/28352/Premeal-Injection-of-Rapid-Acting-Insulin-Reduces">Resource</a></li>
+<li>Cobry et al. <strong>Timing of meal insulin boluses.</strong> <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/20151766/">PubMed</a></li>
+<li>Parthasarathy et al. <strong>Gastric emptying impacts timing of meal glucose peak in T1D.</strong> <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/29659867/">PubMed</a></li>
+<li>Lee et al. <strong>Dual-wave bolus for high-fat meals.</strong> <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/15575341/">PubMed</a></li>
+<li><strong>Prandial Insulin Adjustments in Gastroparesis and Type 1 Diabetes.</strong> 2026 review/Delphi consensus. <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42637002/">PubMed</a></li>
+<li><strong>Carbohydrate-to-insulin ratio in CSII.</strong> <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/25519294/">PubMed</a></li>
+<li><strong>Diurnal Pattern of Insulin Action in Type 1 Diabetes.</strong> <a target="_blank" rel="noopener" href="https://diabetesjournals.org/diabetes/article/62/7/2223/33727/Diurnal-Pattern-of-Insulin-Action-in-Type-1">Resource</a></li>
+<li>ADA Standards of Care 2026, Section 9 (TDD ~0.4–1.0 U/kg/day; basal ~30–50%). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185/">Full text</a></li>
+<li>Review of Insulin-Dosing Formulas for CSII. <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4960276/">PMC</a></li>
+</ol>
+<h3>Device documentation</h3>
+<ol>
+<li>Tandem: Control-IQ+ technology (HCP). <a target="_blank" rel="noopener" href="https://www.tandemdiabetes.com/healthcare-professionals/learning-center/control-iq-technology-intelligent-technology-optimized-outcomes">Manufacturer</a> · Personal Profiles with Control-IQ <a target="_blank" rel="noopener" href="https://www.tandemdiabetes.com/support-center/pumps-and-supplies/automated-insulin-delivery/article/using-personal-profiles-with-control-iq">Support</a></li>
+<li>Tandem Mobi tubeless FDA clearance (Nov 13, 2026). <a target="_blank" rel="noopener" href="https://finviz.com/news/422583/tandem-mobi-now-fda-cleared-as-worlds-first-and-only-tubeless-aid-system-with-up-to-seven-days-of-wear">Release</a> · Mobi Android (Mar 4, 2026) <a target="_blank" rel="noopener" href="https://investor.tandemdiabetes.com/node/16811/pdf">Release</a></li>
+<li>MiniMed Flex FDA clearance (Mar 18, 2026). <a target="_blank" rel="noopener" href="https://news.minimed.com/2026-03-18-MiniMed-Announces-FDA-Clearance-of-MiniMed-Flex-TM-,-the-Companys-Smallest-Insulin-Pump-Featuring-Its-First-Smartphone-Controlled-Design">Release</a></li>
+<li>MiniMed 780G: SmartGuard <a target="_blank" rel="noopener" href="https://origin.medtronicdiabetes.com/customer-support/minimed-780g-system-support/smartguard-technology">Support</a> · ADCES danatech product detail <a target="_blank" rel="noopener" href="https://www.adces.org/danatech/insulin-pumps/find-and-compare-insulin-pumps/product-detail/minimed-780g-system">danatech</a> · Therapy management protocol <a target="_blank" rel="noopener" href="https://www.medtronic.com/content/dam/medtronic-wide/public/united-states/products/diabetes/mm780g-therapy-management-protocol.pdf">PDF</a></li>
+<li>Omnipod 5 provider algorithm resource. <a target="_blank" rel="noopener" href="https://www.omnipod.com/hcp/clinical-resources/provider-resources/omnipod-5-algorithm">Manufacturer</a> · Sensor integrations <a target="_blank" rel="noopener" href="https://www.omnipod.com/what-is-omnipod/omnipod-5/sensors">Manufacturer</a></li>
+<li>Beta Bionics iLet HCP resource. <a target="_blank" rel="noopener" href="https://www.betabionics.com/hcp/">Manufacturer</a> · Eversense 365 integration (Nov 2026) <a target="_blank" rel="noopener" href="https://www.techrepublic.com/article/news-eversense-365-ilet-insulin-pump-integration/">News</a> · Mint clearance (Sep 2026) <a target="_blank" rel="noopener" href="https://www.hcplive.com/view/fda-clears-beta-bionics-mint-insulin-patch-pump-for-diabetes">News</a></li>
+<li>twiist: Loop and FAQ <a target="_blank" rel="noopener" href="https://www.twiist.com/faq">Manufacturer</a> · ADCES product detail <a target="_blank" rel="noopener" href="https://adces.org/danatech/insulin-pumps/find-and-compare-insulin-pumps/product-detail/twiist-by-sequel">danatech</a> · ADA Consumer Guide specs <a target="_blank" rel="noopener" href="https://consumerguide.diabetes.org/node/1236">ADA</a></li>
+<li>Hardware cross-check (secondary; use for leads only): diabetesnet pump comparison 2026. <a target="_blank" rel="noopener" href="https://www.diabetesnet.com/diabetes-technology/insulin-pumps/pump-comparison/">Resource</a></li>
+</ol>
+<h3>Operational pump-review and safety references</h3>
+<ol>
+<li>ADCES danatech. Troubleshooting Unexplained Hyperglycemia: ketone ≥0.6 mmol/L/&gt;trace threshold; injected correction with known-good insulin; failure to fall within ~2 h as escalation trigger. <a target="_blank" rel="noopener" href="https://www.adces.org/education/danatech/insulin-pumps/troubleshooting-pumps/troubleshooting-unexplained-hyperglycemia">Source</a></li>
+<li>ADCES danatech. AID & Insulin Pump Back-Up Plans. <a target="_blank" rel="noopener" href="https://www.adces.org/education/danatech/insulin-pumps/troubleshooting-pumps/pump-back-up-plans">Source</a></li>
+<li>Tandem Source Professional reports. <a target="_blank" rel="noopener" href="https://www.tandemdiabetes.com/healthcare-professionals/tandem-source-professional">Source</a></li>
+<li>Omnipod 5/Glooko clinician guide. <a target="_blank" rel="noopener" href="https://www.omnipod.com/hcp/blog/tips-guidelines/glooko">Source</a></li>
+<li>Medtronic CareLink reports. <a target="_blank" rel="noopener" href="https://origin.medtronicdiabetes.com/customer-support/carelink-software-support/carelink-reports">Source</a></li>
+<li>ADCES infusion-set troubleshooting; Medtronic set comparison <a target="_blank" rel="noopener" href="https://origin.medtronicdiabetes.com/customer-support/infusion-set-support/compare-set">Manufacturer</a>; Tandem TruSteel <a target="_blank" rel="noopener" href="https://www.tandemdiabetes.com/products/infusion-sets/trusteel">Manufacturer</a></li>
+<li>Dexcom adhesion and sensitive-skin guidance <a target="_blank" rel="noopener" href="https://www.dexcom.com/faqs/adhesive-tips">Manufacturer</a>; Guardian 4 taping <a target="_blank" rel="noopener" href="https://origin.medtronicdiabetes.com/customer-support/sensors-and-transmitters-support/guardian-4-sensor">Manufacturer</a></li>
+</ol>
+<div class="notice"><strong>Heuristic policy:</strong> reproducibility requirements, ±30 mg/dL fasting-stability convention, 15% TDD-change flag, correction-response ratio flags, 30% settings-vs-TDD flag, algorithm-correction share &gt;⅓ flag, coffee challenge logic and morning-slope classifications are clinician-tool heuristics unless explicitly cited. They are not guideline dosing thresholds.</div>
+</div>
+</section>
+</main>
+<footer>© 2026 Thread Medicine · Anthony Pick, MD, CDCES, CCD, MSCP. Educational clinical decision support for licensed clinicians; not a medical device and not patient-specific advice. Device facts verified December 15, 2026; device software and labeling change.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const tips={
+unknown:"Select the platform before interpreting settings.",
+control:"Control-IQ+: basal and correction factor feed the algorithm; I:C drives meal boluses. Treatment range and 5-h insulin duration are fixed; Sleep and Exercise activities change ranges.",
+op5:"Omnipod 5: Target Glucose is the only direct SmartAdjust lever (plus Activity). I:C matters for meals; manual basal, CF and DIA do not directly tune SmartAdjust. No automatic correction boluses.",
+"780g":"MiniMed 780G / Flex: focus on SmartGuard target, I:C and AIT. Basal and CF are not adjustable in SmartGuard.",
+ilet:"iLet: no conventional basal/I:C/ISF tuning. Focus on CGM target and meal-announcement quality.",
+twiist:"twiist Loop: basal rates, max basal and correction range drive automated basal (PANTHER); I:C, ISF and absorption time drive boluses and the prediction. No automatic correction boluses.",
+manual:"Open-loop pump: conventional basal/I:C/ISF/action-time interpretation applies directly."
+};
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active"); $(b.dataset.tab).classList.add("active");
+ if(history.replaceState)history.replaceState(null,"","#"+b.dataset.tab);
+}));
+(function(){const h=location.hash.slice(1);const b=document.querySelector('.tab[data-tab="'+h+'"]');if(b)b.click();})();
+$("system").addEventListener("change",e=>$("systemTip").textContent=tips[e.target.value]);
+
+function n(id){const el=$(id);if(!el)return null;const v=parseFloat(el.value);return Number.isFinite(v)?v:null}
+function vals(cls){return [...document.querySelectorAll("."+cls+":checked")].map(x=>x.value)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+/* ---------- v7: 8-step review ---------- */
+function runEight(){
+ const rows=[]; const flags=[];
+ const add=(step,st,txt)=>{rows.push([step,st,txt]); if(st==="bad")flags.push(step+": "+txt)};
+ const days=n("e_days"),wear=n("e_wear"),auto=n("e_auto"),sys=$("e_sys").value;
+ // 0
+ if(days===null&&wear===null)add("0. Data","na","Enter days and CGM wear.");
+ else if((days!==null&&days<14)||(wear!==null&&wear<70))add("0. Data","bad",`${days??"?"} days, CGM wear ${wear??"?"}%. Report can't support dose decisions; fix sensor wear, connectivity or upload first.`);
+ else add("0. Data","ok",`${days} days, CGM wear ${wear}%.`);
+ // 1
+ const tbr=n("e_tbr"),t54=n("e_tbr54"),lt=$("e_lowtime").value;
+ const ltxt={night:"overnight cluster: check overnight basal/target, sleep schedule, evening corrections",postmeal:"2–4 h post-meal: ICR too strong or carbs overestimated",postcorr:"after manual corrections: stacking or ISF too strong",exercise:"exercise-related: activity mode/preset timing",random:"scattered"}[lt];
+ if(tbr===null&&t54===null)add("1. Hypoglycemia","na","Enter TBR.");
+ else if((tbr!==null&&tbr>=4)||(t54!==null&&t54>=1)||lt==="night"||lt==="postmeal"||lt==="postcorr")add("1. Hypoglycemia","bad",`TBR ${tbr??"?"}% (<54: ${t54??"?"}%)${ltxt?"; "+ltxt:""}. Address lows before highs. Treat mild lows with 5–10 g on AID.`);
+ else add("1. Hypoglycemia","ok",`TBR ${tbr??"?"}%, <54 ${t54??"?"}%.`);
+ // 2a
+ const site=n("e_site"),lab=n("e_sitelabel"),res=n("e_res"),pod=$("e_pod").checked;
+ if(site===null)add("2a. Site interval","na","Enter site/set change interval.");
+ else{
+  const limit=pod?3:(lab||3); let bad=site>limit+0.25; let t=`Site change every ${site} d (labeled ${limit} d).`;
+  if(!pod&&res!==null&&site>=res*1.6){bad=true;t+=` Set/cannula changed about ${(site/res).toFixed(1)}× less often than reservoir (every ${res} d): sites likely worn ${site} d.`}
+  add("2a. Site interval",bad?"bad":"ok",t+(bad?" Teach set change with every reservoir change; check glucose by site day.":""));
+ }
+ // 2b
+ const occ=n("e_occ"),emp=n("e_empty");
+ if(occ===null&&emp===null)add("2b. Delivery alarms","na","Enter alarm counts.");
+ else if((occ||0)>0||(emp||0)>1)add("2b. Delivery alarms","bad",`${occ||0} occlusion(s), ${emp||0} empty-reservoir alarm(s). Review insertion site and set type; ketone and set-change rule for unexplained highs (>300 for >2 h).`);
+ else add("2b. Delivery alarms","ok","No occlusions; reservoir planning adequate.");
+ // 2c
+ if(res===null)add("2c. Reservoir interval","na","Enter reservoir/cartridge interval.");
+ else{const rl=pod?3:(sys==="780g"?7:3);add("2c. Reservoir interval",res>rl+0.25?"bad":"ok",`Reservoir every ${res} d (typical label ${rl} d${sys==="780g"?" with Extended reservoir":""}).${res>rl+0.25?" Match fill to ~2–3 days of TDD.":""}`)}
+ // 2d
+ add("2d. CGM continuity",$("e_sig").value==="freq"?"bad":"ok",$("e_sig").value==="freq"?"Frequent signal-loss/out-of-range alerts: keep pump/phone and sensor on the same side and in range; check compression.":"No continuity problem flagged.");
+ // 3
+ if(sys==="manual")add("3. Automation","na","Open-loop pump.");
+ else if(auto===null)add("3. Automation","na","Enter time in automation.");
+ else{let t=`Automation ${auto}%.`;let bad=auto<90;if($("e_sleep").value==="no"&&sys==="tandem"){bad=true;t+=" No sleep schedule set."}
+  add("3. Automation",bad?"bad":"ok",t+(bad?" Find and remove the reason for each exit (sensor, BG-required prompts, Safe Basal, connectivity).":""))}
+ // 4
+ const ce=n("e_carbent"),ac=n("e_autocorr");let b4=[];
+ if(sys!=="ilet"&&ce!==null&&ce<2.5)b4.push(`only ${ce} carb entries/day: unannounced or missed meals`);
+ if(sys==="ilet"&&ce!==null&&ce<2)b4.push(`only ${ce} meal announcements/day`);
+ if(ac!==null&&ac>33&&(sys==="tandem"||sys==="780g"))b4.push(`algorithm corrections ${ac}% of bolus insulin: AID is covering meals late`);
+ if($("e_over").value==="yes")b4.push("frequent calculator overrides: ask why; settings may be wrong or distrusted");
+ if(ce===null&&ac===null)add("4. Meal & bolus","na","Enter carb entries and auto-correction share.");
+ else add("4. Meal & bolus",b4.length?"bad":"ok",b4.length?b4.join("; ")+". Announce meals and pre-bolus 10–20 min; strengthen ICR only after behavior is fixed.":"Meal announcement adequate.");
+ // 5
+ const tir=n("e_tir"),t250=n("e_tar250"),cv=n("e_cv");
+ if(tir===null)add("5. Range / time blocks","na","Enter TIR.");
+ else{const bad=tir<70||(t250!==null&&t250>5)||(cv!==null&&cv>36);add("5. Range / time blocks",bad?"bad":"ok",`TIR ${tir}%${t250!==null?", >250 "+t250+"%":""}${cv!==null?", CV "+cv+"%":""}. Targets: TIR >70%, >250 <5%, CV ≤36%. Localize by block (overnight, pre-breakfast, post-meal, evening) and use the lever table for this system.`)}
+ // 6
+ const tdd=n("e_tdd"),bp=n("e_basal"),icr=n("e_icr"),isf=n("e_isf"),wt=n("e_wt");let s6=[];
+ if(tdd){const eicr=(sys==="780g"?450:500)/tdd,eisf=1800/tdd;
+  if(icr&&Math.abs(icr-eicr)/eicr>0.3)s6.push(`ICR 1:${icr} vs ${(sys==="780g"?450:500)}/TDD ≈ 1:${eicr.toFixed(1)} (${((icr-eicr)/eicr*100).toFixed(0)}%)`);
+  if(isf&&Math.abs(isf-eisf)/eisf>0.3)s6.push(`ISF ${isf} vs 1800/TDD ≈ ${eisf.toFixed(0)} (${((isf-eisf)/eisf*100).toFixed(0)}%)`);
+  if(wt)s6.push(`TDD ${(tdd/wt).toFixed(2)} U/kg/d (info)`);}
+ if(bp!==null&&bp>60)s6.push(`basal ${bp}% of TDD: meals likely covered by basal/algorithm`);
+ if($("e_backup").checked)s6.push("unsafe backup profile: delete or fix");
+ if($("e_weightold").checked)s6.push("outdated weight/TDI: correct");
+ if(sys==="ilet"||sys==="op5")s6.push("note: on "+(sys==="ilet"?"iLet, ICR/ISF don't exist":"Omnipod 5, ICR/ISF affect SmartBolus only"));
+ const s6bad=s6.some(x=>!x.startsWith("TDD ")&&!x.startsWith("note"));
+ add("6. Settings sanity",tdd===null&&!s6.length?"na":(s6bad?"bad":"ok"),s6.length?s6.join("; ")+". Estimates spot outliers; they are not dosing rules.":"Within ~30% of TDD estimates.");
+ // 7
+ add("7. Plan",$("e_change").value?"ok":"na",$("e_change").value?`One primary change: ${$("e_change").value}.`:"Pick ONE primary change and a recheck metric.");
+ const cls={ok:"ok",bad:"bad",na:"na"},lbl={ok:"Pass",bad:"Flag",na:"—"};
+ $("e_out").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td><span class="flag ${cls[r[1]]}">${lbl[r[1]]}</span></td><td>${esc(r[2])}</td></tr>`).join("");
+ // note
+ const g=id=>{const v=$(id).value;return v===""?"__":v};
+ const sysName=$("e_sys").selectedOptions[0].text;
+ const note=`PUMP/AID DOWNLOAD INTERPRETATION
+System: ${$("e_sys").value?sysName:"___"}, CGM: ${g("e_cgm")}. Period: ${g("e_days")} days.
+Data: CGM wear ${g("e_wear")}%; time in automation ${g("e_auto")}%.
+Metrics: mean ${g("e_mean")} mg/dL, GMI ${g("e_gmi")}%, CV ${g("e_cv")}%. TIR ${g("e_tir")}%, TAR ${g("e_tar")}% (>250 ${g("e_tar250")}%), TBR ${g("e_tbr")}% (<54 ${g("e_tbr54")}%).
+Insulin: TDD ${g("e_tdd")} U${tdd&&wt?" ("+(tdd/wt).toFixed(2)+" U/kg)":""}, basal ${g("e_basal")}%; carb entries ${g("e_carbent")}/day; algorithm corrections ${g("e_autocorr")}% of bolus.
+Delivery: site change every ${g("e_site")} d; reservoir every ${g("e_res")} d; occlusions ${g("e_occ")}; empty reservoir ${g("e_empty")}; CGM signal loss ${$("e_sig").value==="freq"?"frequent":"rare"}.
+Flags: ${flags.length?"\n - "+flags.join("\n - "):"none"}
+Assessment: ___
+Plan: primary change ${$("e_change").value||"___"}; behavior goal ${$("e_behav").value||"___"}; recheck ${$("e_recheck").value||"___"} in ${g("e_weeks")} weeks.`;
+ $("e_note").textContent=note;
+}
+function copyNote(){const t=$("e_note").textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});}
+$("e_sys").addEventListener("change",()=>{if($("e_sys").value==="op5"){$("e_pod").checked=true}});
+
+/* ---------- v7: features table ---------- */
+const SYS=["t:slim X2","Tandem Mobi","MiniMed 780G","MiniMed Flex","Omnipod 5","iLet","twiist"];
+const V="§"; // prefix marks "verify on label"
+const FEAT=[
+["Algorithm",[
+ ["Algorithm","Control-IQ+","Control-IQ+","SmartGuard (Meal Detection)","SmartGuard (Meal Detection)","SmartAdjust","iLet adaptive","twiist Loop (Tidepool Loop)"],
+ ["Basal automation","Adjusts programmed basal every 5 min from 30-min prediction, aiming for target range","Same as t:slim X2","“Auto Basal” from TDI (updated at midnight), adjusted every 5 min","Same as 780G","“Adaptive Basal” from TDI, updated each Pod change; every 5 min from 60-min prediction; up to 400% of adaptive basal","Initialized by weight; adapts basal from glucose patterns","Adjusts programmed basal every 5 min from 6-h prediction, aiming for mid correction range"],
+ ["Automatic correction boluses","Max once/h if predicted >180 in 30 min (60% of correction to 110); none in Sleep","Same as t:slim X2","Up to every 5 min if >120; can be turned off","Same as 780G","None (raises basal instead)","Up to every 5 min if CGM > target; all doses automated, no manual boluses","None (raises basal up to max basal)"],
+ ["Target","Fixed range 112.5–160","Fixed range 112.5–160","100, 110 or 120; one per 24 h","100, 110 or 120; one per 24 h","100–150 in 10s (100 US only); multiple per day","Usual 120, Lower 110, Higher 130; up to 2 per 24 h","Correction range 87–180; multiple per day"],
+ ["Settings that impact automated delivery","Basal rates, correction factor","Basal rates, correction factor","Auto Basal Target, AIT (2 h most aggressive)","Auto Basal Target, AIT","Target Glucose","CGM Target","Basal rates, max basal (~5× highest basal), correction range"],
+ ["Adjustable in AID: basal / I:C / CF / AIT","Yes / Yes / Yes / No (5 h)","Yes / Yes / Yes / No (5 h)","No / Yes / No / Yes","No / Yes / No / Yes","No / Yes / Yes / Yes","None (no pump settings)","Yes / Yes / Yes / No"],
+ ["Meal dosing","Carb entry in bolus calculator","Carb entry","Carb entry; Meal Detection backs up missed meals","Carb entry; Meal Detection","Carb entry (SmartBolus uses CGM value and trend)","Meal announcement: Usual / More / Less","Carb entry with absorption time"],
+ ["Special modes","Sleep (112.5–120, no auto-corrections); Exercise (140–160)","Sleep; Exercise","Temp Target 150 (30 min–24 h, no auto-corrections)","Temp Target 150","Activity: target 150, ~50% less adaptive basal, 1–24 h","Pause insulin","Pre-meal preset (67–130, up to 1 h); Workout preset (87–250)"],
+ ["When CGM is lost","No limited mode; manual (programmed basal) after 20 min; Control-IQ resumes automatically","Same as t:slim X2","Safe Basal; must enter BG before “time to exit” or reverts to Manual","Same as 780G","Automated: Limited after 20 min; never exits to Manual by itself","BG-run mode up to 72 h (enter BGs); no manual mode","No limited mode; programmed basal within 30 min after >15 min without CGM"]
+]],
+["Hardware",[
+ ["Form","Tubed; touchscreen","Screenless; tubed or tubeless (cleared Nov 12, 2026)","Tubed; screen + buttons","Screenless; tubed (cleared Mar 2026)","Tubeless Pod","Tubed; touchscreen","Tubed; two-piece pump + cassette"],
+ ["Insulin capacity","300 U","200 U","300 U (180 U reservoir also)","300 U","200 U","§Verify on label","300 U cassette"],
+ ["Labeled wear","Cartridge 3 d; set per label (2–3 d)","Tubed: cartridge 3 d. Tubeless: set up to 7 d, cartridge 3 d","Extended set and reservoir up to 7 d; standard 2–3 d","Extended set up to 7 d","Pod 72 h","§Per set/cartridge label","§Per cassette/set label"],
+ ["Water","IP27: 3 ft / 30 min","IP28: 8 ft / 2 h","IPX8 at manufacture; labeled to remove before swimming/bathing","§Verify on label","Pod IP28: 25 ft / 60 min","IPX8: 12 ft / 30 min","IP28: 12 ft / 1 h"],
+ ["Power","Rechargeable","Rechargeable (~96 h)","AA battery","Rechargeable","Built into Pod","Rechargeable","Rechargeable Li-ion"],
+ ["Basal range (U/h)","0.1–15","0.1–15","0.025–35","§Verify on label","0.05–30","Adaptive (no programmed basal)","0–30"],
+ ["Bolus","Up to 25 U","§Verify on label","0.025–25 U","§Verify on label","Up to 30 U","Automated only","0.05–25 U (0.01 U steps)"]
+]],
+["Phone & data",[
+ ["Phone control","t:slim app (iOS, Android); bolus from phone","Mobi app required (iOS; Android since Mar 2026); bolus from phone","MiniMed Mobile: view only; no phone bolus","Full app control incl. dosing (iOS, Android)","Omnipod 5 app on compatible phones, or controller","iLet app","iPhone app (iOS only) + Apple Watch"],
+ ["Remote viewing","Dexcom Follow, Sugarmate; none with Libre 3 Plus","Dexcom Follow, Sugarmate","CareLink Connect","CareLink Connect","Dexcom Follow; LibreLinkUp","Dexcom Follow; Bionic Circle","twiist insiight"],
+ ["Clinic data","Tandem Source (auto upload via app)","Tandem Source","CareLink","CareLink","Glooko or Omnipod Discover","Beta Bionics portal","Tidepool"]
+]],
+["CGM & indication",[
+ ["Compatible CGM","Dexcom G6/G7; Libre 3 Plus (t:slim app; Libre 2 Plus ended Jun 30, 2026)","Dexcom G6/G7 (Libre 3 Plus announced next)","Guardian 4, Simplera Sync, Instinct","Simplera Sync, Instinct","Dexcom G6, G7, G7 15 Day; Libre 2 Plus (controller required), Libre 3 Plus","Dexcom G7 series; Libre 3 Plus (iLet app only); Eversense 365 (adults, Nov 2026)","Libre 3 Plus; Eversense 365 (adults)"],
+ ["US indication","T1D 2+; T2D 18+; T1D pregnancy","T1D 2+; T2D 18+; T1D pregnancy","T1D 7+; insulin-requiring T2D 18+","T1D 7+; insulin-requiring T2D 18+","T1D 2+; T2D 18+","T1D 6+","T1D 6+"]
+]],
+["Review pitfalls",[
+ ["Watch for","AutoBolus masks unannounced meals; hidden backup profiles; cannula-fill vs cartridge interval","Same; tubeless cartridge still 3 d even with 7-day set","High auto-correction share = under-bolusing; SmartGuard exits from BG prompts","Same as 780G","Adaptive basal lags to next Pod; “fake carbs”; Activity not used; Pod–CGM line of sight","“More” >30% of announcements; announcing meals to correct highs","Many settings to audit; max basal capping response; absorption-time entries"]
+]]
+];
+let fShown=SYS.map(()=>true);
+function buildFeatCols(){
+ $("f_cols").innerHTML=SYS.map((s,i)=>`<label><input type="checkbox" data-i="${i}" checked> ${s}</label>`).join("");
+ $("f_cols").querySelectorAll("input").forEach(cb=>cb.addEventListener("change",()=>{fShown[+cb.dataset.i]=cb.checked;renderFeat()}));
+ $("f_sec").innerHTML='<option value="">All sections</option>'+FEAT.map(g=>`<option>${g[0]}</option>`).join("");
+}
+function hl(t,q){const e=esc(t);if(!q)return e;const i=e.toLowerCase().indexOf(q.toLowerCase());return i<0?e:e.slice(0,i)+"<mark>"+e.slice(i,i+q.length)+"</mark>"+e.slice(i+q.length)}
+function renderFeat(){
+ const q=$("f_q").value.trim(),sec=$("f_sec").value;
+ let h="<thead><tr><th>Feature</th>"+SYS.map((s,i)=>fShown[i]?`<th>${s}</th>`:"").join("")+"</tr></thead><tbody>";
+ const span=1+fShown.filter(Boolean).length;
+ FEAT.forEach(([g,rows])=>{
+  if(sec&&sec!==g)return;
+  const keep=rows.filter(r=>!q||r.join(" ").toLowerCase().includes(q.toLowerCase()));
+  if(!keep.length)return;
+  h+=`<tr class="group"><td colspan="${span}">${g}</td></tr>`;
+  keep.forEach(r=>{h+="<tr><td>"+hl(r[0],q)+"</td>"+r.slice(1).map((c,i)=>{if(!fShown[i])return"";const v=c.startsWith(V);return`<td${v?' class="verify"':""}>${hl(v?c.slice(1):c,q)}</td>`}).join("")+"</tr>"});
+ });
+ $("f_table").innerHTML=h+"</tbody>";
+}
+buildFeatCols();renderFeat();
+$("f_q").addEventListener("input",renderFeat);$("f_sec").addEventListener("change",renderFeat);
+
+/* ---------- v6 logic (retained) ---------- */
+function updateDerived(){
+ const tdd=n("tdd"), old=n("priorTdd"), wt=n("weightKg");
+ let f=[];
+ if(tdd!==null){
+   f.push(`500-rule I:C estimate ≈ 1:${(500/tdd).toFixed(1)} g/U`);
+   f.push(`1800-rule ISF estimate ≈ ${(1800/tdd).toFixed(0)} mg/dL/U`);
+   if(wt) f.push(`TDD ≈ ${(tdd/wt).toFixed(2)} U/kg/day`);
+ }
+ $("formulaResult").textContent=f.length?f.join(" | "):"Enter TDD to view formula estimates. Treat formulas as starting estimates, not validated settings.";
+ let g="Enter current and prior TDD in Quick Settings Review.";
+ if(tdd!==null && old!==null && old>0){
+   const pct=(tdd-old)/old*100;
+   g=`Current TDD ${tdd} vs prior ${old} U/day: ${pct>=0?"+":""}${pct.toFixed(1)}%. `;
+   if(Math.abs(pct)>=15) g+="Meaningful global insulin-requirement change is plausible; look for illness, steroids, activity, weight, hormones, sleep, diet, site or medication change before independently changing multiple settings.";
+   else g+="No large global shift by this heuristic; a local setting/behavior/physiology issue may be more likely.";
+ }
+ $("globalState").textContent=g;
+ updateK();
+}
+["tdd","priorTdd","weightKg"].forEach(id=>$(id).addEventListener("input",updateDerived));
+
+function updateDelta(){
+ const s=n("startGlucose"), e=n("endGlucose");
+ if(s===null||e===null){$("deltaResult").textContent="Enter start and end glucose.";return}
+ const d=e-s;
+ const start=s>=90&&s<=150?"optimal start":s<=180&&s>=90?"acceptable start":s>180?"start >180: contaminated basal experiment":"start <90: poor safety/analytic window";
+ const delta=Math.abs(d)<=30?"Δ within ±30":"Δ exceeds ±30";
+ $("deltaResult").textContent=`${s} → ${e} mg/dL; Δ ${d>=0?"+":""}${d}. ${start}; ${delta}. Net Δ alone does not prove stability.`;
+ basal();
+}
+["startGlucose","endGlucose"].forEach(id=>$(id).addEventListener("input",updateDelta));
+document.querySelectorAll(".basalpre").forEach(x=>x.addEventListener("change",basal));
+["basalPattern","algoComp","repro"].forEach(id=>$(id).addEventListener("change",basal));
+
+function basal(){
+ const ids=["preNoCalories","preMealClear","preNoCorrection","preNoRescue","preNoAlcohol","preNoExercise","preNoIllness","preSiteGood","preSensorGood","preNoIntervening"];
+ const ok=ids.filter(id=>$(id).checked).length;
+ const p=$("basalPattern").value, a=$("algoComp").value, r=$("repro").value;
+ let t=`Validity ${ok}/${ids.length}. `;
+ if(p==="stable") t+=a==="none"?"Near-stable with little AID intervention supports true fasting stability if trajectory is uncontaminated.":"Flat CGM is partly manufactured by AID; do not equate endpoint stability with correct background settings.";
+ if(p==="down") t+="Downward drift: assess excess background insulin, late IOB, delayed exercise and alcohol; hidden rescue behavior may mask lows.";
+ if(p==="up") t+="Progressive rise: verify site/delivery, delayed food absorption, illness/stress and insufficient background insulin.";
+ if(p==="dawn") t+="Dawn rise: use clock time and wake time; separate pre-wake dawn physiology from post-wake get-up effect.";
+ if(p==="hang") t+="Bedtime-high hang-up: test correction efficacy and delivery before raising basal.";
+ if(p==="earlydown") t+="Early fall then recovery/rise: consider excessive dinner/bedtime insulin, rescue carbs, AID suspension, delayed gastric emptying or high-fat meal kinetics.";
+ if(p==="variable") t+="Variable/nonreproducible: weak evidence for a setting change.";
+ if(r==="0") t+=" One event = hypothesis only."; else if(r==="2") t+=" Reproduced ≥2 nights."; else t+=" Reproduced ≥3 nights: stronger evidence.";
+ $("basalResult").textContent=t;
+}
+
+function corr(){
+ const d=n("corrDose"), isf=n("corrISF"), fall=n("corrFall");
+ if(d===null||isf===null||fall===null||d<=0){$("corrResult").textContent="Enter correction data.";return}
+ const pred=d*isf, ratio=fall/pred;
+ $("corrResult").textContent=`Predicted fall ≈ ${pred.toFixed(0)}; observed ${fall.toFixed(0)} mg/dL; observed/predicted ${(ratio*100).toFixed(0)}%. Interpret only if meal absorption, IOB, exercise, sensor error and site failure are excluded.`;
+}
+["corrDose","corrISF","corrFall"].forEach(id=>$(id).addEventListener("input",corr));
+
+function meal(){
+ const pre=n("mealPre"), carbs=n("mealCarb"), bol=n("mealBolus"), peak=n("mealPeak"), end=n("mealEnd"), pt=n("mealPeakMin"), timing=n("bolusTimingMin");
+ let a=[];
+ if(carbs!==null&&bol&&bol>0)a.push(`Delivered ratio ≈ 1:${(carbs/bol).toFixed(1)} g/U.`);
+ if(timing!==null)a.push(`Bolus ${timing>=0?timing+" min before":Math.abs(timing)+" min after"} first bite.`);
+ if(pre!==null&&peak!==null)a.push(`Peak excursion ${(peak-pre)>=0?"+":""}${(peak-pre).toFixed(0)} mg/dL.`);
+ if(pre!==null&&end!==null){
+   const r=end-pre; a.push(`3–4 h residual ${r>=0?"+":""}${r.toFixed(0)} mg/dL.`);
+   if(Math.abs(r)<=30)a.push("Late glucose near baseline: total dose may be broadly adequate; a large early peak points more toward timing/rapid nutrient appearance.");
+   if(r>30)a.push("Persistent late elevation: consider inadequate total prandial insulin, prolonged absorption, weak correction or delivery problem before declaring I:C too weak.");
+   if(r<-30)a.push("Late fall below baseline: total dose may be excessive or insulin may be arriving too late/stacking.");
+ }
+ if(pt!==null&&pt<60)a.push("Very early peak favors rapid nutrient appearance or late insulin.");
+ if(pt!==null&&pt>180)a.push("Late peak favors delayed/prolonged absorption.");
+ const gp=$("gastricPattern").value;
+ if(gp==="delayed")a.push("Delayed gastric-emptying phenotype: favor temporal redistribution (smaller upfront, later/split/extended where appropriate) over simply increasing upfront dose.");
+ if(gp==="fast")a.push("Rapid nutrient appearance: optimize lead time when safe; more insulin alone can create late hypoglycemia.");
+ if(gp==="fat")a.push("High-fat/protein phenotype: consider dual/combo or later insulin for late excursion.");
+ $("mealAssessment").textContent=a.length?a.join(" "):"Enter meal data.";
+ updateK();
+}
+["mealPre","mealCarb","mealBolus","bolusTimingMin","mealPeak","mealPeakMin","mealEnd"].forEach(id=>$(id).addEventListener("input",meal));
+["gastricPattern","bolusPattern"].forEach(id=>$(id).addEventListener("change",meal));
+
+function updateK(){
+ const t=n("tdd"), ic=n("validatedICR");
+ if(t===null||ic===null){$("kFactorResult").textContent="Enter TDD (Quick Settings Review) and a validated I:C to calculate empirical K.";return}
+ const K=t*ic, rule=500/t;
+ $("kFactorResult").textContent=`Empirical K = ${K.toFixed(0)} (TDD × I:C). Current validated I:C 1:${ic.toFixed(1)} vs 500-rule estimate 1:${rule.toFixed(1)}. Use repeated clean meals rather than assuming 500, 700, or another constant is intrinsically correct.`;
+}
+$("validatedICR").addEventListener("input",updateK);
+
+function morning(){
+ const m=vals("morning"), coffee=$("coffeeType").value;
+ let x=[];
+ if(m.includes("prewake"))x.push("Rise begins before waking → dawn physiology more likely.");
+ if(m.includes("postwake"))x.push("Rise begins after waking but before coffee → get-up phenomenon more likely.");
+ if(m.includes("postcoffee"))x.push("Rise begins after coffee but before food → caffeine/additive effect should be considered.");
+ if(m.includes("postmeal"))x.push("Rise begins after breakfast → meal timing/I:C/meal kinetics become more likely.");
+ if(m.includes("skipmeal"))x.push("Similar rise with delayed/skipped breakfast argues against meal I:C as the sole cause.");
+ if(m.includes("aidwork"))x.push("AID is already adding insulin before breakfast; a flat glucose trace may conceal a morning insulin-requirement increase.");
+ if(coffee==="Sweetened/latte"||coffee==="Milk/cream")x.push("Coffee contains nutrient exposure; do not classify this as a fasting morning test.");
+ $("morningResult").textContent=x.length?x.join(" "):"Use wake, coffee and meal timing to separate dawn, get-up, caffeine and meal effects.";
+}
+document.querySelectorAll(".morning").forEach(x=>x.addEventListener("change",morning));
+$("coffeeType").addEventListener("change",morning);
+
+function generateQuick(){
+ const out=[];
+ out.push("SYSTEM\n"+tips[$("system").value]);
+ out.push("\nGLOBAL STATE\n"+$("globalState").textContent);
+ out.push("\nOVERNIGHT\n"+$("deltaResult").textContent+"\n"+$("basalResult").textContent);
+ out.push("\nCORRECTION\n"+$("corrResult").textContent);
+ out.push("\nFORMULAS\n"+$("formulaResult").textContent);
+ out.push("\nPRIORITY\nValidate signal → verify delivery/absorption → resolve hypo/DKA safety → assess global insulin-requirement shift → classify overnight/meal/correction phenotype → choose only a system-specific lever → define validation criteria.");
+ const notes=$("notes").value.trim(); if(notes)out.push("\nCONTEXT\n"+notes);
+ $("quickSummary").textContent=out.join("\n");
+}
+
+function generateCausal(){
+ const sensor=vals("sensor"), site=vals("site"), g=vals("global"), conf=vals("conf");
+ let o=[];
+ o.push(sensor.length?`SIGNAL: flags present (${sensor.join(", ")}). Confirm before interpreting insulin effect.`:"SIGNAL: no flags selected.");
+ o.push(site.length?`DELIVERY/ABSORPTION: flags present (${site.join(", ")}). Resolve before strengthening settings.`:"DELIVERY/ABSORPTION: no flags selected.");
+ o.push("GLOBAL STATE: "+$("globalState").textContent);
+ if(g.length)o.push("GLOBAL DRIVERS: "+g.join(", ")+".");
+ o.push("MORNING: "+$("morningResult").textContent);
+ if(conf.length)o.push("CONFOUNDERS / BEHAVIOR: "+conf.join(", ")+".");
+ o.push("CAUSAL ORDER: signal → delivery → absorption → exposure → insulin kinetics → nutrient kinetics → physiology → behavior → AID response → setting lever → validation test.");
+ $("causalSummary").textContent=o.join("\n\n");
+}
+
+function generateSafety(){
+ const h=vals("hypo"), d=vals("dka"), b=vals("backup");
+ let o=[];
+ o.push(h.length?`HYPOGLYCEMIA: flags ${h.join(", ")}. Count observed + prevented + rescued hypoglycemia as total burden. On AID, treat mild lows with 5–10 g.`:"HYPOGLYCEMIA: no flags selected.");
+ if(!$("glucagon").checked||!$("trained").checked)o.push("GLUCAGON: readiness gap present.");
+ o.push(d.length?`DKA/KETONE: flags ${d.join(", ")}. Persistent high with delivery failure should trigger ketone assessment and established pump-failure protocol.`:"DKA/KETONE: no flags selected.");
+ o.push(`BACKUP PLAN: ${b.length}/6 elements confirmed.`);
+ $("safetySummary").textContent=o.join("\n\n");
+}
+
+function clearAll(){
+ document.querySelectorAll("#quick input[type=checkbox]").forEach(x=>x.checked=false);
+ document.querySelectorAll("#quick input[type=number],#quick textarea").forEach(x=>x.value="");
+ $("days").value=14; $("system").value="unknown"; $("systemTip").textContent=tips.unknown;
+ $("quickSummary").textContent="No interpretation generated yet.";
+ updateDerived(); updateDelta(); corr(); basal();
+}
+
+function fmt(x,d=1){return Number.isFinite(x)?x.toFixed(d):"—"}
+function pctdiff(actual,ref){if(!Number.isFinite(actual)||!Number.isFinite(ref)||ref===0)return "—";const v=(actual-ref)/ref*100;return `${v>=0?"+":""}${v.toFixed(0)}%`}
+function calcCrossCheck(){
+ const w=n("cxWeight"),t=n("cxTdd"),basal=n("cxBasal"),auto=n("cxAuto"),b=n("cxIcB"),l=n("cxIcL"),d=n("cxIcD"),isf=n("cxIsf");
+ if(!w||!t){$("cxHeadline").textContent="Weight and observed TDD are required.";return}
+ const ukg=t/w,bf=basal?basal/t*100:null,i500=500/t,i400=400/t,i300=300/t,s1800=1800/t,s1500=1500/t;
+ $("cxCards").innerHTML=`
+ <div class="formula-card"><span class="small">Observed TDD / weight</span><strong>${fmt(ukg,2)} U/kg/d</strong><span class="small">ADA context ~0.4–1.0</span></div>
+ <div class="formula-card"><span class="small">Programmed basal fraction</span><strong>${bf===null?"—":fmt(bf,0)+"%"}</strong><span class="small">Common context ~30–50%; AID caveat</span></div>
+ <div class="formula-card"><span class="small">500-rule I:C</span><strong>1:${fmt(i500,1)}</strong><span class="small">400/TDD ${fmt(i400,1)} • 300/TDD ${fmt(i300,1)}</span></div>
+ <div class="formula-card"><span class="small">1800-rule ISF</span><strong>${fmt(s1800,0)}</strong><span class="small">1500/TDD ${fmt(s1500,0)} mg/dL/U</span></div>`;
+ let rows=[];
+ rows.push(["TDD / weight",`${fmt(ukg,2)} U/kg/d`,`0.4 U/kg → ${fmt(.4*w,1)} U/d`,`0.5 → ${fmt(.5*w,1)}; 1.0 → ${fmt(w,1)}`,"—","Global context only; do not normalize a stable individual to a population range."]);
+ if(basal)rows.push(["Basal fraction",`${fmt(bf,0)}%`,`30–50% general context`,`Actual AID basal may differ`,bf<30?"<30%":bf>50?">50%":"30–50%","Explain with phenotype and algorithm workload before changing."]);
+ function icrow(name,val){if(!val)return;rows.push([name,`1:${fmt(val,1)} (K=${fmt(t*val,0)})`,`500/TDD → 1:${fmt(i500,1)}`,`400/TDD → 1:${fmt(i400,1)}; 300/TDD → 1:${fmt(i300,1)}`,pctdiff(val,i500),"Validate with clean meals, timing, premeal slope, carb confidence, meal composition and AID workload."])}
+ icrow("Breakfast I:C",b);icrow("Lunch I:C",l);icrow("Dinner I:C",d);
+ if(isf)rows.push(["ISF / CF",`${fmt(isf,0)} mg/dL/U`,`1800/TDD → ${fmt(s1800,0)}`,`1500/TDD → ${fmt(s1500,0)}`,pctdiff(isf,s1800),"Empirically validate from a clean correction response; device use of CF varies."]);
+ if(auto)rows.push(["Automated insulin/day",`${fmt(auto,1)} U`,`—`,`—`,`${fmt(auto/t*100,0)}% of TDD`,"Use as workload context; a flat CGM can hide substantial algorithmic compensation."]);
+ document.querySelector("#cxTable tbody").innerHTML=rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+ let logic=[`Observed insulin requirement: ${fmt(ukg,2)} U/kg/day.`];
+ if(ukg<0.4)logic.push("Below broad adult T1D context: consider residual secretion, sensitivity, CKD, activity, intake or data completeness—not automatic underdosing.");
+ else if(ukg>1.0)logic.push("Above broad adult T1D context: consider resistance, illness/steroids, hormones, site absorption, missed insulin, intake or data completeness—not automatic overdosing.");
+ else logic.push("Within broad adult T1D context; this does not validate individual settings.");
+ if(b&&l&&d){const mn=Math.min(b,l,d),mx=Math.max(b,l,d),spread=(mx-mn)/mn*100;if(spread>=30)logic.push(`Meal I:C spread ≈ ${fmt(spread,0)}%. It may be real, but first explain dawn/get-up physiology, coffee, timing, composition, gastric kinetics and compensation.`)}
+ if(basal&&(bf<30||bf>50))logic.push("Programmed basal fraction is outside the common 30–50% context; in AID, inspect actual algorithm delivery before calling basal wrong.");
+ $("cxLogic").textContent=logic.join(" ");
+ $("cxHeadline").textContent="Cross-check complete. Discordance is a diagnostic clue, not a dosing command.";
+}
+["cxWeight","cxTdd","cxBasal","cxAuto","cxIcB","cxIcL","cxIcD","cxIsf"].forEach(id=>$(id).addEventListener("input",()=>{if(n("cxWeight")&&n("cxTdd"))calcCrossCheck()}));
+
+function setReviewMode(mode){
+ const m={quick:"QUICK REVIEW: verify data → safety → global phenotype → algorithm workload → 1 dominant pattern → device-specific lever → test.",full:"FULL REVIEW: use the 8-Step Download Review tab, then this interrogation list, before changing settings.",problem:"SPECIFIC PROBLEM: choose the clinical question, open the device-specific report, and follow the causal branch."};
+ $("reviewMode").textContent=m[mode];
+}
+function showNavGuide(){
+ const s=$("reviewSystem").value;
+ const guides={
+ tandem:"Tandem Source → Overview for global metrics → Daily Timeline for glucose/basal/bolus chronology → Pump Settings for profiles (open every saved profile). Audit cartridge vs cannula-fill interval.",
+ op5:"Glooko or Omnipod Discover → Summary for global phenotype → Week View for repeated patterns → Device Settings for programmed values → Daily Report for event-level causality.",
+ "780g":"CareLink → Assessment & Progress → Weekly Review → Meal Summary / Adherence as needed → Device Settings → Daily Review for event-level analysis.",
+ ilet:"Beta Bionics portal / iLet app reports; focus on meal announcements (category and size mix), adaptation and event chronology rather than conventional basal/I:C/ISF tuning. Verify current portal navigation before relying on a button path.",
+ twiist:"Tidepool (via My twiist Portal) → review reports and event chronology; audit basal, max basal, correction range, CR/ISF and absorption times.",
+ manual:"Use manufacturer download platform → summary → daily/event view → device settings. Conventional basal/I:C/ISF logic applies."
+ };
+ $("navGuide").textContent=guides[s]||"Select a system for report navigation.";
+ showWorkflowLeverGuide(s); showQuestionGuide();
+}
+function showQuestionGuide(){
+ const q=$("clinicalQuestion").value,s=$("reviewSystem").value;
+ const qmap={
+ overnight:"Open an overnight multi-day/weekly view first, then daily/event detail. Inspect starting glucose, meal/bolus IOB, AID reductions/increases, rescue carbs, site reliability and reproducibility before basal interpretation.",
+ breakfast:"Open repeated-day/week view → identify comparable breakfasts → inspect wake/coffee/premeal slope → meal bolus timing → carbs → automated insulin after meal → then compare the programmed breakfast I:C.",
+ correction:"Use a clean daily/event view. Find corrections without meal absorption or major IOB. Compare predicted vs observed response while accounting for AID delivery, site, exercise and sensor credibility.",
+ hypo:"Start with low-glucose burden and timing, then inspect preceding insulin, AID suspension/reduction, exercise and rescue-carb events. Count prevented/rescued lows as burden even when TBR looks acceptable.",
+ delivery:"Use daily/event chronology. Look for rising glucose despite correction + algorithm escalation + poor response, then site/pod change or injected insulin response. Compare site-change and reservoir intervals.",
+ dawn:"Use 03:00→wake→coffee→breakfast chronology across repeated days. Determine whether rise begins before waking, after waking, after coffee or after food.",
+ lateMeal:"Use daily/event view extending 6–8 h after meal. Inspect meal composition, bolus timing, delayed GE, high-fat/protein pattern and extended/split strategy (absorption time on twiist).",
+ aid:"First inspect % automated mode and sensor continuity. Then quantify whether AID is repeatedly suspending, augmenting or auto-correcting; ask whether the algorithm is compensating for behavior, delivery or settings.",
+ roller:"Use full daily event chronology. Reconstruct high → correction → IOB/AID escalation → low → rescue carbs → suspension → rebound high. Do not change settings until the oscillation driver is identified."
+ };
+ let txt=qmap[q]||"Select a question.";
+ if(s)txt+="\n\nSYSTEM: "+$("navGuide").textContent;
+ $("questionGuide").textContent=txt;
+}
+function runSickDay(){
+ const f=vals("sd"),k=n("ketoneVal"),g=n("sdGlucose"),hrs=n("hoursEffective");
+ let o=[];
+ if(f.includes("dka")||f.includes("vomiting"))o.push("RED FLAG: DKA symptoms or vomiting can require urgent/emergency evaluation; do not manage this as a routine pump-setting problem.");
+ if(f.includes("sglt2"))o.push("SGLT2 exposure lowers the reliability of glucose magnitude as a DKA screen; ketones and symptoms matter even without extreme hyperglycemia.");
+ if((k!==null&&k>=0.6)||f.includes("ket")){
+   o.push("SIGNIFICANT KETONES by the ADCES pump-troubleshooting threshold (≥0.6 mmol/L or >trace): use the patient's clinician-approved injected correction strategy with known-good insulin, replace set/pod/tubing as applicable, use fresh insulin, hydrate, and repeat glucose/ketones per the sick-day plan.");
+ } else if(f.includes("high")){
+   o.push("Persistent high with no significant ketones: a pump correction may be used per the individualized plan, but if glucose fails to decline within about 2 hours, ADCES advises proceeding as suspected delivery failure.");
+ }
+ if(f.includes("site"))o.push("DELIVERY FAILURE SUSPECTED: do not keep stacking pump corrections through a potentially nonfunctional site.");
+ if(hrs!==null&&hrs>1)o.push("Interruption of effective basal insulin is becoming clinically important; invoke the stored backup plan rather than allowing prolonged basal-free time.");
+ if(g!==null)o.push(`Current glucose entered: ${g} mg/dL.`);
+ $("sickOutput").textContent=o.length?o.join("\n\n"):"No red flags selected. Apply individualized sick-day plan and continue surveillance.";
+}
+function analyzeDeliveryFailure(){
+ const f=vals("df");let o=[];
+ const signature=["rise","corr","aid","iob","noresponse"].filter(x=>f.includes(x)).length;
+ if(signature>=4)o.push("HIGH-SUSPICION DELIVERY-FAILURE SIGNATURE: rising glucose + attempted corrections/AID escalation + high displayed IOB + poor physiologic response. Displayed IOB reflects commanded/delivered insulin accounting, not proof of systemic absorption.");
+ else if(signature>=2)o.push("POSSIBLE DELIVERY FAILURE: incomplete signature; inspect set/pod, reservoir, tubing, occlusion, leakage, insulin heat exposure and tissue quality.");
+ else o.push("Delivery-failure signature not established from selected findings.");
+ if(f.includes("sitechange"))o.push("Rapid improvement after new site or injected insulin strongly increases the probability of delivery/absorption failure.");
+ $("dfOutput").textContent=o.join("\n\n");
+}
+function analyzeRoller(){
+ const f=vals("roll"),ci=n("corrInterval"),rf=n("rescueFirst"),rt=n("rescueTotal");let o=[];
+ if(f.includes("lateMeal"))o.push("Likely initiating trigger: late/missed prandial insulin can create the first high.");
+ if(f.includes("manualStack"))o.push("Amplifier: serial manual corrections before prior insulin effect is known.");
+ if(f.includes("mealCorr"))o.push("Amplifier: postmeal glucose is being corrected while meal insulin is still active.");
+ if(f.includes("aidStack"))o.push("Amplifier: patient-delivered insulin is occurring while AID is already escalating delivery.");
+ if(f.includes("phantom"))o.push("Amplifier: phantom carbohydrate entries can force extra insulin and make dietary interpretation unreliable.");
+ if(f.includes("rescueStack"))o.push("Counter-amplifier: repeated rescue carbohydrates can overshoot while AID is already reducing/suspending insulin. On AID, 5–10 g is usually enough for mild lows.");
+ if(f.includes("cgmlag"))o.push("CGM lag may make treatment appear ineffective before blood glucose has actually recovered.");
+ if(f.includes("exercise"))o.push("Exercise physiology can magnify late insulin effect and recurrent lows.");
+ if(f.includes("site"))o.push("Variable absorption/site failure can create apparent resistance followed by sudden insulin effect after replacement.");
+ if(ci!==null&&ci<180)o.push(`Correction interval entered: ${ci} min. Short intervals increase concern for stacking depending on insulin formulation, AID behavior and IOB.`);
+ if(rt!==null&&rf!==null&&rt>rf*1.5)o.push(`Rescue escalation: ${rf} g initial → ${rt} g total. Consider whether repeat carbohydrate was given before the initial treatment/CGM lag could be assessed.`);
+ if(!o.length)o.push("No oscillation drivers selected.");
+ o.push("SETTING RULE: do not strengthen I:C, ISF or basal solely from the highs until serial overcorrection, rescue-carb stacking, delivery variability and algorithm compensation have been excluded.");
+ $("rollerOutput").textContent=o.join("\n\n");
+}
+function analyzeSiteNode(){
+ const f=vals("siteflag"),o=[];
+ if(f.includes("bent"))o.push("RECURRENT BENT CANNULA: consider shorter/angled soft cannula or steel needle set. ADCES specifically recommends steel when flexible cannulas repeatedly bend.");
+ if(f.includes("occlusion"))o.push("FREQUENT OCCLUSIONS: confirm pump function, then consider steel, shorter catheter, more subcutaneous site, avoiding pressure zones, or more frequent changes.");
+ if(f.includes("lean"))o.push("LEAN/ACTIVE SITE: avoid working muscle and consider angled/shorter geometry.");
+ if(f.includes("scar"))o.push("SCAR/LIPOHYPERTROPHY: rotate away from abnormal tissue; do not label poor absorption as a settings failure.");
+ if(f.includes("pain"))o.push("PAIN/INFLAMMATION: replace set/site; persistent pain may favor a short flexible catheter and less-traumatized site.");
+ if(f.includes("pressure"))o.push("PRESSURE/TRAUMA: move away from waistband, restrictive clothing or working-muscle zones.");
+ if(f.includes("age"))o.push("SITE-AGE PHENOTYPE: document hour-of-wear when control deteriorates. Early recurrent failure may justify different equipment or a shorter wear interval.");
+ if(f.includes("improves"))o.push("Rapid improvement after site change strongly supports delivery/absorption failure.");
+ if(f.includes("recurrent"))o.push("Recurrent failures justify equipment/site redesign rather than repeated empirical insulin escalation.");
+ $("siteNodeOutput").textContent=o.length?o.join("\n\n"):"No dominant site-failure phenotype selected.";
+}
+function analyzeCGMNode(){
+ const f=vals("cgmflag"),o=[];
+ if(f.includes("lift"))o.push("ADHESION FAILURE: stabilize patch/edges; sensor movement can create measurement noise.");
+ if(f.includes("sweat"))o.push("ADHESION RISK: optimize dry skin preparation and overpatch strategy.");
+ if(f.includes("compression"))o.push("COMPRESSION ARTIFACT SUSPECTED: down-weight abrupt position-linked lows; do not infer excess insulin from artifact alone.");
+ if(f.includes("noise"))o.push("NOISY TRACE: inspect adhesion, insertion trauma, early-wear timing, compression and communication before changing insulin.");
+ if(f.includes("discord"))o.push("CGM/BGM DISCORDANCE: suspend setting inference from CGM alone until reliability is established.");
+ if(f.includes("rapid"))o.push("RAPID-CHANGE CONTEXT: consider interstitial lag.");
+ if(f.includes("firstday"))o.push("EARLY-WEAR INSTABILITY: require corroboration before inferring physiology.");
+ if(f.includes("error"))o.push("SENSOR ERROR/MISSING DATA: follow device troubleshooting and use meter-based treatment decisions when required.");
+ if(f.includes("skin"))o.push("SKIN INJURY/DERMATITIS: rotate away from injured skin and consider compatible barrier-film strategy.");
+ $("cgmNodeOutput").textContent=o.length?o.join("\n\n"):"No dominant CGM failure phenotype selected.";
+}
+let siteMapRows=[];
+function addSiteMapRow(){siteMapRows.push({date:$("smDate").value||"—",device:$("smDevice").value,region:$("smRegion").value,type:$("smType").value||"—",hours:$("smHours").value||"—",tissue:$("smTissue").value,failure:$("smFailure").value,recovery:$("smRecovery").value});renderSiteMap()}
+function clearSiteMap(){siteMapRows=[];renderSiteMap()}
+function renderSiteMap(){const tb=document.querySelector("#siteMapTable tbody");if(!siteMapRows.length){tb.innerHTML='<tr><td colspan="8">No episodes entered.</td></tr>';$("siteMapLogic").textContent="Add episodes to detect recurrent regional failure.";return}
+ tb.innerHTML=siteMapRows.map(r=>`<tr>${[r.date,r.device,r.region,r.type,r.hours,r.tissue,r.failure,r.recovery].map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("");
+ const c={};siteMapRows.filter(r=>r.failure!=="None").forEach(r=>c[r.region]=(c[r.region]||0)+1);const rr=Object.entries(c).filter(x=>x[1]>=2);
+ $("siteMapLogic").textContent=rr.length?"RECURRENT REGIONAL FAILURE: "+rr.map(x=>x[0]+" ("+x[1]+")").join(", ")+". Consider retiring the region and assessing tissue quality before escalating insulin.":"No recurrent regional phenotype established yet."}
+
+const leverData={
+ tandem:{summary:"DIRECT AID INPUTS: basal profile + correction factor. MODE LEVERS: Sleep (112.5–120, no auto-corrections) and Exercise (140–160). INDIRECT/MEAL: I:C. FIXED IN AID: treatment range (112.5–160), correction aim 110, insulin duration 5 h.",
+  p:{basal:["direct","Programmed basal profile is used by Control-IQ+ to determine insulin delivery."],ic:["indirect","I:C changes meal-bolus dosing; it materially changes downstream glucose and IOB."],cf:["direct","Correction factor is used by Control-IQ+, including automatic correction calculations."],target:["blocked","Treatment range is fixed while Control-IQ+ is active; use Sleep/Exercise activities rather than trying to tune the target. Profile BG target applies to manual boluses."],dia:["blocked","Insulin duration is fixed at 5 h with Control-IQ+."],mode:["direct","Sleep and Exercise directly change Control-IQ+ treatment ranges; Sleep disables auto-corrections."],meal:["indirect","Carb entry and meal bolusing alter prandial insulin; unannounced meals are covered late by AutoBolus."]}},
+ op5:{summary:"DIRECT AID INPUT: Target Glucose (100–150, multiple segments) and Activity (150, ~50% less adaptive basal). INDIRECT VIA BOLUS/TDI: I:C, CF, Correct Above, Reverse Correction, DIA. Basal program: manual mode / first-Pod initialization only.",
+  p:{basal:["mismatch","Changing the basal program after initiation does NOT change SmartAdjust automated basal. It mainly affects Manual Mode; initial basal contributes to first-Pod TDI initialization."],ic:["indirect","I:C changes SmartBolus meal dosing and therefore TDI; TDI updates adaptive basal at each Pod change."],cf:["indirect","CF changes SmartBolus correction dosing but is not a direct SmartAdjust lever."],target:["direct","Target Glucose is the only user-adjustable setting that directly changes SmartAdjust automated insulin delivery."],dia:["indirect","DIA affects SmartBolus IOB calculations; it does not directly change SmartAdjust."],mode:["direct","Activity feature sets target 150 and reduces adaptive basal by about half for 1–24 h."],meal:["indirect","Accurate bolusing/carb entry changes TDI and therefore future adaptive basal; “fake carbs” distort TDI."]}},
+ "780g":{summary:"DIRECT SMARTGUARD INPUTS: target (100/110/120) + AIT + I:C. Auto-corrections up to every 5 min when >120 (can be turned off). BASAL AND CF NOT ADJUSTABLE IN SMARTGUARD.",
+  p:{basal:["blocked","Basal rates are not adjustable in SmartGuard and do not determine auto-basal."],ic:["direct","I:C is used for SmartGuard meal boluses and is the main programmed lever."],cf:["blocked","Correction factor is not adjustable in SmartGuard (PANTHER Nov 2026); auto-correction is algorithm-driven. Inspect target/AIT/I:C."],target:["direct","SmartGuard target (100/110/120, one per 24 h) directly changes algorithm behavior."],dia:["direct","AIT is a SmartGuard input; 2 h is the most aggressive setting."],mode:["direct","Temp Target 150 (30 min–24 h) reduces auto-basal and disables auto-corrections."],meal:["direct","Carb entry and I:C directly affect SmartGuard meal bolusing; Meal Detection backs up missed meals."]}},
+ ilet:{summary:"DIRECT CLINICIAN LEVER: CGM Target (Usual 120 / Lower 110 / Higher 130; up to 2 per 24 h). ADAPTIVE: meal announcements. NO basal, I:C, CF or AIT; no manual boluses.",
+  p:{basal:["blocked","No basal profile; the basal algorithm adapts autonomously."],ic:["blocked","No I:C setting."],cf:["blocked","No correction-factor setting; corrections are automated."],target:["direct","CGM Target is the principal clinician-adjustable lever."],dia:["blocked","No AIT/DIA setting."],mode:["direct","A secondary CGM Target can apply for part of the day; insulin can be paused for a set time."],meal:["direct","Meal-announcement category and size affect adaptive meal dosing. Do not announce meals to correct highs."]}},
+ twiist:{summary:"PANTHER: settings that impact automated delivery are basal rates, maximum basal rate (~5× highest basal) and correction range (87–180). No automatic correction boluses; no learning. I:C, ISF and absorption time drive boluses and enter the 6-h prediction.",
+  p:{basal:["direct","Basal rates are an automation input and the fallback when CGM is lost (>15 min)."],ic:["indirect","I:C drives meal boluses and the carb effect in the prediction; PANTHER does not list it as an automated-delivery setting."],cf:["indirect","ISF drives bolus/correction calculations and the insulin effect in the prediction; verify behavior in current twiist labeling."],target:["direct","Correction range directly guides automated basal (aims for its middle)."],dia:["blocked","Active insulin time is not adjustable on twiist."],mode:["direct","Pre-meal preset (67–130, up to 1 h before meals) and Workout preset (87–250)."],meal:["direct","Carb entries and absorption times are explicit prediction inputs; retroactive carb edits allowed."]}},
+ manual:{summary:"NO AID ALGORITHM. Basal, I:C, ISF/CF, target and DIA govern conventional pump delivery/bolus calculations.",
+  p:{basal:["direct","Direct conventional basal-delivery setting."],ic:["direct","Direct meal-bolus setting."],cf:["direct","Direct correction-bolus setting."],target:["direct","Direct bolus-calculator target input."],dia:["direct","Direct bolus-calculator/IOB input."],mode:["manual","Depends on pump temp-basal features; no AID algorithm."],meal:["manual","Carb entry affects conventional bolus calculation."]}}
+};
+function showWorkflowLeverGuide(s){const el=$("workflowLeverGuide");if(!el)return;el.textContent=(leverData[s]||{}).summary||"Select a system to see which settings actually change algorithm behavior."}
+function showLeverMatrix(){
+ const s=$("leverSystem").value,p=$("leverParam").value,o=$("leverMatrixOutput");
+ if(!s){o.textContent="Select a system and parameter.";return}
+ if(!p){o.textContent=leverData[s].summary;return}
+ const x=leverData[s].p[p];const tag={direct:"DIRECT AID LEVER",indirect:"INDIRECT / BOLUS-TDI LEVER",mismatch:"LEVER MISMATCH",blocked:"NOT ADJUSTABLE AS AID LEVER",manual:"MANUAL / NON-AID"}[x[0]]||x[0];
+ o.textContent=tag+": "+x[1]+"\n\nDevice summary: "+leverData[s].summary;
+}
+</script>
+</body>
+</html>
