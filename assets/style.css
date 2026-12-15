@@ -71,7 +71,10 @@ em{ font-style:italic; }
   font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:20px;
   color:var(--ink); text-decoration:none; letter-spacing:-.01em;
 }
-.wordmark svg{ flex:none; }
+.wordmark svg, .wordmark img{ flex:none; }
+.wordmark img{ mix-blend-mode:multiply; }
+.about-logo{ float:right; width:220px; height:auto; margin:0 0 16px 32px; mix-blend-mode:multiply; }
+@media (max-width:560px){ .about-logo{ float:none; display:block; margin:0 auto 20px; width:180px; } }
 .nav{ display:flex; gap:26px; }
 .nav a{
   font-family:"IBM Plex Mono", monospace; font-size:13px; letter-spacing:.02em;
