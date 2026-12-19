@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair loss in women — problem-oriented education module v6</title>
+<meta name="claude:search" content="A clinician-level teaching module on hair loss in women, organized as a problem-oriented approach. It covers the differential between telogen effluvium, female pattern hair loss, alopecia areata and scarring alopecias, history question clusters, examination, tiered labs, treatment pharmacology, supplements and red-flag referral routing. Flowchart algorithms, tables and a copyable note template sit on a calm white page; similar to a clinical decision-support primer or pocket guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, exact — a well-set teaching primer for physicians and allied team.
+   IDEA: the hair-cycle chart a trichologist sketches for a patient: trigger, lag, shed, regrow.
+   PICTURE: a 12-month hair-cycle ruler showing why shedding lags its trigger, then flowcharts.
+   COLOUR and TYPE: white ground, rose-pink brand type, teal for action, red only for red flags; Source Serif 4 titles + Inter.
+   LAYOUT: single 1000px column, sticky section links on wide screens, tables stack on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15121a);--ink:light-dark(#1d1a22,#ece8f0);--mut:light-dark(#5e5866,#aaa3b3);--pl:light-dark(#c2185b,#f48fb1);--pl2:light-dark(#fdeef4,#35182a);--tl:light-dark(#0f6f6d,#6fd1cc);--tl2:light-dark(#e6f4f3,#14302f);--rd:light-dark(#b3261e,#ff8a80);--rd2:light-dark(#fdecea,#3a1a19);--am:light-dark(#8a5a00,#f2c46b);--am2:light-dark(#fff4dc,#33290f);--ln:light-dark(#e4dfe8,#332d3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,46px);color:var(--pl)}h2{color:var(--pl);font-size:clamp(26px,3.4vw,34px);margin-top:.2em}h3{font-size:20px;margin-top:1.4em}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:40px 0;border-top:1px solid var(--ln)}
+p,li{max-width:72ch}.mut{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--ln)}th{font-weight:600;font-size:13px;color:var(--mut)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media print{.tabs,nav.links,.btn,.row,.cjump,details.alt,.mfail{display:none!important}body{font-size:12pt}.tabp:not(.on){display:none!important}a{color:inherit}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 8px}
+.by{color:var(--mut);font-size:14px;margin-bottom:10px}
+.edu{font-size:14px;background:var(--pl2);border-radius:10px;padding:10px 12px;margin:0 0 14px;max-width:none}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid var(--pl)}
+.wm{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:22px;color:var(--pl)}
+.bx{font-size:14px;color:var(--mut)}
+.lede{font-size:18px;max-width:68ch}
+.ruler{margin:26px 0 8px;border:1px solid var(--ln);border-radius:14px;padding:18px 16px 14px;background:var(--pl2)}
+.track{display:flex;height:46px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
+.track div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;line-height:1.15;color:#fff}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--mut);margin-top:6px}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin-top:14px;font-size:14px}
+.legend b{display:block;font-size:13px}
+.pearls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:22px}
+.pearl{border-left:3px solid var(--pl);padding:4px 0 4px 12px;font-size:15px}
+nav.links{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 0;font-size:14px;background:var(--bg)}
+nav.links a{color:var(--pl);text-decoration:none;padding:6px 0}
+nav.links a:hover{text-decoration:underline}
+@media(min-width:900px){nav.links{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--ln)}}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px;border-bottom:1px solid var(--ln)}
+.tabs a{padding:12px 14px;min-height:44px;font-weight:600;font-size:15px;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--pl);border-bottom-color:var(--pl)}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;gap:0}.tabs a{flex:none;padding:12px 10px}}
+.tabs a:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.tabp{display:none}.tabp.on{display:block}
+.hdr2{padding-top:18px}
+</style>
+<div class="wrap">
+<header>
+<div class="brand"><span class="wm">Thread Medicine</span><span class="bx">Women’s health education</span></div>
+<h1>Hair loss in women: a problem-oriented education module</h1>
+<div class="by">Anthony Pick, MD, CDCES, CCD, MSCP · v6 · December 2026</div>
+<p class="edu"><b>High-level education, not individual medical advice.</b> Diagnosis and treatment decisions are individualized by a clinician who knows the whole person. Worked cases are fictional.</p>
+</header>
+<nav class="tabs" aria-label="Module views">
+<a href="#module" data-t="module">Module</a><a href="#order" data-t="order">Labs by scenario</a><a href="#handout" data-t="handout">Patient handout</a><a href="#cases" data-t="cases">Worked cases</a>
+</nav>
+</div>
+<div class="tabp" id="p-module">
+<div class="wrap">
+<div class="hdr2">
+<p class="lede">Most women who present with hair loss have one of two common, non-scarring problems, telogen effluvium (shedding) or female pattern hair loss (thinning), and they often coexist. The job is to name the pattern, find the trigger or driver, catch the few conditions that cannot wait, and route the patient to the right level of care.</p>
+
+<div class="ruler" aria-label="Hair-cycle timeline after a trigger">
+<div class="track">
+<div style="flex:2;background:#8a7c93">Quiet lag</div>
+<div style="flex:2;background:#c2185b">Shedding peaks</div>
+<div style="flex:2;background:#e0619a">Settles</div>
+<div style="flex:6;background:#0f6f6d">Regrowth becomes visible (~1 cm per month)</div>
+</div>
+<div class="ticks"><span style="left:0">Trigger</span><span style="left:16.67%">2 mo</span><span style="left:33.33%">4 mo</span><span style="left:50%">6 mo</span><span style="left:75%">9 mo</span><span style="left:100%">12 mo</span></div>
+<div class="legend">
+<div><b>Why the lag</b>The trigger pushes anagen follicles into telogen; the club hair falls 2–4 months later. Ask about events 2–4 months before the shedding began.</div>
+<div><b>Why patience</b>Shedding usually settles within about 6 months of removing the trigger. New hairs are short and take 6–12 months to add visible volume.</div>
+<div><b>Chronic TE</b>Shedding beyond 6 months: look for an ongoing trigger, and look for early pattern hair loss underneath.</div>
+</div>
+</div>
+
+<div class="pearls">
+<div class="pearl"><b>Shedding vs thinning.</b> “Handfuls in the shower” suggests telogen effluvium; “my part is wider, my ponytail is smaller” suggests pattern hair loss.</div>
+<div class="pearl"><b>Look at the scalp, not just the hair.</b> Redness, scale, pustules, pain or lost follicular openings mean scarring until proved otherwise.</div>
+<div class="pearl"><b>Androgens are a minority driver.</b> Most women with pattern hair loss have normal androgens. Test when cycles, skin or tempo say so.</div>
+<div class="pearl"><b>Stop biotin before labs.</b> High-dose biotin distorts streptavidin–biotin immunoassays, including thyroid tests, ferritin and sex steroids.</div>
+</div>
+</div>
+<nav class="links" aria-label="Sections">
+<a href="#triage">Triage algorithm</a><a href="#ddx">Differential</a><a href="#history">History clusters</a><a href="#exam">Examination</a><a href="#labs">Labs</a><a href="#tx">Treatment</a><a href="#supps">Supplements</a><a href="#route">Red flags and routing</a><a href="#team">Team roles</a><a href="#note">Note template</a><a href="#patient">Patient summary</a><a href="#refs">References</a>
+</nav>
+</div>
+
+<style>
+.mmd{border:1px solid var(--ln);border-radius:14px;padding:14px;margin:14px 0;overflow-x:auto;background:var(--bg)}
+.mmd pre.mermaid{margin:0;text-align:center;font-size:13px;white-space:pre-wrap;color:var(--mut)}
+.mmd svg{max-width:100%;height:auto}
+.alt{margin:-4px 0 14px;font-size:15px}.alt summary{cursor:pointer;color:var(--pl);font-weight:600;min-height:44px;display:flex;align-items:center}.alt ol{margin:4px 0;padding-left:20px}
+.mfail{font-size:14px;color:var(--am);margin:6px 0 0}
+</style>
+<div class="wrap">
+<section id="triage">
+<h2>Start with the pattern: a four-way split</h2>
+<p>Scalp first, then the patient’s own word for the problem: patches, shedding, thinning or breakage. Each branch has a different differential and a different first test.</p>
+<div class="mmd"><pre class="mermaid">
+flowchart TD
+A["Woman reports hair loss"] --> B{"Scarring signs on the scalp?<br/>lost follicular openings, redness, scale,<br/>pustules, pain, burning, itch"}
+B -->|Yes| S["Scarring alopecia suspected<br/>LPP, FFA, CCCA, discoid lupus<br/>Urgent dermatology and biopsy"]
+B -->|No| C{"Main complaint?"}
+C -->|Patches| AA["Alopecia areata, tinea capitis,<br/>traction, trichotillomania"]
+C -->|Shedding| TE["Telogen effluvium pattern<br/>find the trigger 2 to 4 months back"]
+C -->|Gradual thinning| FP["Female pattern hair loss<br/>widened central part, frontal line kept"]
+C -->|Breakage| BR["Hair shaft damage<br/>heat, chemical, traction, weathering"]
+TE --> T2{"Shedding longer than 6 months?"}
+T2 -->|No| T3["Acute TE: treat trigger, reassure<br/>CBC, ferritin, TSH"]
+T2 -->|Yes| T4["Chronic TE vs early FPHL<br/>trichoscopy for miniaturization"]
+T4 --> FP
+FP --> F2{"Irregular cycles, acne, hirsutism,<br/>rapid onset or virilization?"}
+F2 -->|Yes| F3["Androgen work-up<br/>see endocrine pathway"]
+F2 -->|No| F4["Normoandrogenic FPHL<br/>minoxidil first line"]
+</pre><p class="mfail" hidden>The diagram could not load here; the text version below has the same steps.</p></div>
+<details class="alt"><summary>Text version of this pathway</summary><ol>
+<li>Check the scalp first. Lost follicular openings, redness, scale, pustules, pain or burning: suspect scarring alopecia; urgent dermatology and biopsy.</li>
+<li>No scarring signs: sort by the main complaint.</li>
+<li>Patches: alopecia areata, tinea capitis, traction, trichotillomania.</li>
+<li>Shedding: telogen effluvium; find the trigger 2–4 months back. Under 6 months: treat the trigger, CBC, ferritin, TSH. Over 6 months: chronic TE vs early FPHL; trichoscopy for miniaturization.</li>
+<li>Gradual thinning: FPHL. Irregular cycles, acne, hirsutism, rapid onset or virilization: androgen work-up. None of these: normoandrogenic FPHL, minoxidil first line.</li>
+<li>Breakage: hair shaft damage from heat, chemicals, traction or weathering.</li></ol></details>
+<p class="note">Telogen effluvium and pattern hair loss commonly coexist: an acute shed often unmasks pattern loss that was already developing. Treat both when both are present.</p>
+</section>
+</div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--ln);border-radius:14px;padding:16px}
+.card h3{margin-top:0;font-size:19px}
+.card ul{padding-left:18px;margin:6px 0;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin:0 4px 6px 0}
+.t-c{background:var(--tl2);color:var(--tl)}.t-r{background:var(--pl2);color:var(--pl)}.t-i{background:var(--rd2);color:var(--rd)}
+</style>
+<div class="wrap">
+<section id="ddx">
+<h2>Differential diagnosis by pattern</h2>
+<p>Each pattern lists its common causes, the rare ones, and the ones you must not miss.</p>
+<div class="cards">
+
+<div class="card">
+<h3>Telogen effluvium (diffuse shedding)</h3>
+<p style="font-size:15px">Diffuse, non-scarring shedding of club hairs; positive pull test; normal-looking scalp. Acute if under 6 months; chronic if longer, often in women aged 30–60 with bitemporal recession and normal part width.</p>
+<span class="tag t-c">Common</span>
+<ul><li>Postpartum (peaks about 3–4 months after delivery)</li><li>Febrile illness, including COVID-19 and influenza; surgery; hospitalization</li><li>Rapid weight loss, crash dieting, low protein intake; GLP-1 RA or bariatric weight loss</li><li>Iron deficiency, with or without anemia</li><li>Hypothyroidism or hyperthyroidism, and dose changes</li><li>Stopping combined hormonal contraception</li><li>Major psychological stress</li></ul>
+<span class="tag t-r">Rare</span>
+<ul><li>Zinc, protein or essential fatty acid deficiency (malabsorption, bariatric surgery)</li><li>Vitamin A or selenium excess from supplements</li><li>Hypopituitarism, Addison disease, advanced renal or liver disease</li></ul>
+<span class="tag t-i">Important</span>
+<ul><li>Diffuse alopecia areata, which mimics TE</li><li>Systemic lupus (diffuse non-scarring hair loss, “lupus hair”)</li><li>Secondary syphilis (moth-eaten pattern)</li><li>Drugs: anticoagulants, retinoids, lithium, valproate, beta-blockers, methotrexate, androgenic progestins, testosterone or DHEA, immune checkpoint inhibitors</li></ul>
+</div>
+
+<div class="card">
+<h3>Female pattern hair loss (androgenetic)</h3>
+<p style="font-size:15px">Gradual central thinning with a widened part, a “Christmas tree” frontal accentuation, and a kept frontal hairline. Trichoscopy shows variable hair diameter (more than 20%) and miniaturization, worse frontally than occipitally.</p>
+<span class="tag t-c">Common</span>
+<ul><li>Normoandrogenic, genetically driven FPHL (most cases)</li><li>Menopausal transition: lower estrogen and a relative androgen effect</li><li>PMOS (formerly PCOS) with biochemical or clinical hyperandrogenism</li><li>Unmasked by an acute telogen effluvium</li></ul>
+<span class="tag t-r">Rare</span>
+<ul><li>Non-classic congenital adrenal hyperplasia</li><li>Hyperprolactinemia, Cushing syndrome</li><li>Ovarian hyperthecosis (postmenopausal)</li></ul>
+<span class="tag t-i">Important</span>
+<ul><li>Androgen-secreting ovarian or adrenal tumor: rapid onset, virilization, male-pattern frontal recession</li><li>Exogenous androgens: testosterone gels or pellets, DHEA, anabolic steroids, danazol</li><li>Central centrifugal cicatricial alopecia (CCCA), a scarring vertex alopecia in women of African ancestry that mimics FPHL</li></ul>
+</div>
+
+<div class="card">
+<h3>Patchy and other non-scarring causes</h3>
+<span class="tag t-c">Common</span>
+<ul><li>Alopecia areata: smooth round patches, exclamation-mark hairs, yellow and black dots, nail pitting; associated with autoimmune thyroid disease, vitiligo, type 1 diabetes and celiac disease</li><li>Traction alopecia: tight styles, extensions, wigs with clips; marginal (frontotemporal) loss and a “fringe sign”</li><li>Hair breakage from heat, bleaching, relaxers or weathering</li></ul>
+<span class="tag t-r">Rare</span>
+<ul><li>Tinea capitis in adults (scale, black dots, lymphadenopathy; more often in postmenopausal and immunosuppressed women)</li><li>Trichotillomania: irregular patches, broken hairs of varied lengths</li><li>Anagen effluvium from chemotherapy, radiation or toxins (thallium, arsenic)</li></ul>
+<span class="tag t-i">Important</span>
+<ul><li>Rapidly extensive alopecia areata (totalis or universalis); now treatable with JAK inhibitors</li><li>Trichotillomania as a marker of anxiety, OCD-spectrum disorder or distress</li></ul>
+</div>
+
+<div class="card" style="border-color:var(--rd)">
+<h3>Scarring (cicatricial) alopecias</h3>
+<p style="font-size:15px">Permanent follicle loss. Lost follicular openings, perifollicular redness or scale, tufting, pustules, and symptoms such as itch, burning or pain. Time is hair: refer early for biopsy.</p>
+<span class="tag t-i">Do not miss</span>
+<ul><li>Frontal fibrosing alopecia: band-like frontal and temporal recession, eyebrow loss, “lonely hairs”; mostly postmenopausal</li><li>Lichen planopilaris: patchy vertex or parietal loss with perifollicular scale</li><li>CCCA: vertex-centered, expands outward; early itching or tenderness</li><li>Discoid lupus: scarred, pigment-changed plaques</li><li>Folliculitis decalvans, dissecting cellulitis</li></ul>
+</div>
+</div>
+
+<h3>Telogen effluvium vs female pattern hair loss at a glance</h3>
+<table class="stack">
+<thead><tr><th>Feature</th><th>Telogen effluvium</th><th>Female pattern hair loss</th></tr></thead>
+<tbody>
+<tr><td>Main complaint</td><td>Shedding, hair in brush and drain</td><td>Thinning, scalp visible, smaller ponytail</td></tr>
+<tr><td>Onset</td><td>Abrupt, 2–4 months after a trigger</td><td>Insidious over years</td></tr>
+<tr><td>Distribution</td><td>Diffuse, sometimes bitemporal</td><td>Central crown, widened part, frontal line kept</td></tr>
+<tr><td>Pull test</td><td>Positive (more than 6 of about 60 hairs)</td><td>Usually negative, except at the crown in active phases</td></tr>
+<tr><td>Trichoscopy</td><td>Uniform shaft diameter, empty follicles, regrowing short hairs</td><td>Diameter variation over 20%, vellus hairs, peripilar sign</td></tr>
+<tr><td>Course</td><td>Self-limited if trigger removed</td><td>Progressive without treatment</td></tr>
+</tbody></table>
+</section>
+</div>
+
+<style>
+.clus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:14px}
+.cl{border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.cl h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cnt{font:600 13px Inter,sans-serif;color:var(--tl);background:var(--tl2);padding:2px 9px;border-radius:99px;white-space:nowrap}
+.cl label{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:6px 0;cursor:pointer;min-height:36px}
+.cl input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--pl)}
+.cl .so{font-size:13px;color:var(--mut);margin-top:6px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--pl);background:var(--pl);color:#fff;cursor:pointer}
+.btn.g{background:transparent;color:var(--pl)}
+.btn:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.sum{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--pl2);font-size:15px}
+</style>
+<div class="wrap">
+<section id="history">
+<h2>History: question clusters that point to a cause</h2>
+<p>Tick what applies. Each cluster keeps a count, and the summary lists the clusters that are lit up. It is a thinking aid for the intake, not a score. Red-flag items are marked and always surface first, even when only one is ticked.</p>
+<div class="clus" id="clus"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn g" id="clr" type="button">Clear all</button></div>
+<div class="sum" id="sum" aria-live="polite">No clusters selected yet.</div>
+<h3>Always ask</h3>
+<ul>
+<li>Shedding, thinning, patches or breakage? When did it start, and is it getting worse, stable or improving?</li>
+<li>Events 2–4 months before onset: delivery, illness, surgery, new or stopped medicines, weight loss, major stress.</li>
+<li>Every medicine and supplement, including biotin, vitamin A, testosterone, DHEA, hormonal contraception and the type of progestin, and GLP-1 RAs.</li>
+<li>Hair care: tight styles, extensions, relaxers, bleaching, heat tools.</li>
+<li>Scalp symptoms: itch, burning, pain, scale.</li>
+<li>Family history of pattern hair loss in either parent; personal or family autoimmune disease.</li>
+<li>How much it bothers her. Hair loss carries real psychological weight, so screen for distress, and for hair pulling.</li>
+</ul>
+</section>
+</div>
+
+<div class="wrap">
+<section id="exam">
+<h2>Examination</h2>
+<table class="stack">
+<thead><tr><th>Look for</th><th>How</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Part width</td><td>Central part at vertex vs occiput; Sinclair grades 1–5, Ludwig I–III</td><td>Central widening with a kept frontal line suggests FPHL</td></tr>
+<tr><td>Pull test</td><td>Grasp about 60 hairs near the scalp at several sites and pull gently (no shampoo for 24 h)</td><td>More than 6 hairs (about 10%) is positive: active shedding (TE, active AA, active FPHL)</td></tr>
+<tr><td>Hair shafts</td><td>Club (telogen) bulb vs broken ends</td><td>Broken ends suggest breakage, traction or trichotillomania rather than shedding</td></tr>
+<tr><td>Scalp surface</td><td>Redness, scale, pustules, shiny skin, lost follicular openings</td><td>Scarring alopecia or tinea; refer</td></tr>
+<tr><td>Trichoscopy</td><td>Handheld dermoscope if available</td><td>Diameter variation (FPHL), exclamation hairs and yellow dots (AA), perifollicular scale (LPP)</td></tr>
+<tr><td>Eyebrows, lashes, body hair, nails</td><td>Inspect</td><td>Eyebrow loss in FFA, AA or hypothyroidism; nail pitting in AA</td></tr>
+<tr><td>Androgen signs</td><td>Modified Ferriman–Gallwey, acne, acanthosis nigricans, clitoromegaly, voice, muscle mass</td><td>Hyperandrogenism; virilization is a red flag</td></tr>
+<tr><td>General</td><td>BP, pulse, BMI and waist, thyroid, skin pallor, malar rash, Cushingoid features</td><td>Thyroid, metabolic, lupus and cortisol clues; baseline BP and pulse before minoxidil or spironolactone</td></tr>
+</tbody></table>
+<p class="note">Standardized photographs (vertex part, crown, frontal hairline, same light and distance) at baseline and every 6 months are the most useful formal response assessment. More frequent coaching photos (every 3 months) serve a different purpose: adherence and motivation, not treatment decisions.</p>
+</section>
+</div>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:12px}
+.tier{border-radius:14px;padding:14px 16px;border:1px solid var(--ln)}
+.tier h3{margin:0 0 6px;font-size:18px}
+.tier ul{padding-left:18px;margin:6px 0;font-size:15px}
+.tier.a{background:var(--tl2);border-color:transparent}.tier.b{background:var(--pl2);border-color:transparent}
+.warn{border-left:4px solid var(--am);background:var(--am2);padding:12px 14px;border-radius:0 12px 12px 0;margin:16px 0;font-size:15px}
+</style>
+<div class="wrap">
+<section id="labs">
+<h2>Labs: tiered, driven by the history</h2>
+<p>There is no universal hair-loss panel. Order the first tier for most women with diffuse shedding or thinning, and add the others when the clinical clusters call for them.</p>
+<div class="tiers">
+<div class="tier a"><h3>Tier 1: most women with diffuse loss</h3><ul>
+<li>CBC</li><li>Ferritin, with iron, TIBC and transferrin saturation; add CRP if inflammation is possible (ferritin is an acute-phase reactant)</li><li>TSH, with free T4 if abnormal or symptomatic</li><li>CMP (renal function, potassium, albumin, liver enzymes); also a baseline before spironolactone or oral minoxidil</li><li>25-OH vitamin D: optional; low levels are associated with hair loss, but no trial shows repletion regrows hair</li></ul></div>
+<div class="tier b"><h3>Tier 2: hyperandrogenic features or irregular cycles</h3><ul>
+<li>Total testosterone by LC-MS/MS, SHBG, and calculated free or bioavailable testosterone</li><li>DHEAS</li><li>17-hydroxyprogesterone, early follicular morning sample (NCCAH)</li><li>Prolactin; hCG if amenorrheic</li><li>FSH, LH and estradiol if oligo- or amenorrhea</li><li>Metabolic screen for PMOS: A1c or 2-h OGTT, lipid panel</li></ul></div>
+<div class="tier"><h3>Tier 3: targeted</h3><ul>
+<li>ANA, with a CBC and urinalysis, for lupus features</li><li>RPR or treponemal test for moth-eaten pattern or risk</li><li>tTG-IgA with total IgA for iron deficiency without a clear cause, or for AA</li><li>Zinc, B12 and folate after bariatric surgery or with malabsorption</li><li>KOH or fungal culture for scaly patches</li><li>1-mg dexamethasone suppression or late-night salivary cortisol for Cushing features</li><li>Scalp biopsy (dermatology) for any scarring sign or diagnostic doubt</li></ul></div>
+</div>
+<div class="warn"><b>Pre-analytic pearls.</b> Hold biotin for at least 2–3 days before drawing (longer after very high doses). Draw androgens in the morning in the early follicular phase (cycle days 2–5) when cycling. Combined hormonal contraception raises SHBG and lowers free testosterone; ideally test off it for about 3 months, or interpret with that caveat. Use LC-MS/MS for testosterone in women; direct immunoassays are unreliable at female levels.</div>
+
+<h3>Interpretation and next step</h3>
+<table class="stack">
+<thead><tr><th>Finding</th><th>Interpretation</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Ferritin under 30 ng/mL</td><td>Iron deficiency, with or without anemia</td><td>Replete; find the cause (menorrhagia, diet, celiac, GI loss); GI evaluation if postmenopausal or unexplained</td></tr>
+<tr><td>Ferritin 30–70 ng/mL with shedding</td><td>Gray zone; studies link lower ferritin to TE and FPHL, but repletion trials are lacking</td><td>Many hair specialists aim above about 40–70 ng/mL; a reasonable, low-risk trial if TSAT is low or menses are heavy (expert opinion)</td></tr>
+<tr><td>Ferritin under 100 ng/mL with TSAT under 20% and raised CRP</td><td>Iron deficiency likely despite inflammation</td><td>Treat as iron deficient</td></tr>
+<tr><td>TSH abnormal, or TSH and FT4 discordant</td><td>Classify with FT4: overt vs subclinical, primary vs central; discordance suggests assay interference (biotin, heterophile antibodies) or pituitary disease</td><td>Treat overt disease; subclinical disease is an uncertain cause of hair loss and treatment eligibility is a separate decision; repeat discordant results. If central hypothyroidism is suspected, assess adrenal function before starting levothyroxine</td></tr>
+<tr><td>Total testosterone over 5 nmol/L (about 144 ng/dL) by LC-MS/MS; or rapidly progressive androgenic features or virilization at any level</td><td>Severe androgen excess: urgent evaluation for neoplastic and other causes. The testosterone figure is a trigger, not a diagnostic boundary. A markedly raised DHEAS is also important, but the SfE 2025 guideline sets no DHEAS threshold; judge it with tempo, virilization and an LC-MS/MS repeat</td><td>Urgent endocrinology; ovarian and adrenal imaging irrespective of the biochemical pattern (SfE 2025); adrenal CT in any postmenopausal new-onset androgen excess</td></tr>
+<tr><td>Testosterone mildly high, low SHBG, irregular cycles</td><td>Consistent with PMOS once other causes are excluded</td><td>PMOS pathway: metabolic screen, cycle, skin and hair plan</td></tr>
+<tr><td>17-OHP over 200 ng/dL (early follicular)</td><td>Possible NCCAH</td><td>ACTH stimulation test; endocrinology</td></tr>
+<tr><td>Prolactin raised</td><td>Medicines, hypothyroidism, macroprolactin or prolactinoma</td><td>Repeat; check macroprolactin; pituitary MRI if persistent</td></tr>
+<tr><td>Positive ANA with symptoms</td><td>Possible SLE</td><td>Rheumatology; dermatology if scarring plaques</td></tr>
+</tbody></table>
+
+<h3>Endocrine pathway for suspected hyperandrogenism</h3>
+<div class="mmd"><pre class="mermaid">
+flowchart TD
+A["FPHL or hirsutism plus irregular cycles,<br/>acne, or rapid change"] --> B["Morning, early follicular labs, ideally off COC:<br/>total T by LC-MS/MS, SHBG, DHEAS,<br/>17-OHP, prolactin, TSH, hCG"]
+B --> C{"Rapid progression or virilization,<br/>total T over 5 nmol/L (~144 ng/dL),<br/>markedly raised DHEAS, or postmenopausal onset?"}
+C -->|Yes| D["Severe androgen excess pathway:<br/>urgent endocrinology; ovarian AND adrenal imaging"]
+C -->|No| E{"17-OHP over 200 ng/dL?"}
+E -->|Yes| F["ACTH stimulation test for NCCAH"]
+E -->|No| G{"Postmenopausal?"}
+G -->|Yes| H["Hyperthecosis, exogenous testosterone or DHEA,<br/>Cushing: endocrinology"]
+G -->|No| I["PMOS if 2023 international criteria met<br/>plus metabolic screen: A1c or OGTT, lipids"]
+</pre><p class="mfail" hidden>The diagram could not load here; the text version below has the same steps.</p></div>
+<details class="alt"><summary>Text version of this pathway</summary><ol>
+<li>Morning, fasting, early follicular labs (ideally off combined contraception): total T by LC-MS/MS, SHBG, DHEAS, androstenedione, 17-OHP, prolactin, TSH, hCG; add LH, FSH and estradiol.</li>
+<li>Rapidly progressive androgenic features, virilization, total T over 5 nmol/L (about 144 ng/dL), a markedly raised DHEAS (no guideline threshold; judge with the clinical picture), or postmenopausal onset: severe androgen excess pathway. Urgent endocrinology; ovarian and adrenal imaging.</li>
+<li>Otherwise, 17-OHP over 200 ng/dL: ACTH stimulation test for NCCAH.</li>
+<li>Otherwise, postmenopausal: hyperthecosis, exogenous testosterone or DHEA, Cushing; endocrinology.</li>
+<li>Otherwise: PMOS if 2023 international criteria are met, plus a metabolic screen (A1c or OGTT, lipids).</li></ol></details>
+</section>
+</div>
+
+<style>
+.drug td:first-child{font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--tl2);color:var(--tl);white-space:nowrap}
+.pill.o{background:var(--am2);color:var(--am)}
+</style>
+<div class="wrap">
+<section id="tx">
+<h2>Treatment: treat the trigger, then the pattern</h2>
+<h3>Principles to set expectations</h3>
+<ul>
+<li>Shedding settles over about 3–6 months once the trigger is corrected; visible regrowth takes 6–12 months.</li>
+<li>Judge any FPHL treatment at 6 months at the earliest, and preferably at 12, using standardized photos.</li>
+<li>Minoxidil often causes a temporary increase in shedding at 2–8 weeks. Warn patients so they do not stop.</li>
+<li>FPHL treatments work only while they are used; stopping returns hair to its untreated course over months.</li>
+<li>Combination therapy (minoxidil plus an antiandrogen) is common when response to one agent is partial.</li>
+</ul>
+
+<h3>Telogen effluvium</h3>
+<ul>
+<li><b>Iron:</b> oral elemental iron 60–120 mg on alternate days improves absorption and tolerance; recheck ferritin in 8–12 weeks. IV iron for intolerance, malabsorption, post-bariatric patients, or ongoing heavy losses.</li>
+<li><b>Heavy menstrual bleeding:</b> treat the source with gynecology input: tranexamic acid during menses (avoid with thrombosis history or combined hormonal contraception), the levonorgestrel IUD, or hormonal options. Look for structural causes and bleeding disorders.</li>
+<li><b>Thyroid:</b> restore euthyroidism; warn that shedding can continue for 2–3 months after correction.</li>
+<li><b>Nutrition and weight loss:</b> adequate protein (at least 1.0–1.2 g/kg/day, more during GLP-1 RA or post-bariatric weight loss), a slower rate of loss, and dietitian support.</li>
+<li><b>Medicines:</b> review timing; substitute only when the drug is clearly implicated and an alternative exists.</li>
+<li><b>Chronic TE:</b> topical or low-dose oral minoxidil can shorten the shedding phase (off-label).</li>
+</ul>
+
+<h3>Female pattern hair loss: pharmacology and safety</h3>
+<table class="stack drug">
+<thead><tr><th>Agent</th><th>Typical dose</th><th>Status and evidence</th><th>Key safety</th><th>Monitoring</th></tr></thead>
+<tbody>
+<tr><td>Topical minoxidil</td><td>5% foam once daily, or 2% solution twice daily</td><td><span class="pill">FDA-approved for women</span> First line; best evidence</td><td>Facial hypertrichosis, scalp irritation (propylene glycol in solutions; foam is gentler), early shed. Avoid in pregnancy; in lactation, individualize (check LactMed).</td><td>Photos at 6 and 12 months</td></tr>
+<tr><td>Low-dose oral minoxidil</td><td>Start 0.625–1.25 mg daily; usual range up to 2.5 mg (up to 5 mg in some protocols)</td><td><span class="pill o">Off-label</span> 2025 international Delphi consensus supports use; good adherence; small RCTs show results comparable to topical</td><td>Hypertrichosis (most common), fluid retention and ankle edema, tachycardia, light-headedness, headache; rare pericardial effusion. Contraindicated in pheochromocytoma. Caution with arrhythmia, heart failure, pericardial disease, hypotension, other antihypertensives. Avoid in pregnancy.</td><td>BP and pulse at baseline and follow-up; ask about edema and palpitations</td></tr>
+<tr><td>Spironolactone</td><td>Start 25–50 mg; titrate to 100–200 mg daily</td><td><span class="pill o">Off-label</span> Antiandrogen of choice in the US; best when hyperandrogenism is present; often combined with minoxidil (and can blunt minoxidil-related edema and tachycardia)</td><td>Requires reliable contraception (feminization of a male fetus). Menstrual irregularity, breast tenderness, orthostasis, diuresis. Hyperkalemia with renal impairment, ACE inhibitors or ARBs. Breast cancer concern is not supported; the FDA label dropped it in 2018. Lactation: LactMed considers it acceptable on limited data; individualize.</td><td>Potassium and creatinine at baseline if over 45 or at renal risk; routine potassium checks are low-yield in healthy young women</td></tr>
+<tr><td>Finasteride</td><td>2.5–5 mg daily (1 mg failed in a postmenopausal RCT)</td><td><span class="pill o">Off-label</span> Mixed evidence; more useful in postmenopausal women and with hyperandrogenism</td><td>Teratogenic: contraindicated in pregnancy, reliable contraception required. Label lists depression, with suicidal ideation added in 2022; screen mood. Low libido is uncommon in women.</td><td>Mood check-ins</td></tr>
+<tr><td>Dutasteride</td><td>0.5 mg daily, oral or as mesotherapy</td><td><span class="pill o">Off-label</span> Limited data in women</td><td>As finasteride; very long half-life, so avoid pregnancy for at least 6 months after stopping</td><td>As finasteride</td></tr>
+<tr><td>Bicalutamide</td><td>10–50 mg daily</td><td><span class="pill o">Off-label</span> Growing case-series data in hyperandrogenic FPHL</td><td>Hepatotoxicity; teratogenic</td><td>Liver enzymes at baseline and periodically</td></tr>
+<tr><td>Combined oral contraceptive</td><td>Drospirenone- or dienogest-containing; avoid androgenic progestins (levonorgestrel, norethindrone) when hair is the concern</td><td>Adjunct in PMOS and hyperandrogenism; raises SHBG</td><td>Usual VTE and migraine-with-aura contraindications</td><td>BP</td></tr>
+<tr><td>Cyproterone acetate</td><td>Not available in the US</td><td>Used elsewhere</td><td>Meningioma risk with high cumulative doses (EMA 2020 restriction)</td><td>—</td></tr>
+</tbody></table>
+<p class="note">Menopausal hormone therapy is not a hair treatment, but systemic testosterone therapy or androgenic progestins can worsen FPHL. Review these at every hair visit.</p>
+
+<h3>Procedures and devices</h3>
+<ul>
+<li><b>Platelet-rich plasma:</b> modest benefit in several RCTs, with variable protocols and out-of-pocket cost; an adjunct, not a first line.</li>
+<li><b>Low-level laser therapy:</b> FDA-cleared home devices; small but real effect sizes in trials.</li>
+<li><b>Microneedling:</b> may enhance topical minoxidil.</li>
+<li><b>Hair transplantation:</b> for stable FPHL with a good donor area; not for diffuse unstable loss or scarring disease that is active.</li>
+<li><b>Camouflage:</b> fibers, tinted root powders, toppers and wigs. Wigs and cranial prostheses may be covered by insurance with a diagnosis code; worth asking.</li>
+</ul>
+
+<h3>Newer and emerging</h3>
+<ul>
+<li><b>Clascoterone 5% topical solution</b> (topical androgen-receptor antagonist): positive phase 3 trials (SCALP 1 and 2) in 1,465 men with androgenetic alopecia, with 12-month extension data; regulatory submissions were planned for 2026. Data in women are still awaited.</li>
+<li><b>Alopecia areata:</b> three oral JAK inhibitors are FDA-approved for severe disease: baricitinib, ritlecitinib (age 12 and up) and deuruxolitinib. All carry boxed warnings (serious infection, MACE, thrombosis, malignancy, mortality). Prescribing is dermatology-led.</li>
+</ul>
+
+<h3>Alopecia areata and scarring alopecia</h3>
+<p>These are dermatology-led, and the diagnosis comes first: patchy loss can be alopecia areata, tinea capitis, traction or trichotillomania. Scalp tinea needs oral antifungal treatment, and corticosteroids can worsen it. Limited alopecia areata is treated with intralesional triamcinolone or potent topical corticosteroids; severe or rapidly spreading disease warrants a JAK inhibitor discussion. Screen for thyroid autoimmunity. Scarring alopecias need biopsy and early anti-inflammatory treatment to halt permanent loss; the endocrine role is to look for overlapping hormonal drivers (for example 5-ARIs in FFA are dermatology-directed).</p>
+</section>
+</div>
+
+<div class="wrap">
+<section id="supps">
+<h2>Supplements: what to tell patients</h2>
+<p>Patients usually arrive already taking something. The goal is an honest, respectful verdict on each, plus the safety catches.</p>
+<table class="stack">
+<thead><tr><th>Product</th><th>Evidence</th><th>Verdict</th><th>Safety catch</th></tr></thead>
+<tbody>
+<tr><td>Biotin</td><td>No benefit shown in people who are not deficient; true deficiency is rare</td><td>Not recommended</td><td>Megadoses (often 5–10 mg in hair products) cause false lab results, including falsely low troponin and misleading thyroid tests that can mimic Graves disease. Hold before labs.</td></tr>
+<tr><td>Nutrafol (Women, Women’s Balance, Postpartum)</td><td>Small industry-sponsored RCTs (n = 40 and n = 70) with phototrichogram gains at 6 months</td><td>A reasonable adjunct for motivated patients who can afford it; not a substitute for diagnosis or minoxidil</td><td>Contains biotin in some formulas (hold before labs); ashwagandha (rare liver injury; avoid in pregnancy and with hyperthyroidism); saw palmetto (avoid in pregnancy)</td></tr>
+<tr><td>Viviscal (marine protein complex)</td><td>Small RCTs, mostly industry-sponsored</td><td>Optional adjunct</td><td>Fish and shellfish allergy</td></tr>
+<tr><td>Iron</td><td>Strongest rationale when ferritin is low</td><td>Use when deficient or low-normal with a clear reason</td><td>GI upset; overload risk if given without testing</td></tr>
+<tr><td>Vitamin D</td><td>Associations only</td><td>Replete if deficient, for general health</td><td>Avoid high-dose use without levels</td></tr>
+<tr><td>Zinc</td><td>Helps only in deficiency</td><td>Test first in malabsorption</td><td>Excess causes copper deficiency</td></tr>
+<tr><td>Vitamin A, selenium</td><td>Excess causes hair loss</td><td>Avoid high-dose supplements</td><td>Check the label totals across products</td></tr>
+<tr><td>Rosemary oil, caffeine shampoo, pumpkin seed oil, collagen</td><td>Weak or single small trials</td><td>Harmless optional adjuncts</td><td>Contact dermatitis with oils</td></tr>
+</tbody></table>
+</section>
+</div>
+
+<style>
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:12px}
+.rt{border-radius:14px;padding:14px 16px;border:1px solid var(--ln)}
+.rt h3{margin:0 0 6px;font-size:18px}
+.rt ul{padding-left:18px;margin:6px 0;font-size:15px}
+.rt.red{border:2px solid var(--rd);background:var(--rd2)}
+.rt.red h3{color:var(--rd)}
+</style>
+<div class="wrap">
+<section id="route">
+<h2>Red flags and where to send her</h2>
+<div class="route">
+<div class="rt red"><h3>Red flags: act now</h3><ul>
+<li>Scarring signs: lost follicular openings, perifollicular redness or scale, pustules, pain, burning</li>
+<li>Rapid virilization: deepening voice, clitoromegaly, male-pattern frontal recession, increased muscle mass</li>
+<li>Severe biochemical androgen excess (testosterone over 5 nmol/L, about 144 ng/dL), at any level when onset is rapid</li>
+<li>Rapidly enlarging or confluent patches; loss of eyebrows or lashes</li>
+<li>Systemic illness: fever, rash, arthritis, weight loss, ulcers (lupus, syphilis, malignancy)</li>
+<li>Anagen effluvium without chemotherapy (toxin exposure)</li>
+<li>Postmenopausal new-onset hirsutism with hair loss</li></ul></div>
+<div class="rt"><h3>Dermatology</h3><ul>
+<li>Any scarring sign or suspected CCCA, FFA, LPP or discoid lupus (biopsy)</li>
+<li>Alopecia areata beyond a few small patches, or any for JAK inhibitor discussion</li>
+<li>Diagnostic uncertainty after first-tier labs; trichoscopy not available</li>
+<li>No response to 12 months of first-line FPHL therapy</li>
+<li>Tinea capitis, traction alopecia needing structured care</li></ul></div>
+<div class="rt"><h3>Endocrinology</h3><ul>
+<li>FPHL with irregular cycles, acne, hirsutism or acanthosis (PMOS phenotyping and metabolic care)</li>
+<li>Abnormal androgens, 17-OHP, prolactin or cortisol screen</li>
+<li>Complex or refractory thyroid disease; thyroid-driven shedding</li>
+<li>Peri- or postmenopausal hair change alongside hormone therapy decisions</li>
+<li>Antiandrogen therapy where contraception, cardiometabolic or bone issues need integration</li></ul></div>
+<div class="rt"><h3>Primary care</h3><ul>
+<li>Acute TE with a clear trigger: tier 1 labs, reassurance, follow-up</li>
+<li>Iron deficiency workup and repletion, including GI or celiac evaluation</li>
+<li>Uncomplicated hypothyroidism; medication review</li>
+<li>Gynecology referral for heavy menstrual bleeding</li></ul></div>
+<div class="rt"><h3>Self-care and over the counter</h3><ul>
+<li>Classic postpartum shedding: reassurance and time</li>
+<li>Mild FPHL without androgen features: 5% minoxidil foam, camouflage, gentle styling</li>
+<li>Protein-adequate eating, especially during weight loss</li>
+<li>See a clinician if no better by 6 months, or sooner with any red flag</li></ul></div>
+<div class="rt"><h3>Mental health and coaching</h3><ul>
+<li>Hair pulling (trichotillomania): habit reversal training, CBT</li>
+<li>Significant distress, avoidance, or body-image burden</li>
+<li>Restrictive eating patterns behind the weight loss</li>
+<li>Coaching support for adherence over the long, slow timeline</li></ul></div>
+</div>
+</section>
+</div>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:12px}
+.tm{border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.tm h3{margin:0;font-size:18px}.tm .r{font-size:13px;color:var(--mut);margin-bottom:6px}
+.tm ul{padding-left:18px;margin:6px 0;font-size:15px}
+.tm.bri{border:2px solid var(--pl);background:var(--pl2)}
+.tm.bri h3{color:var(--pl)}
+.wk{margin-top:16px}
+</style>
+<div class="wrap">
+<section id="team">
+<h2>How the team shares this problem</h2>
+<p>Hair loss runs on a slow timeline, and most failures are adherence failures: people stop minoxidil at month two, never fix the iron source, or lose heart before regrowth shows. That is where coaching earns its place. Each role stays inside its scope; only the physician diagnoses, orders or prescribes.</p>
+<div class="team">
+<div class="tm"><h3>Care navigator</h3><div class="r">Intake and navigation</div><ul>
+<li>Runs the history clusters and red-flag screen from this module</li>
+<li>Collects medicine and supplement lists, including biotin and hormone products</li>
+<li>Routes red flags straight to medical care, never into a program</li>
+<li>Gathers prior labs and photos for the physician</li></ul></div>
+<div class="tm bri"><h3>Health coach</h3><div class="r">Coaching and outcome tracking</div><ul>
+<li><b>Progress photos:</b> part and crown every 3 months (same light, distance and part) for adherence and motivation; the formal response assessment at 6 and 12 months stays with the physician</li>
+<li><b>Routine building:</b> anchors the prescribed minoxidil or iron routine to a daily habit; check-ins at weeks 2, 6 and 12, when people tend to quit</li>
+<li><b>Expectation coaching:</b> normalizes the early minoxidil shed and the 6–12 month timeline</li>
+<li><b>Lifestyle levers:</b> protein at each meal, strength training during weight loss, sleep and stress practices</li>
+<li><b>Gentle hair care:</b> looser styles, less heat and chemical processing</li>
+<li><b>Escalates:</b> new patches, scalp pain, side effects such as palpitations or swelling go back to the physician</li></ul></div>
+<div class="tm"><h3>Registered dietitian</h3><div class="r">Nutrition and culinary medicine</div><ul>
+<li>Iron-rich eating, especially for vegetarian and vegan clients</li>
+<li>Protein adequacy during GLP-1 RA or post-bariatric weight loss</li>
+<li>Insulin-resistance meal patterns in PMOS</li>
+<li>Screens for restrictive eating behind rapid weight loss</li></ul></div>
+<div class="tm"><h3>Outcomes and data lead</h3><div class="r">Data and outcomes</div><ul>
+<li>Tracks shedding self-rating, photo grade, adherence and ferritin over time</li>
+<li>Flags who stalls at 6 months for physician review</li>
+<li>Aggregates de-identified outcomes for program content</li></ul></div>
+<div class="tm"><h3>Physician</h3><div class="r">Endocrinology and metabolic medicine</div><ul>
+<li>Diagnosis, lab ordering and interpretation, prescribing</li>
+<li>Endocrine drivers: PMOS, thyroid, androgen excess, menopause</li>
+<li>Referral to dermatology, gynecology or mental health</li>
+<li>Education content</li></ul></div>
+</div>
+<div class="mmd wk"><pre class="mermaid">
+flowchart LR
+A["Navigator: intake,<br/>clusters, red flags"] -->|red flag| X["Medical care now"]
+A --> P["Physician: diagnosis,<br/>labs, prescription"]
+P --> B["Coach: routine, photos,<br/>check-ins wk 2, 6, 12"]
+P --> M["Dietitian: iron,<br/>protein, PMOS eating"]
+B --> D["Outcomes lead: tracking,<br/>6-month stall flag"]
+M --> D
+D -->|stalled or side effect| P
+</pre><p class="mfail" hidden>The diagram could not load here; the text version below has the same steps.</p></div>
+<details class="alt"><summary>Text version of this workflow</summary><ol>
+<li>Navigator: intake, history clusters and red-flag screen. Any red flag goes to medical care now.</li>
+<li>Physician: diagnosis, labs, prescribing.</li>
+<li>Coach: routine building, progress photos, check-ins at weeks 2, 6 and 12. Dietitian: iron, protein and PMOS eating.</li>
+<li>Outcomes lead: tracking; a 6-month stall or a side effect goes back to the physician.</li></ol></details>
+</section>
+</div>
+
+<style>
+.tpl{position:relative;border:1px solid var(--ln);border-radius:14px;margin-top:12px}
+.tpl pre{margin:0;padding:16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.tpl .btn{position:absolute;top:10px;right:10px;min-height:38px;padding:0 14px;font-size:14px}
+</style>
+<div class="wrap">
+<section id="note">
+<h2>Problem-oriented note template</h2>
+<p>For clinicians: drop this into a clinical note and delete what does not apply. Fields start unfilled on purpose.</p>
+<div class="tpl"><button class="btn" id="cp" type="button">Copy</button><pre id="tplt">PROBLEM: Hair loss, female — [shedding / thinning / patchy / breakage]
+
+S: Onset [ ] months ago; course [progressive / stable / improving].
+   Triggers 2–4 mo before onset: [postpartum / illness / surgery / weight loss / med change / stress / none].
+   Clusters: PMOS-hyperandrogenic [ ], thyroid [ ], iron-loss [ ], nutritional [ ], autoimmune [ ], meds-supplements [ ], hair care [ ], scalp symptoms [ ].
+   Meds/supplements incl. biotin, testosterone, DHEA, progestin type, GLP-1 RA: [ ].
+   Family history of pattern loss: [ ]. Impact on wellbeing: [ ].
+
+O: Pattern [diffuse / central widening, Sinclair [ ] / patches / frontal recession].
+   Pull test [not done / + / −]. Scalp: [not assessed / normal / erythema / scale / loss of ostia].
+   Trichoscopy: [ ]. Androgen signs: mFG [ ], acne [ ], acanthosis [ ], virilization [not assessed / absent / present].
+   BP [ ] HR [ ] BMI [ ].
+   Labs: CBC [ ] ferritin [ ] TSAT [ ] TSH [ ] ± total T (LC-MS/MS) [ ] SHBG [ ] DHEAS [ ] 17-OHP [ ] PRL [ ].
+
+A: Most consistent with [acute TE / chronic TE / FPHL normo- or hyperandrogenic / AA / scarring alopecia suspected / mixed TE + FPHL].
+   Driver(s): [ ]. Red flags: [none / list].
+
+P: 1. Treat trigger: [iron / thyroid / protein / HMB referral / med change].
+   2. Pattern therapy: [topical minoxidil 5% foam daily / LDOM [ ] mg / spironolactone [ ] mg / other].
+      Counselling done (tick only what happened): [ ] early shed  [ ] 6–12 mo timeline
+      [ ] contraception / pregnancy  [ ] BP/HR  [ ] potassium monitoring
+   3. Supplements: [stop biotin before labs / evidence discussed].
+   4. Route: [self-care / primary care / dermatology / endocrinology / gynecology / mental health / coaching].
+   5. Photos: [ ] taken today  [ ] not taken. Review in [3–6] months.</pre></div>
+</section>
+</div>
+
+<style>
+.pt{background:var(--tl2);border-radius:16px;padding:20px 22px;margin-top:12px}
+.pt p,.pt li{font-size:17px}
+</style>
+<div class="wrap">
+<section id="patient">
+<h2>Patient summary in plain language</h2>
+<div class="pt">
+<p><b>Hair loss in women is common and usually treatable.</b> Most often it is one of two things. Shedding (telogen effluvium) happens a few months after a stress on the body, such as childbirth, illness, surgery, fast weight loss, low iron or a thyroid problem. Thinning (female pattern hair loss) is gradual, runs in families, and can be influenced by hormones.</p>
+<ul>
+<li>Shedding usually settles once the cause is fixed. New hair grows about 1 cm a month, so fuller hair takes 6–12 months.</li>
+<li>Thinning responds best to treatment started early and kept up. Minoxidil is the most proven option.</li>
+<li>Blood tests often include iron stores, thyroid and, when cycles or skin suggest it, hormones.</li>
+<li>Stop biotin for a few days before blood tests; it can make results wrong. It has not been shown to grow hair.</li>
+<li>See a doctor promptly if your scalp is red, scaly, sore or burning, if you have bald patches that are spreading, or if you notice a deeper voice or new facial hair.</li>
+</ul>
+<p class="mut">Educational information only; it is not individual medical advice.</p>
+</div>
+</section>
+</div>
+
+<style>
+#refs ol{font-size:14px;padding-left:20px}#refs li{margin-bottom:6px}#refs a{color:var(--pl);overflow-wrap:anywhere}
+footer{padding:24px 0 48px;color:var(--mut);font-size:13px}
+</style>
+<div class="wrap">
+<section id="refs">
+<h2>References</h2>
+<ol>
+<li>Akiska YM, Mirmirani P, et al. Low-dose oral minoxidil initiation for patients with hair loss: an international modified Delphi consensus statement. JAMA Dermatol. 2025;161(1):87–95. <a href="https://pubmed.ncbi.nlm.nih.gov/39565602/">PubMed</a></li>
+<li>Characterization and management of adverse events of low-dose oral minoxidil for alopecia: a narrative review. J Clin Med. 2025;14(6):1805. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11942662/">PMC</a></li>
+<li>Iron deficiency and nonscarring alopecia in women: systematic review and meta-analysis. Skin Appendage Disord. 2022;8(2):83–92. <a href="https://pubmed.ncbi.nlm.nih.gov/35415182/">PubMed</a></li>
+<li>Rasheed H, et al. Serum ferritin and vitamin D in female hair loss: do they play a role? Skin Pharmacol Physiol. 2013;26(2):101–7. <a href="https://pubmed.ncbi.nlm.nih.gov/23428658/">PubMed</a></li>
+<li>US FDA. UPDATE: The FDA warns that biotin may interfere with lab tests. Safety communication, 5 Nov 2019. <a href="https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference">FDA</a></li>
+<li>Ablon G, Kogan S. A six-month randomized, double-blind, placebo-controlled study of a nutraceutical supplement in women with self-perceived thinning. J Drugs Dermatol. 2018;17(5):558–565. <a href="https://pubmed.ncbi.nlm.nih.gov/29742189/">PubMed</a></li>
+<li>Randomized, placebo-controlled study of a nutraceutical supplement in peri-, menopausal and postmenopausal women with thinning hair. J Drugs Dermatol. 2021. <a href="https://jddonline.com/articles/dermatology/S1545961621P0055X">JDD</a></li>
+<li>Wang C, et al. Spironolactone use does not increase the risk of female breast cancer recurrence. J Am Acad Dermatol. 2020. <a href="https://smhs.gwu.edu/news/hair-loss-drug-spironolactone-may-be-safe-use-breast-cancer-survivors">Summary</a></li>
+<li>Exploring the historical stigma of spironolactone use in breast cancer survivors with alopecia. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10113110/">PMC</a></li>
+<li>JAK inhibitors for alopecia areata: FDA-approved baricitinib, ritlecitinib and deuruxolitinib. Dermatol Ther (Heidelb). 2025. <a href="https://link.springer.com/article/10.1007/s13555-025-01517-9">Springer</a></li>
+<li>Clascoterone 5% phase 3 SCALP 1 and SCALP 2 results in male androgenetic alopecia. Dermatology Times, Dec 2025, and Healio, Apr 2026. <a href="https://www.healio.com/news/dermatology/20260422/male-pattern-hair-loss-drug-regrows-hair-up-to-1-year-without-plateau">Healio</a></li>
+<li>Martin KA, et al. Evaluation and treatment of hirsutism in premenopausal women: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab. 2018;103(4):1233–57.</li>
+<li>Teede HJ, et al. Recommendations from the 2023 international evidence-based guideline for the assessment and management of polycystic ovary syndrome. J Clin Endocrinol Metab. 2023;108(10):2447–69.</li>
+<li>Society for Endocrinology clinical practice guideline for the evaluation and investigation of severe androgen excess in women. Clin Endocrinol (Oxf). 2025;103:540–566. doi:10.1111/cen.15265</li>
+<li>Price VH, et al. Lack of efficacy of finasteride in postmenopausal women with androgenetic alopecia. J Am Acad Dermatol. 2000;43(5):768–76.</li>
+</ol>
+</section>
+<h3>Changes in v6 (December 2026)</h3>
+<ul style="font-size:14px">
+<li>Reframed as a high-level education tool: the individual lab interpretation tab is removed; its teaching moves into the worked cases as “how to read these results”. The ordering tab is now “Labs by scenario”, with no diagnosis codes and nothing saved.</li>
+<li>Individual team members’ names removed; roles kept.</li>
+<li>DHEAS: no guideline threshold is claimed (SfE 2025 sets none); urgency rests on tempo, virilization and assay confirmation.</li>
+<li>Breastfeeding separated from pregnancy (LactMed considers spironolactone acceptable on limited data; individualize).</li>
+<li>Central hypothyroidism: adrenal function assessed before levothyroxine.</li>
+<li>Patchy loss: diagnosis first; tinea needs oral antifungals and steroids can worsen it.</li>
+<li>“Rapid onset” now means rapidly progressive androgenic features, not abrupt shedding.</li>
+<li>Timeline ticks drawn to scale; tabs use plain navigation semantics; print styles and a print button for the handout.</li></ul>
+
+<footer>For clinician education and the Thread Medicine team. Not a substitute for individual evaluation. Doses are typical adult ranges for orientation; confirm against current labeling and the patient’s full context. v6 · December 2026.</footer>
+</div>
+</div>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;margin-top:14px}
+@media(max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}}
+.grp{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.grp h3{margin:0 0 4px;font-size:17px}
+.grp label.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:6px 0;min-height:36px;cursor:pointer}
+.grp label.ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--pl)}
+.out{border-radius:16px;background:var(--pl2);padding:16px 18px}
+.out h3{margin:0 0 8px;font-size:19px}
+.out h4{margin:14px 0 4px;font:600 13px Inter,sans-serif;color:var(--mut)}
+.tst{padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.tst:last-child{border-bottom:0}
+.tst b{display:block}
+.tst .why{font-size:13px;color:var(--mut)}
+.opt{font-size:11px;font-weight:600;color:var(--am);background:var(--am2);padding:1px 7px;border-radius:99px;margin-left:6px}
+.urg{border-left:4px solid var(--rd);background:var(--rd2);padding:10px 12px;border-radius:0 10px 10px 0;font-size:15px;margin:10px 0}
+.pre{border-left:4px solid var(--am);background:var(--am2);padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;margin:10px 0}
+.pre ul,.out ul{margin:4px 0;padding-left:18px}
+.codes{font-size:14px}.codes code{font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px}
+.f label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.f .u{font-weight:400;color:var(--mut)}
+.f input,.f select{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink)}
+.f input:focus-visible,.f select:focus-visible{outline:3px solid var(--tl);outline-offset:1px}
+.fl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.fl:last-child{border-bottom:0}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.d-r{background:var(--rd)}.d-a{background:var(--am)}.d-g{background:var(--tl)}.d-n{background:var(--mut)}
+.fl .v{font-size:13px;color:var(--mut)}
+.calc{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;margin:6px 0 10px}
+.calc b{font-size:20px;font-family:"Source Serif 4",Georgia,serif}
+.empty{color:var(--mut);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pst{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}.pst label.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;min-height:36px}.pst input{width:20px;height:20px;accent-color:var(--pl)}.pst .btn{margin-top:6px}
+.d-x{background:transparent;border:2px solid var(--rd)}
+.selft{margin-top:14px;font-size:14px}.selft summary{cursor:pointer;font-weight:600;color:var(--pl);min-height:44px;display:flex;align-items:center}.selft li.f{color:var(--rd)}
+.opts{border-left:4px solid var(--tl);background:var(--bg);padding:10px 12px;border-radius:0 10px 10px 0;margin-top:10px;font-size:15px}
+</style>
+<div class="tabp" id="p-order">
+<div class="wrap">
+<section style="border-top:0">
+<h2>Labs by scenario: what is commonly considered, and why</h2>
+<p>Tick the clinical scenarios to see which tests are commonly considered and why. Tests are merged without duplicates, each shows the scenario behind it, and practical notes on timing and interference follow. This is a reference for learning and for conversations with a clinician; which tests a person needs is decided individually.</p>
+<div class="tool">
+<div id="ind"></div>
+<div class="out" aria-live="polite">
+<h3>Labs commonly considered</h3>
+<div id="ordOut"></div>
+<div class="row"><button class="btn" id="ordCp" type="button">Copy list</button><button class="btn g" id="ordClr" type="button">Reset</button></div>
+</div>
+</div>
+<p class="note">Tests marked optional are reasonable in some situations but not routine. Nothing entered here is saved or sent anywhere.</p>
+</section>
+</div>
+</div>
+
+<style>
+.ho{max-width:760px}
+.ho h2{font-size:clamp(28px,4vw,38px)}
+.ho h3{color:var(--pl)}
+.ho p,.ho li{font-size:17px}
+.ho .box{background:var(--tl2);border-radius:14px;padding:14px 18px;margin:14px 0}
+.ho .alert{background:var(--rd2);border-radius:14px;padding:14px 18px;margin:14px 0}
+.ho .alert h3{color:var(--rd);margin-top:0}
+.ho table td:first-child{font-weight:600;width:34%}
+</style>
+<div class="tabp" id="p-handout">
+<div class="wrap">
+<section style="border-top:0">
+<div class="ho" id="hoText">
+<h2>Hair loss in women: what is happening and what helps</h2>
+<p>Losing hair is upsetting, and it is common: about half of women notice thinning or shedding at some point. The good news is that most causes can be found and many can be treated.</p>
+<h3>Two common types</h3>
+<table class="stack"><thead><tr><th>Type</th><th>What you notice and why</th></tr></thead><tbody>
+<tr><td>Shedding (telogen effluvium)</td><td>Lots of hair in the shower, brush or pillow, starting 2–4 months after a stress on the body: childbirth, an illness or surgery, fast weight loss, low iron, a thyroid problem, or a change in medicines. Hair roots are fine; they are resting.</td></tr>
+<tr><td>Thinning (female pattern hair loss)</td><td>A wider part, less volume on top, and a smaller ponytail, coming on slowly over years. It often runs in families and can be influenced by hormones, including around menopause or with PMOS (formerly PCOS).</td></tr>
+</tbody></table>
+<p>Many women have both. Less common causes include patchy loss (alopecia areata), damage from tight styles or chemicals, and scalp conditions that need a dermatologist.</p>
+<h3>Questions your care team will ask</h3>
+<ul>
+<li>When did it start, and what happened in the few months before?</li>
+<li>Are your periods regular? Heavy? Do you have acne or new facial hair?</li>
+<li>Any tiredness, feeling cold or hot, weight change, or racing heart?</li>
+<li>What medicines and supplements do you take?</li>
+<li>How do you style your hair? Does your scalp itch, burn or hurt?</li>
+</ul>
+<h3>Blood tests you may be offered</h3>
+<p>Blood count and iron stores (ferritin), thyroid tests, and, if your periods or skin suggest it, hormone tests such as testosterone. Some tests are best done early in your cycle and in the morning.</p>
+<div class="box"><b>Before blood tests:</b> stop biotin (often in hair, skin and nail vitamins) for at least 2–3 days. It can make thyroid and hormone results falsely high or low.</div>
+<h3>What helps</h3>
+<ul>
+<li><b>Fix the cause.</b> Treat low iron or a thyroid problem, eat enough protein (especially while losing weight), and give it time. Shedding usually settles within about 6 months.</li>
+<li><b>Treat thinning early.</b> Minoxidil 5% foam, used once a day, is the best-proven over-the-counter treatment for women. Some women shed a little more in the first 2 months. This is common and usually settles, but it does not by itself show whether the treatment will work. Give it 6–12 months.</li>
+<li><b>Prescription options</b> such as low-dose oral minoxidil or spironolactone can help some women; your clinician will discuss safety, blood pressure and blood tests.</li>
+<li><b>Pregnancy:</b> tell your clinician if you are pregnant or trying to conceive. Minoxidil (foam or tablets), spironolactone and finasteride should not be used in pregnancy, and some need reliable contraception.</li>
+<li><b>Breastfeeding:</b> some hair treatments can be used with care and others should be avoided; your clinician will go through each one with you.</li>
+<li><b>Be gentle with your hair.</b> Loose styles, less heat and fewer chemical treatments.</li>
+<li><b>Look after your mood.</b> Hair loss can affect confidence. Tell your care team if it is weighing on you; support helps.</li>
+</ul>
+<h3>About supplements</h3>
+<p>Biotin has not been shown to grow hair unless you are deficient, which is rare. Iron, vitamin D and zinc help only if your levels are low. Some branded hair supplements have small studies behind them; they are optional and do not replace finding the cause.</p>
+<h3>Be patient with the timeline</h3>
+<p>Hair grows about 1 cm (under half an inch) a month. Taking photos of your part every few months, in the same light, is the best way to see progress.</p>
+<div class="alert"><h3>See a doctor promptly if</h3><ul>
+<li>Your scalp is red, scaly, sore, burning or has bumps or pus</li>
+<li>Bald patches appear or spread quickly, or you lose eyebrows or lashes</li>
+<li>Your voice deepens, facial or body hair increases quickly, or periods stop</li>
+<li>You have fevers, joint pain, rashes, or unexplained weight loss</li>
+</ul></div>
+<p class="mut">Educational information from the Thread Medicine team. It is not individual medical advice. Reviewed by Anthony Pick, MD, CDCES, CCD, MSCP · December 2026.</p>
+</div>
+<div class="row"><button class="btn" id="hoCp" type="button">Copy handout text</button><button class="btn g prt" type="button">Print handout</button><span class="mut" hidden style="align-self:center">If no print dialog opened, printing is blocked in this preview; use your browser’s print menu on the website.</span></div>
+</section>
+</div>
+</div>
+
+<style>
+.cjump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.cjump a{font-size:14px;font-weight:600;color:var(--pl);text-decoration:none;border:1px solid var(--ln);border-radius:99px;padding:10px 14px;min-height:44px}
+.case{border:1px solid var(--ln);border-radius:18px;padding:18px clamp(14px,3vw,26px);margin:22px 0}
+.case>h3{margin:0 0 2px;font-size:clamp(22px,3vw,28px)}
+.case .sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+.case h4{font:600 16px Inter,sans-serif;color:var(--pl);margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--ln)}
+.case ul.rd li{margin-bottom:6px}
+.case .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.case ul.rd li{margin-bottom:6px}
+.case .two{grid-template-columns:minmax(0,1fr)}}
+.case .out{margin-top:6px}
+.case .ap{white-space:pre-wrap;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:0}
+.case .hand{background:var(--tl2);border-radius:14px;padding:14px 18px}
+.case .hand p,.case .hand li{font-size:16px}
+.case .hand h5{font:600 16px Inter,sans-serif;margin:12px 0 4px}
+.case .badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-right:6px}
+.b-g{background:var(--tl2);color:var(--tl)}.b-a{background:var(--am2);color:var(--am)}.b-r{background:var(--rd2);color:var(--rd)}
+</style>
+<div class="tabp" id="p-cases">
+<div class="wrap">
+<section style="border-top:0">
+<h2>Worked cases: from history to handout</h2>
+<p>Three fictional teaching cases. Each walks from history and examination to the labs considered, how the results are read, a clinician plan, and a patient handout written for that person. Real decisions are individualized.</p>
+<p class="mut">Fictional patients and invented results, for teaching only.</p>
+<div class="cjump"><a href="#case-1">1 · Shedding from low iron</a><a href="#case-2">2 · Thinning with irregular cycles</a><a href="#case-3">3 · Postmenopausal rapid change</a></div>
+<div id="caseList"></div>
+</section>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+{
+const C=[
+{n:"PMOS and hyperandrogenism",s:"Suggests FPHL with androgen excess: tier 2 labs, PMOS pathway",q:["Irregular or absent cycles (under 8 a year, or over 35 days apart)","Acne, especially jawline or persistent adult acne","Excess facial or body hair","Weight gain, central adiposity, or acanthosis","Infertility or history of a PMOS diagnosis"]},
+{n:"Virilization or rapid change",rf:1,s:"Red flag: urgent androgen labs and endocrinology",q:["Androgenic features (hirsutism, acne, scalp thinning) progressing rapidly over months; not abrupt shedding alone","Deepening voice or enlarged clitoris","Frontal hairline recession, male pattern","Testosterone, DHEA or anabolic product use"]},
+{n:"Hypothyroid",s:"Check TSH and free T4",q:["Fatigue, cold intolerance, constipation","Dry, coarse hair or skin; outer eyebrow thinning","Weight gain, heavier periods","Known Hashimoto disease or recent dose change"]},
+{n:"Hyperthyroid",s:"Check TSH, free T4 and T3",q:["Palpitations, tremor, heat intolerance","Weight loss despite good appetite","Fine, soft hair with diffuse shedding","Anxiety or poor sleep, lighter periods"]},
+{n:"Iron loss",s:"Ferritin, TSAT, CBC; find the source",q:["Heavy periods: flooding, clots, changing protection under 2 hours, over 7 days","Pica or ice craving, restless legs","Vegetarian or vegan diet, frequent blood donation, endurance sport","GI symptoms, celiac, or bariatric surgery"]},
+{n:"Telogen trigger",s:"Likely TE: time the trigger and reassure",q:["Delivered a baby in the last 6 months","Febrile illness, COVID-19 or surgery 2–4 months ago","Rapid weight loss, GLP-1 RA, or very low protein intake","Major emotional stress 2–4 months ago","Started or stopped a medicine or hormonal contraception"]},
+{n:"Autoimmune and inflammatory",s:"Consider AA, lupus, scarring alopecia: dermatology",q:["Round smooth bald patches","Scalp itch, burning, pain, scale or pustules","Joint pain, photosensitive rash, mouth ulcers","Personal or family thyroid disease, vitiligo, type 1 diabetes, celiac"]},
+{n:"Hair care and behavior",s:"Breakage, traction or trichotillomania",q:["Tight braids, ponytails, extensions or weaves","Relaxers, bleaching or frequent heat styling","Broken hairs rather than whole shed hairs","Urge to pull or twist hair"]}
+];
+const box=document.getElementById('clus'),sum=document.getElementById('sum');
+const RFI=new Set(["Scalp itch, burning, pain, scale or pustules","Round smooth bald patches"]);
+box.innerHTML=C.map((c,i)=>`<div class="cl"${c.rf?' style="border-color:var(--rd)"':''}><h3>${c.n}<span class="cnt" id="n${i}">0 of ${c.q.length}</span></h3>${c.q.map((q,j)=>`<label><input type="checkbox" data-c="${i}" data-rf="${c.rf||RFI.has(q)&&q.startsWith('Scalp')?1:0}" id="q${i}_${j}"><span>${q}${c.rf||(RFI.has(q)&&q.startsWith('Scalp'))?' <b style="color:var(--rd)">(red flag)</b>':''}</span></label>`).join('')}<div class="so">${c.s}</div></div>`).join('');
+const upd=()=>{const lit=[];C.forEach((c,i)=>{const k=box.querySelectorAll(`input[data-c="${i}"]:checked`).length;document.getElementById('n'+i).textContent=k+' of '+c.q.length;if(k)lit.push({c,k})});
+lit.sort((a,b)=>b.k-a.k);
+const rfs=[...box.querySelectorAll('input[data-rf="1"]:checked')].map(x=>x.nextElementSibling.textContent.replace(' (red flag)',''));
+sum.innerHTML=(rfs.length?`<div class="urg"><b>Red flag present, whatever the other counts:</b> ${rfs.join('; ')}. Route to urgent medical evaluation (virilization: endocrinology; scalp inflammation: dermatology).</div>`:'')+(lit.length?'<b>Lit clusters:</b> '+lit.map(x=>`${x.c.n} (${x.k}) — ${x.c.s}`).join('; '):'No clusters selected yet.');};
+box.addEventListener('change',upd);
+document.getElementById('clr').addEventListener('click',()=>{box.querySelectorAll('input').forEach(x=>x.checked=false);upd()});
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('tplt').textContent);cp.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('tplt'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selected — copy it'}setTimeout(()=>cp.textContent='Copy',2000)});
+const copyText=async(btn,txt,label)=>{try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){btn.textContent='Copy blocked here'}setTimeout(()=>btn.textContent=label,2000)};
+
+/* ---------- tabs and mermaid (rendered when the module is first visible) ---------- */
+let mmdDone=false;
+const mFail=()=>document.querySelectorAll('.mfail').forEach(x=>x.hidden=false);
+const renderMmd=()=>{if(mmdDone)return;mmdDone=true;if(!window.mermaid){mFail();return}try{const t=document.documentElement.dataset.theme;const dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;mermaid.initialize({startOnLoad:false,theme:dark?'dark':'neutral',flowchart:{useMaxWidth:true,htmlLabels:true},securityLevel:'loose'});const pr=mermaid.run({querySelector:'pre.mermaid'});if(pr&&pr.catch)pr.catch(mFail)}catch(e){mFail()}};
+const TABS=['module','order','handout','cases'];
+const show=()=>{const h=(location.hash||'').slice(1);let t=TABS.includes(h)?h:'module';let target=null;
+if(!TABS.includes(h)&&h){const el=document.getElementById(h);if(el){const p=el.closest('.tabp');if(p)t=p.id.slice(2);target=el}}
+TABS.forEach(x=>{document.getElementById('p-'+x).classList.toggle('on',x===t);const a=document.querySelector(`.tabs a[data-t="${x}"]`);if(x===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(t==='module')renderMmd();
+if(target)target.scrollIntoView();else if(TABS.includes(h))window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);show();
+
+/* ---------- labs by scenario (education reference; nothing stored) ---------- */
+const T={
+cbc:["CBC","core"],ferr:["Ferritin","core"],iron:["Iron, TIBC, transferrin saturation","core"],crp:["CRP (to read ferritin during inflammation)","core"],cmp:["Comprehensive metabolic panel (potassium, kidney function, albumin, liver enzymes)","core"],tsh:["TSH","core"],ft4:["Free T4","core"],ft3:["Free T3 (if TSH suppressed)","core"],tpo:["TPO antibodies","core"],vitd:["25-OH vitamin D","core"],
+tt:["Total testosterone by LC-MS/MS","endo"],shbg:["SHBG (for calculated free testosterone)","endo"],dheas:["DHEAS","endo"],andr:["Androstenedione","endo"],ohp:["17-hydroxyprogesterone, early morning, early follicular","endo"],prl:["Prolactin","endo"],hcg:["Pregnancy test (hCG)","endo"],fsh:["FSH, LH, estradiol","endo"],a1c:["Hemoglobin A1c (or 2-h glucose tolerance test if high risk)","endo"],lip:["Lipid panel","endo"],cort:["Late-night salivary cortisol ×2, or 1 mg overnight dexamethasone suppression","endo"],
+zn:["Zinc, fasting morning","tgt"],b12:["Vitamin B12 and folate","tgt"],ttg:["Celiac screen: tTG-IgA with total IgA","tgt"],ana:["ANA","tgt"],ua:["Urinalysis","tgt"],rpr:["Syphilis serology","tgt"],koh:["KOH prep and fungal culture of scale or plucked hairs","tgt"]};
+const IND=[
+{g:"Presentation",k:"base",l:"Diffuse shedding or thinning (baseline)",t:["cbc","ferr","iron","tsh","cmp"],o:["vitd"],def:1},
+{g:"Presentation",k:"aa",l:"Patchy loss (alopecia areata among the possibilities)",t:["tsh","cbc"],o:["tpo","ttg","vitd"]},
+{g:"Presentation",k:"scalp",l:"Scaly patches or black dots (possible tinea)",t:["koh"],o:[]},
+{g:"Presentation",k:"syph",l:"Moth-eaten pattern or sexual-health risk",t:["rpr"],o:[]},
+{g:"Hormonal",k:"andro",l:"Hyperandrogenic features: acne, hirsutism, acanthosis, central weight gain",t:["tt","shbg","dheas","ohp","prl","a1c","lip"],o:["andr","fsh"]},
+{g:"Hormonal",k:"cycles",l:"Irregular cycles or absent periods",t:["tt","shbg","dheas","ohp","prl","hcg","fsh","tsh","a1c","lip"],o:["andr"]},
+{g:"Hormonal",k:"viril",l:"Rapidly progressive androgenic features or virilization",t:["tt","shbg","dheas","andr","ohp","prl","hcg","fsh"],o:[],urg:1},
+{g:"Hormonal",k:"post",l:"New androgenic features after menopause",t:["tt","shbg","dheas","andr","fsh"],o:[],urg:1},
+{g:"Hormonal",k:"thy",l:"Thyroid symptoms or known thyroid disease",t:["tsh","ft4"],o:["ft3","tpo"]},
+{g:"Hormonal",k:"cush",l:"Cushing features: purple striae, proximal weakness, easy bruising",t:["cort"],o:[]},
+{g:"Nutrition and blood loss",k:"iron",l:"Heavy menstrual bleeding or other iron-loss risk",t:["cbc","ferr","iron","crp"],o:["ttg"]},
+{g:"Nutrition and blood loss",k:"mal",l:"Bariatric surgery, malabsorption or restrictive eating",t:["cbc","ferr","iron","zn","b12","vitd","cmp","ttg"],o:[]},
+{g:"Nutrition and blood loss",k:"wl",l:"Rapid weight loss or GLP-1 medicine",t:["cmp","ferr","cbc"],o:["zn"]},
+{g:"Inflammatory",k:"lupus",l:"Lupus features: photosensitive rash, joint pain, mouth ulcers",t:["ana","cbc","cmp","ua"],o:[]},
+{g:"Before a hair medicine",k:"spiro",l:"Spironolactone being considered",t:["cmp"],o:["hcg"],pre:"Spironolactone: reliable contraception; baseline potassium and kidney function; potassium within 1 week of starting or changing the dose, and in the first cycle if combined with a drospirenone pill."},
+{g:"Before a hair medicine",k:"ldom",l:"Low-dose oral minoxidil being considered",t:["cmp"],o:["hcg"],pre:"Oral minoxidil: blood pressure and pulse; cardiac history reviewed; not used in pregnancy."},
+{g:"Before a hair medicine",k:"fin",l:"Finasteride, dutasteride or bicalutamide being considered",t:["hcg","cmp"],o:[],pre:"5-alpha-reductase inhibitors and bicalutamide: pregnancy excluded and reliable contraception; liver enzymes for bicalutamide."},
+{g:"Things that affect results",k:"bio",l:"Taking biotin or a hair, skin and nail supplement",t:[],o:[]},
+{g:"Things that affect results",k:"coc",l:"Taking a combined hormonal contraceptive",t:[],o:[]}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const computeOrder=keys=>{const S=new Set(keys),sel=IND.filter(x=>S.has(x.k));
+const req={},opt={};sel.forEach(x=>{x.t.forEach(t=>(req[t]=req[t]||[]).push(x.l));x.o.forEach(t=>(opt[t]=opt[t]||[]).push(x.l))});
+Object.keys(opt).forEach(t=>{if(req[t])delete opt[t]});
+const all=[...Object.keys(req).map(t=>[t,req[t],0]),...Object.keys(opt).map(t=>[t,opt[t],1])];
+if(!all.length&&!S.has('bio')&&!S.has('coc'))return{html:'<p class="empty">Tick at least one scenario.</p>',text:''};
+let h='',tx='HAIR LOSS IN WOMEN: LABS COMMONLY CONSIDERED (education; decisions are individualized)\n';
+if(sel.some(x=>x.urg)){const m='Rapidly progressive androgenic features, virilization, or new androgenic features after menopause call for prompt medical evaluation. Specialists typically repeat androgens by LC-MS/MS and image both the ovaries and the adrenal glands (Society for Endocrinology 2025).';h+=`<div class="urg"><b>Seek prompt care:</b> ${m}</div>`;tx+='SEEK PROMPT CARE: '+m+'\n'}
+[["core","Core"],["endo","Hormonal and metabolic"],["tgt","Targeted"]].forEach(([s,n])=>{const L=all.filter(a=>T[a[0]][1]===s);if(!L.length)return;h+=`<h4>${n}</h4>`;tx+=`\n${n}:\n`;
+L.forEach(([t,r,o])=>{const why=[...new Set(r)].join(' · ');h+=`<div class="tst"><b>${T[t][0]}${o?'<span class="opt">sometimes</span>':''}</b><span class="why">${why}</span></div>`;tx+=`- ${T[t][0]}${o?' (sometimes)':''}\n    why: ${why}\n`})});
+const pre=[];
+if(S.has('bio'))pre.push('Biotin: stop for at least 2–3 days before blood tests (longer after high doses); it distorts thyroid, ferritin, testosterone, DHEAS and prolactin results.');
+const andro=['tt','dheas','ohp','andr','fsh'].some(t=>req[t]);
+if(andro){pre.push('Hormone tests: morning, after an overnight fast; if periods are regular, early in the cycle (days 2–5).');pre.push('Testosterone is most accurate by LC-MS/MS at the low levels seen in women.')}
+if(andro&&S.has('coc'))pre.push('Combined hormonal contraception lowers measured androgens, so a normal result does not rule out androgen excess; testing is most informative about 3 months off it.');
+if(req.zn||opt.zn)pre.push('Zinc: fasting morning sample.');
+if(req.cort)pre.push('Cortisol screening: oral estrogen can give a false-positive dexamethasone test.');
+sel.forEach(x=>{if(x.pre)pre.push(x.pre)});
+if(pre.length){h+=`<div class="pre"><b>Practical notes</b><ul>${pre.map(p=>`<li>${p}</li>`).join('')}</ul></div>`;tx+='\nPractical notes:\n'+pre.map(p=>'- '+p).join('\n')+'\n'}
+return{html:h,text:tx}};
+const ind=document.getElementById('ind'),ordOut=document.getElementById('ordOut');
+ind.innerHTML=[...new Set(IND.map(x=>x.g))].map(g=>`<div class="grp"><h3>${g}</h3>${IND.filter(x=>x.g===g).map(x=>`<label class="ck"><input type="checkbox" id="ind_${x.k}" data-k="${x.k}"${x.def?' checked':''}><span>${x.l}</span></label>`).join('')}</div>`).join('');
+const selKeys=()=>IND.filter(x=>document.getElementById('ind_'+x.k).checked).map(x=>x.k);
+let ordText='';
+const buildOrder=()=>{const r=computeOrder(selKeys());ordOut.innerHTML=r.html;ordText=r.text};
+ind.addEventListener('change',buildOrder);buildOrder();
+document.getElementById('ordClr').addEventListener('click',()=>{IND.forEach(x=>document.getElementById('ind_'+x.k).checked=!!x.def);buildOrder()});
+const ordCp=document.getElementById('ordCp');ordCp.addEventListener('click',()=>copyText(ordCp,ordText,'Copy list'));
+const hoCp=document.getElementById('hoCp');hoCp.addEventListener('click',()=>copyText(hoCp,document.getElementById('hoText').innerText,'Copy handout text'));
+document.querySelectorAll('.prt').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}const n=b.nextElementSibling;if(n)n.hidden=false}));
+
+/* ---------- worked cases (fictional; static teaching) ---------- */
+const CASES=[
+{id:'case-1',t:'Shedding three months after heavy periods',sub:'Fictional · 34-year-old woman · premenopausal · vegetarian',badge:['b-g','Common · primary care can lead'],
+hx:'Three months of handfuls of hair in the shower and brush; part unchanged. Periods regular every 28 days but heavy for years: changes a super pad every 1–2 hours on days 1–2, passes clots, 7 days. Craves ice; legs restless at night. Vegetarian for 10 years. Takes a hair gummy with 10 mg biotin daily. Not pregnant, planning or breastfeeding. No acne, hirsutism, thyroid symptoms, new medicines, illness or weight change.',
+ex:'Diffuse shedding; pull test positive (12 of about 60 hairs, club bulbs). Part width Sinclair 1; frontal and occipital density similar. Scalp normal. No virilization. Conjunctival pallor. BP 112/70, HR 84, BMI 23.',
+ord:['base','iron','bio'],note:'Drawn after holding biotin for 3 days.',
+res:[['Hemoglobin','11.2 g/dL','low'],['MCV','77 fL','low'],['Ferritin','8 ng/mL','low'],['Transferrin saturation','7%','low'],['CRP','0.8 mg/L',''],['TSH / free T4','1.9 / 1.2',''],['25-OH vitamin D','27 ng/mL','borderline']],
+read:['Ferritin 8 with transferrin saturation 7% establishes iron deficiency; a normal CRP means the ferritin is not falsely raised by inflammation.','The microcytic anemia fits iron deficiency, but anemia by itself would not have proved it: the iron studies do.','TSH and free T4 are both normal, so thyroid disease is not the trigger. Biotin was held, so these immunoassays can be trusted.','Vitamin D is borderline: worth correcting for general health, not a cause of shedding.','Pattern is shedding only (Sinclair 1), so minoxidil is not needed now. The next question is why iron is low: heavy menses and diet, with celiac disease to exclude.'],
+ap:`PROBLEM: Hair loss, female — shedding
+
+A: Acute telogen effluvium (3 months), most consistent with iron deficiency
+   anemia from heavy menstrual bleeding, with low dietary iron (vegetarian).
+   No features of female pattern hair loss (Sinclair 1) or hyperandrogenism.
+
+P: 1. Oral iron on alternate mornings with vitamin C-containing food, apart
+      from tea, coffee and calcium. Recheck CBC and ferritin in 8–12 weeks;
+      IV iron if intolerant or no rise.
+   2. Heavy menstrual bleeding: gynecology referral and pelvic ultrasound;
+      lifelong heavy menses: consider von Willebrand screening.
+   3. Celiac screen (tTG-IgA with total IgA).
+   4. Stop biotin. Protein about 1.0–1.2 g/kg/day; dietitian support.
+   5. No minoxidil now; reconsider if shedding persists beyond 6 months or
+      thinning appears. Review in 3 months with labs and photos.`,
+hand:`<p><b>What is happening.</b> Your hair is shedding because your body has run low on iron. Heavy periods over many years, plus a vegetarian diet, have used up your iron stores. Hair roots are healthy; they have gone into a resting phase. This kind of shedding is temporary.</p>
+<h5>What helps</h5><ul><li><b>Iron every other morning</b> with fruit or juice, not with tea, coffee, milk or calcium.</li><li><b>Treating the heavy periods</b> so iron stays up.</li><li><b>A celiac blood test</b>, a common hidden cause of low iron.</li><li><b>Stopping biotin.</b> It does not grow hair and it can make blood tests wrong.</li><li><b>Iron-rich vegetarian meals</b>: lentils, tofu, beans and greens, with vitamin C.</li></ul>
+<h5>What to expect</h5><p>Shedding may continue for 2–3 months, then slow. Fuller hair takes 6–12 months.</p>`},
+{id:'case-2',t:'Gradual thinning with irregular cycles',sub:'Fictional · 27-year-old woman · premenopausal · not on contraception',badge:['b-a','Endocrine-led · PMOS pathway'],
+hx:'Two years of a widening part and a thinner ponytail; little shedding. Cycles every 45–60 days since menarche. Jawline acne; plucks chin hairs weekly. Gained 9 kg over 3 years, mostly central. Father bald in his 30s. Androgenic features longstanding and slowly progressive; no virilization. Not pregnant, not planning pregnancy for at least 2 years, not breastfeeding.',
+ex:'Part width Sinclair 3, frontal hairline kept; trichoscopy with marked diameter variation and vellus hairs frontally. Pull test negative. Modified Ferriman–Gallwey 11. Acanthosis at the neck. BP 124/80, HR 78, BMI 31.',
+ord:['base','andro','cycles','spiro'],note:'Drawn at 8 am, fasting, cycle day 3; pregnancy test negative. Reference limits from the reporting lab.',
+res:[['Total testosterone (LC-MS/MS)','62 ng/dL (lab limit 45)','high'],['SHBG','22 nmol/L','low'],['DHEAS','240 µg/dL (age limit 270)',''],['17-OHP','90 ng/dL',''],['Prolactin','14 ng/mL',''],['TSH / free T4','2.1 / 1.1',''],['A1c','5.8%','high'],['Ferritin / TSAT','48 ng/mL / 26%',''],['Potassium / eGFR','4.2 / 105','']],
+read:['Testosterone is mildly raised. With longstanding irregular cycles and hirsutism, this fits PMOS once the mimics are excluded.','The mimics are excluded: 17-OHP under 200 ng/dL early in the cycle argues against non-classic CAH, and prolactin and thyroid tests are normal.','The level is far below the severe threshold (5 nmol/L, about 144 ng/dL) and the tempo is slow, so imaging is not needed.','Low SHBG is consistent with the picture but nonspecific; it does not by itself prove insulin resistance. The free androgen index is not relied on when SHBG is this low.','A1c in the prediabetes range is a metabolic finding to act on, not a cause of hair loss.','Ferritin 48 with normal saturation and light periods: no iron indicated.','Potassium and kidney function give a safe baseline for spironolactone; with a drospirenone pill as well, potassium is rechecked at about 1 week.'],
+ap:`PROBLEM: Hair loss, female — thinning
+
+A: Female pattern hair loss (Sinclair 3) with clinical and biochemical
+   hyperandrogenism and oligomenorrhea: PMOS by 2023 international criteria
+   after exclusion of NCCAH, hyperprolactinemia and thyroid disease.
+   A1c 5.8% with acanthosis and central adiposity.
+
+P: 1. Combined oral contraceptive with drospirenone.
+   2. Spironolactone, starting low and titrating. Potassium within 1 week
+      of starting and of each dose change, and in the first pill cycle
+      (two potassium-raising drugs); then periodically.
+   3. Minoxidil, topical or low-dose oral (BP and pulse follow-up).
+      Counselled that early shedding may occur and does not predict response.
+   4. Metabolic plan: lifestyle program; lipids; medicines if needed.
+   5. Formal photo review at 6 and 12 months.`,
+hand:`<p><b>What is happening.</b> Your thinning is female pattern hair loss, and hormones are part of it. Irregular periods, acne, chin hair and a higher testosterone level together fit PMOS (formerly PCOS). Your blood sugar test is in the prediabetes range, which is worth working on for long-term health.</p>
+<h5>What helps</h5><ul><li><b>A birth control pill</b> that steadies periods and lowers active testosterone.</li><li><b>Spironolactone</b>, which blocks testosterone at the hair root, with a potassium blood test about a week after starting and after dose changes.</li><li><b>Minoxidil</b> for thinning follicles. Some women shed a little more in the first 2 months; this usually settles, but it does not show yet whether it will work.</li><li><b>Eating, movement and sleep habits</b> for blood sugar and weight.</li></ul>
+<h5>Pregnancy and breastfeeding</h5><p>Spironolactone and minoxidil are not used in pregnancy, so reliable contraception matters; talk to your clinician well before trying to conceive. If you later breastfeed, your clinician will review each medicine with you, since some can be used with care.</p>
+<h5>What to expect</h5><p>Less shedding first, then thicker hair over 6–12 months, while treatment continues.</p>`},
+{id:'case-3',t:'Postmenopausal hair loss with rapid change',sub:'Fictional · 61-year-old woman · postmenopausal · no hormone therapy',badge:['b-r','Red flag · urgent endocrinology'],
+hx:'Eight months of hair loss at the temples and crown, coarse chin and upper-lip hair needing daily shaving, and a voice friends say is lower: new androgenic features progressing rapidly after menopause. No hormone therapy. Partner uses a testosterone gel; she denies contact. No Cushing features.',
+ex:'Frontotemporal recession (male pattern) and vertex thinning. Terminal hair on chin, upper lip and lower abdomen; mFG 18. Clitoromegaly. No abdominal mass. BP 138/84.',
+ord:['base','post','viril'],note:'Morning draw. Reference limits from the reporting lab for her age.',
+res:[['Total testosterone (LC-MS/MS)','210 ng/dL = 7.3 nmol/L (limit 40)','high'],['SHBG','38 nmol/L',''],['DHEAS','95 µg/dL (age limit 160)',''],['Prolactin','9 ng/mL',''],['TSH / free T4','1.6 / 1.2',''],['Hemoglobin / ferritin','13.4 g/dL / 85 ng/mL','']],
+read:['Testosterone above 5 nmol/L is severe biochemical androgen excess, and the clinical picture (rapid virilization after menopause) is urgent on its own, whatever the number.','An isolated rise in testosterone with a normal DHEAS points toward the ovaries (an androgen-secreting tumor or ovarian hyperthecosis), but it does not exclude the adrenal glands.','The 2025 Society for Endocrinology guideline recommends imaging both the ovaries and the adrenal glands in severe androgen excess, and adrenal imaging in any woman with new androgen excess after menopause.','Transfer from a partner’s testosterone gel is a real and fixable cause, and must be excluded.','Hair-directed treatment waits until the source is found; treating the source usually helps the hair most.'],
+ap:`PROBLEM: Hair loss, female — with rapid virilization (RED FLAG)
+
+A: Severe androgen excess with rapidly progressive virilization after
+   menopause; testosterone 7.3 nmol/L, DHEAS normal. Urgent evaluation for
+   neoplastic and other causes; ovarian source favored but adrenal not
+   excluded. Exclude partner gel transfer.
+
+P: 1. Same-week endocrinology; repeat androgens by LC-MS/MS with
+      androstenedione, LH, FSH and estradiol.
+   2. Ovarian AND adrenal imaging (SfE 2025): unenhanced adrenal CT and
+      transvaginal ultrasound, then pelvic MRI if negative.
+   3. Gynecologic oncology referral if an ovarian mass is found.
+   4. Avoid skin contact with partner's gel; recheck.
+   5. Defer hair-directed treatment until the source is established.`,
+hand:`<p><b>What is happening.</b> Your hair changes and new facial hair are caused by a high testosterone level. When this comes on quickly after menopause, the source needs to be found. Most often it is the ovaries, and the causes are usually treatable.</p>
+<h5>What happens next</h5><ul><li><b>A hormone specialist this week</b> and repeat blood tests.</li><li><b>Scans of the ovaries and the adrenal glands</b>, as guidelines advise checking both.</li><li><b>Checking for skin contact</b> with a partner’s testosterone gel.</li><li><b>Hair treatments wait</b> until the cause is known.</li></ul>
+<h5>What to expect</h5><p>Once the source is treated, testosterone usually falls and hair and skin changes improve over months. Moving quickly is about being thorough, not about expecting the worst.</p>`}
+];
+const caseList=document.getElementById('caseList');
+caseList.innerHTML=CASES.map((c,i)=>{const o=computeOrder(c.ord);const indL=IND.filter(x=>c.ord.includes(x.k)).map(x=>x.l);
+return `<article class="case" id="${c.id}"><h3>${i+1}. ${c.t}</h3><div class="sub"><span class="badge ${c.badge[0]}">${c.badge[1]}</span>${c.sub}</div>
+<div class="two"><div><h4>History</h4><p>${c.hx}</p></div><div><h4>Examination</h4><p>${c.ex}</p></div></div>
+<h4>Labs considered, by scenario</h4><p class="mut">Scenarios: ${indL.join(' · ')}</p><div class="out">${o.html}</div>
+<h4>Results</h4><p class="mut">${c.note}</p><table class="stack"><thead><tr><th>Test</th><th>Result</th><th>Flag</th></tr></thead><tbody>${c.res.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]?`<span class="badge ${r[2]==='borderline'?'b-a':'b-r'}">${r[2]}</span>`:'<span class="mut">in range</span>'}</td></tr>`).join('')}</tbody></table>
+<h4>How to read these results</h4><ul class="rd">${c.read.map(x=>`<li>${x}</li>`).join('')}</ul>
+<h4>Clinician assessment and plan</h4><pre class="ap">${esc(c.ap)}</pre>
+<h4>Patient handout for this case</h4><div class="hand">${c.hand}<p class="mut">Fictional case for education; not individual medical advice.</p></div></article>`}).join('');
+if((location.hash||'').startsWith('#case-'))show();
+}
+</script>
+</body>
+</html>
