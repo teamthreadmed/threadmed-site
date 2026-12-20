@@ -219,3 +219,66 @@ b+=t(60,434,'• Keep protein adequate at every meal and do resistance training 
 b+=foot('Original figure, Thread Medicine. Data: Look M et al. Body composition changes during weight reduction with tirzepatide in SURMOUNT-1. Diabetes Obes Metab 2025;27:2720–29.',H,W)
 save('body-composition-incretins.svg',svg(W,H,b,'Body composition during incretin weight loss'))
 print('ok')
+
+# 8 Weight-loss thresholds and benefits
+W,H=960,680
+b=head('How much weight loss does what?','Percent of body weight lost (x-axis) and the benefit seen at that level in trials and cohorts',W)
+x0=300; sc=20; top=104
+for v in (0,5,10,15,20,25,30):
+    b+=f"<line x1='{x0+v*sc}' y1='{top}' x2='{x0+v*sc}' y2='540' stroke='{LINE}'/>"+t(x0+v*sc,top-6,f'{v}%',11,FAINT,'middle')
+rows=[('Prevent type 2 diabetes','DPP, NEJM 2002',[(7,'≈7% loss: 58% fewer new cases',TEAL)],5),
+('Glucose, BP, lipids','Look AHEAD, Diabetes Care 2011',[(5,'5–10%: A1c, BP, TG, HDL better',TEAL),(10,'10–15%: bigger gains',TEAL2)],5),
+('Knee osteoarthritis','IDEA, JAMA 2013',[(11.4,'11.4%: less pain, better function',TEAL)],10),
+('Sleep apnea','Peppard JAMA 2000; SURMOUNT-OSA',[(10,'10%: AHI −26%',TEAL),(20,'≈20%: AHI about halved',TEAL2)],10),
+('Fatty liver (MASH)','Vilar-Gomez, Gastroenterology 2015',[(5,'≥5%: 58% resolve',TEAL),(10,'≥10%: 90% resolve, 45% less fibrosis',TEAL2)],5),
+('Type 2 diabetes remission','DiRECT, Lancet 2018 (kg lost)',[(5,'5–10 kg: 34%',TEAL),(10,'10–15 kg: 57%',TEAL2),(15,'≥15 kg: 86%',GOLD)],5),
+('Surgery-level loss','PCORnet JAMA Surg 2020; SOS 2013',[(25,'bypass: 86% remission by 5 y · SOS: deaths −29%',GOLD)],22)]
+y=top+12
+for name,src,pts,start in rows:
+    b+=t(x0-14,y+18,name,14,INK,'end','bold')+t(x0-14,y+35,src,10.5,SOFT,'end')
+    b+=f"<rect x='{x0+start*sc}' y='{y+6}' width='{(30-start)*sc}' height='8' fill='{TEALL}' rx='4'/>"
+    for i,(v,lab,c) in enumerate(pts):
+        b+=f"<circle cx='{x0+v*sc}' cy='{y+10}' r='7' fill='{c}'/>"
+        anc='end' if v>=20 else 'start'
+        dx=-10 if anc=='end' else -4
+        b+=t(x0+v*sc+dx,y+32+i*0,lab,11.5,c if c!=TEAL2 else TEAL,anc,'bold') if len(pts)==1 else ''
+    if len(pts)>1:
+        b+=t(x0+pts[0][0]*sc-4,y+32,'   ·   '.join(l for _,l,_ in pts),11.5,TEAL,'start','bold')
+    y+=60
+b+=box(40,546,880,48,'#F7F4EE',LINE)+t(60,566,'Benefits start at 5% and keep growing. Blood pressure and glucose respond early; remission of diabetes, sleep apnea and MASH needs 10–15% or more.',12,INK)+t(60,584,'DiRECT counted kilograms; with a mean start weight near 100 kg, kilograms and percent are roughly the same there.',11,SOFT)
+b+=foot(['Original figure, Thread Medicine. DPP NEJM 2002;346:393. Wing RR Diabetes Care 2011;34:1481. Messier SP JAMA 2013;310:1263. Peppard PE JAMA 2000;284:3015.','Malhotra A NEJM 2024;391:1193. Vilar-Gomez E Gastroenterology 2015;149:367. Lean MEJ Lancet 2018;391:541. McTigue KM JAMA Surg 2020;155:e200087.','Sjöström L J Intern Med 2013;273:219.'],H,W)
+save('weight-loss-benefit-thresholds.svg',svg(W,H,b,'Weight loss thresholds and benefits'))
+
+# 9 Incretin family
+W,H=960,700
+b=head('The incretin family and what comes next','Mean % weight loss in the main obesity trial (treatment-policy estimate) and US status, December 2026',W)
+cols=[(40,'Class'),(250,'Medicine'),(460,'How taken'),(580,'Weight loss'),(790,'Status')]
+for x,c in cols: b+=t(x,104,c.upper(),11,SOFT,weight='bold')
+b+=f"<line x1='40' y1='112' x2='920' y2='112' stroke='{INK}'/>"
+data=[('GLP-1 receptor agonist','Semaglutide (Wegovy)','weekly injection',14.9,'STEP 1, 68 wk','Approved 2021',TEAL),
+('','Oral semaglutide 25 mg (Wegovy pill)','daily pill',13.6,'OASIS 4, 64 wk','Approved Dec 2025',TEAL),
+('','Orforglipron (Foundayo), non-peptide','daily pill',11.2,'ATTAIN-1, 72 wk','Approved Apr 2026',TEAL),
+('GIP + GLP-1 dual agonist','Tirzepatide (Zepbound)','weekly injection',20.9,'SURMOUNT-1, 72 wk','Approved 2023',TEAL),
+('Amylin + GLP-1','Cagrilintide + semaglutide (CagriSema, Glemway)','weekly injection',20.4,'REDEFINE 1, 68 wk','Approved Dec 17, 2026',GOLD),
+('GLP-1 agonist + GIP blocker','Maridebart cafraglutide (MariTide)','monthly injection',16.2,'phase 2, 52 wk (12.3–16.2%)','Phase 3 (MARITIME)',GREY),
+('GIP + GLP-1 + glucagon','Retatrutide','weekly injection',25.0,'TRIUMPH-1, 80 wk','Phase 3 done; filing 2027',GREY)]
+y=120; prev=None
+for cls,med,route,v,tr,st,c in data:
+    if cls:
+        if prev is not None: b+=f"<line x1='40' y1='{y}' x2='920' y2='{y}' stroke='{LINE}'/>"
+        b+=t(40,y+28,cls,13,INK,weight='bold')
+    words=med.split(' (')
+    b+=t(250,y+24,words[0],13,INK,weight='bold')
+    if len(words)>1: b+=t(250,y+41,'('+words[1],11,SOFT)
+    b+=t(460,y+28,route,12,SOFT)
+    b+=f"<rect x='580' y='{y+14}' width='{v*6:.1f}' height='14' fill='{c if c!=GREY else TEAL2}' rx='3'/>"+t(586+v*6,y+26,f'{v:.1f}%',12,INK,weight='bold')+t(580,y+44,tr,10,SOFT)
+    stc={'Approved':TEAL}.get(st.split()[0],GOLD)
+    b+=t(790,y+28,st,11,TEAL if st.startswith('Approved') else RED,weight='bold')
+    y+=58; prev=cls
+b+=box(40,y+14,880,92,'#F7F4EE',LINE)
+b+=t(60,y+38,'How they differ',13,TEAL,weight='bold')
+b+=t(60,y+60,'• GLP-1 slows the stomach and quiets hunger in the brain. Adding GIP (tirzepatide) or amylin (cagrilintide) adds more fullness and weight loss.',12,INK)
+b+=t(60,y+78,'• MariTide blocks the GIP receptor rather than activating it, yet also adds weight loss; its long half-life allows monthly dosing.',12,INK)
+b+=t(60,y+96,'• Retatrutide adds glucagon, which raises energy use and clears liver fat. Trials differ in length and population, so compare with care.',12,INK)
+b+=foot(['Original figure, Thread Medicine. Wilding NEJM 2021;384:989. Wharton NEJM 2025;393:1077 and 393:1796. Jastreboff NEJM 2022;387:205. Garvey NEJM 2025;393:635.','Jastreboff NEJM 2025;393:843 (MariTide). Jastreboff NEJM 2026;395:1781 (retatrutide). Status: FDA and company announcements; Glemway approved December 17, 2026.'],H,W)
+save('incretin-family.svg',svg(W,H,b,'Incretin-based obesity medicines'))
