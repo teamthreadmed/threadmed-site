@@ -199,6 +199,7 @@
   <div class="masthead-inner">
     <div>
       <h1>Obesity <span class="accent">/</span> ABCD <span class="accent">·</span> Intake &amp; Algorithm CDS</h1>
+<p class="in-progress-note" role="note" style="display:block;box-sizing:border-box;max-width:720px;margin:10px 0 12px;padding:8px 12px;background:#fff3d4;color:#3a2a00;border-left:4px solid #c9821b;border-radius:4px;font:600 14px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;text-align:left">In progress, for the author's own clinical reasoning. Not validated for patient care.</p>
       <div class="subtitle">Complication-centric staging · driver review · pharmacotherapy selection — v0.1 prototype</div>
     </div>
     <div class="meta">
@@ -1351,7 +1352,7 @@ function compute() {
   L.core.push({ n: 'CMP, lipid panel, A1c, fasting insulin', r: 'baseline', hi: true });
   L.core.push({ n: 'TSH + free T4', r: 'driver exclusion', hi: chk('d_hypo') });
   L.core.push({ n: 'CBC, ferritin, B12, 25-OH vitamin D', r: 'nutritional floor', hi: chk('h_bariatric') });
-  if (orcdState.masld > 0 || orcdState.t2dm > 0 || bmi >= 30) L.core.push({ n: 'ALT/AST + FIB-4 (± elastography if FIB-4 ≥1.3)', r: 'MASLD staging', hi: orcdState.masld === 2 });
+  if (orcdState.masld > 0 || orcdState.t2dm > 0 || bmi >= 30) L.core.push({ n: 'ALT/AST + FIB-4 (± elastography if FIB-4 ≥1.3, or ≥2.0 from age 65)', r: 'MASLD staging', hi: orcdState.masld === 2 });
   if (orcdState.ckd > 0 || orcdState.t2dm > 0 || orcdState.htn > 0) L.core.push({ n: 'eGFR + urine ACR', r: 'CKD staging', hi: orcdState.ckd === 2 });
   if (cortSuspect) { L.driver.push({ n: '1-mg overnight DST', r: 'cortisol screen ×1', hi: true }); L.driver.push({ n: 'Late-night salivary cortisol ×2', r: 'screen ×2 — need 2 abnormal', hi: true }); L.driver.push({ n: '24-h UFC ×2', r: 'alternative second test', hi: false }); }
   if (cortPositive) L.driver.push({ n: 'ACTH → then imaging', r: 'localization', hi: true });
